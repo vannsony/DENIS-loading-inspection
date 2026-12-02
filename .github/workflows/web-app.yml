@@ -1,0 +1,24 @@
+name: Publish web app
+on:
+  push:
+    paths: ["app/src/main/assets/index.html", "web/**", ".github/workflows/web-app.yml"]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - run: mkdir site && cp web/* site/ && cp app/src/main/assets/index.html site/index.html
+      - run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"; REPO="${GITHUB_REPOSITORY#*/}"
+          V=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' app/build.gradle)
+          printf '{"version":"%s","url":"https://%s.github.io/%s/"}\n' "$V" "$OWNER" "$REPO" > site/version.json
+          cat site/version.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: d
+        uses: actions/deploy-pages@v4
