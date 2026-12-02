@@ -1,0 +1,13 @@
+{
+  "name": "denis-container-loading-inspection",
+  "version": "1.31.0",
+  "private": true,
+  "description": "Build tools for the DENIS Container Loading Inspection app.",
+  "scripts": {
+    "build": "python build.py",
+    "protect": "python build.py && python protect.py"
+  },
+  "devDependencies": {
+    "terser": "^5.31.6"
+  }
+}
