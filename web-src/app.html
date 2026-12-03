@@ -567,6 +567,10 @@ body.lmon{overflow:hidden}
 .scanrow select{flex:0 0 46%;max-width:46%}
 .scanprev{font-size:13.5px;line-height:1.5;background:var(--blue-2,#e8f0fc);border-radius:8px;padding:8px 10px;color:var(--ink)}
 .scanprev:empty{display:none}
+#demoCard{margin:8px 12px 0;border:2px solid #B42318;border-radius:12px;background:color-mix(in srgb,#B42318 6%,var(--card));padding:10px 12px;font-size:14.5px;line-height:1.45}
+#demoCard .dhd{display:flex;align-items:center;gap:8px}#demoCard .sp{flex:1}#demoCard .dtag{background:#B42318;color:#fff;font-weight:700;font-size:11px;letter-spacing:.12em;border-radius:5px;padding:2px 6px}
+#demoCard p{margin:8px 0}#demoCard .btns{display:flex;gap:8px;justify-content:flex-end}#demoCard .l2{display:block}
+
 .denmsg{display:grid;gap:4px;margin:6px 0;font-size:13.5px;line-height:1.4}.denmsg>div{border-radius:8px;padding:6px 10px}
 .denmsg .e{background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad);font-weight:600}.denmsg .w{background:color-mix(in srgb,var(--warn) 12%,var(--card));color:var(--warn)}
 .denmsg .ok{background:color-mix(in srgb,var(--ok,#1f7a3a) 12%,var(--card));color:var(--ok,#1f7a3a)}
@@ -801,8 +805,8 @@ function showIntro(){$("#intro").innerHTML=`<div class="in">${logoBlock("Contain
    <button class="btn" type="button" id="siTq">${html("tq_open")}</button><button class="btn" type="button" id="siPdf">${html("si_full")}</button></section>
    <h2>${hd("how_t")}</h2>
    <ol>${["i1","i2","i3","i4","i5","i6"].concat(lang?["i7"]:[]).map(k=>`<li><span>${introTxt(k)}</span></li>`).join("")}</ol>
-   <div class="act"><button class="btn pri big" type="button" id="introGo">${html("start")}</button><button class="link" type="button" id="introLang">${html("changeLang")}</button></div><p class="ver">v${APP_VERSION}</p></div>`;
-  $("#intro").hidden=false;$("#intro").scrollTop=0;$("#introGo").onclick=()=>{$("#intro").hidden=true;go(step);};$("#introLang").onclick=showLang;
+   <div class="act"><button class="btn pri big" type="button" id="introGo">${html("start")}</button><button class="btn big" type="button" id="introDemo">▶ ${html("demo_btn")}</button><button class="link" type="button" id="introLang">${html("changeLang")}</button></div><p class="ver">v${APP_VERSION}</p></div>`;
+  $("#intro").hidden=false;$("#intro").scrollTop=0;$("#introGo").onclick=()=>{$("#intro").hidden=true;go(step);};$("#introLang").onclick=showLang;$("#introDemo").onclick=()=>{$("#intro").hidden=true;demoStart();};
   $("#siPdf").onclick=()=>openPdf(SI_PDF,"DENIS_Shipping_Instructions.pdf");$("#siTq").onclick=showTq;}
 function showSI(){showIntro();const e=$("#siSec");if(e)$("#intro").scrollTop=e.offsetTop-12;}
 const hd=(k,small)=>l2(k)?`<b dir="auto"${small?"":' class="big"'}>${esc(l2(k))}</b><span class="en">${esc(en(k))}</span>`:`<b${small?"":' class="big"'}>${esc(en(k))}</b>`;
@@ -863,8 +867,9 @@ function idbOpen(){return new Promise(r=>{try{const q=indexedDB.open("denis_cilc
 function idbGet(k){return new Promise(r=>{if(!db)return r(null);try{const q=db.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null);}catch(e){r(null);}});}
 function idbSet(k,v){try{if(db)db.transaction("kv","readwrite").objectStore("kv").put(v,k);}catch(e){}}
 let SV=0;
-function save(ph){SV++;try{trackEdits();}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(Object.assign({},S,{fph:{},dph:{},nph:{},photos:[]})));}catch(e){}
-  if(ph)idbSet("ph3",{fph:S.fph,dph:S.dph,nph:S.nph,photos:S.photos});}
+let DEMO=false,REAL=null;
+function save(ph){SV++;try{trackEdits();}catch(e){}try{localStorage.setItem(DEMO?KEY+"_demo":KEY,JSON.stringify(Object.assign({},S,{fph:{},dph:{},nph:{},photos:[]})));}catch(e){}
+  if(ph)idbSet(DEMO?"ph3demo":"ph3",{fph:S.fph,dph:S.dph,nph:S.nph,photos:S.photos});}
 async function load(){await idbOpen();try{const t=JSON.parse(localStorage.getItem(KEY)||"null");if(t&&t.f)S=Object.assign(blank(),t);}catch(e){}
   if(S.f.stack==="Palletised")S.f.stack="Bundles";
   S.lots=(S.lots||[]).map(l=>Object.assign({order:"",plant:"",species:l.product||"",form:"",size:"",pdate:"",lot:"",uw:""},l));
@@ -977,7 +982,7 @@ function renderDots(){const V=vis();$("#dots").innerHTML=V.map((s,i)=>`<button d
 function go(i){const V=vis();step=Math.max(0,Math.min(V.length-1,i));const cur=V[step],key=cur.dataset.t;steps.forEach(s=>s.classList.toggle("on",s===cur));
   if($$("#dots button").length!==V.length)renderDots();
   $("#stTitle").innerHTML=html(key==="sp"?"sp2":key);$("#stNum").textContent=`${en("step")} ${step+1}/${V.length}`;
-  $("#bar").style.width=((step+1)/V.length*100)+"%";
+  $("#bar").style.width=((step+1)/V.length*100)+"%";if(DEMO)demoCard(key);
   $$("#dots button").forEach((b,k)=>{b.classList.toggle("on",k===step);b.classList.toggle("done",k<step);});
   $("#prev").innerHTML=html("back");$("#next").innerHTML=html("next");$("#prev").disabled=step===0;$("#next").hidden=step===V.length-1;
   if(key==="sl")renderLots(); if(key==="sp")renderPlan(); if(key==="s4")compVis();
@@ -1136,7 +1141,7 @@ const QUICK={species:{base:["Sardine","Mackerel"],lbl:{Sardine:"spSardine",Macke
   form:{base:["WR","HG","HGT"],hk:"q_form"},grade:{base:["P","A","B","C"],hk:"q_grade"},uw:{base:["10","12","12.5","15","20"],unit:"kg",hk:"q_uw"}};
 const qSame=(a,b)=>String(a).trim().toLowerCase()===String(b).trim().toLowerCase();
 function qOpts(k){const Q=QUICK[k],h=hist()[Q.hk]||[];return Q.base.concat(h.filter(x=>!Q.base.some(b=>qSame(b,x))).slice(0,6));}
-function qAdd(k,v){const Q=QUICK[k];v=String(v||"").trim();if(k==="uw")v=v.replace(",",".");if(!v||Q.base.some(b=>qSame(b,v)))return;
+function qAdd(k,v){if(DEMO)return;const Q=QUICK[k];v=String(v||"").trim();if(k==="uw")v=v.replace(",",".");if(!v||Q.base.some(b=>qSame(b,v)))return;
   const h=hist(),a=(h[Q.hk]||[]).filter(x=>!qSame(x,v));a.unshift(v);h[Q.hk]=a.slice(0,12);try{localStorage.setItem("cilc_hist",JSON.stringify(h));}catch(e){}}
 function qChips(l,k){const Q=QUICK[k],v=String(l[k]||""),opts=qOpts(k),custom=!!v&&!opts.some(x=>qSame(x,v))||k==="uw"&&!!l.lw;
   const lb=x=>Q.lbl&&Q.lbl[x]?html(Q.lbl[x]):esc(x)+(Q.unit?"&nbsp;"+Q.unit:"");
@@ -1237,7 +1242,7 @@ const HIST_KEYS=["supplier","plant","carrier","place","origin","packing","goods"
 /* quick buttons with the values entered before (most recent first); long-press a button, then confirm, to remove it */
 const REC_F=["supplier","plant","carrier","place","goods","origin","gross","trdays","insp","ver"],REC_L=["plant","order","size"],REC_N=6;
 function histSet(k,a){const h=hist();h[k]=a;try{localStorage.setItem("cilc_hist",JSON.stringify(h));}catch(e){}}
-function histAdd(k,v){v=String(v||"").trim();if(!v)return;const a=(hist()[k]||[]).filter(x=>x.toLowerCase()!==v.toLowerCase());a.unshift(v);histSet(k,a.slice(0,25));}
+function histAdd(k,v){if(DEMO)return;v=String(v||"").trim();if(!v)return;const a=(hist()[k]||[]).filter(x=>x.toLowerCase()!==v.toLowerCase());a.unshift(v);histSet(k,a.slice(0,25));}
 function histDel(k,v){histSet(k,(hist()[k]||[]).filter(x=>x.toLowerCase()!==String(v).toLowerCase()));}
 function longPress(el,fn){let t=null,fired=false;const go=e=>{fired=false;clearTimeout(t);t=setTimeout(()=>{fired=true;try{navigator.vibrate&&navigator.vibrate(30);}catch(x){}fn();},600);},stop=()=>clearTimeout(t);
   el.addEventListener("pointerdown",go);["pointerup","pointerleave","pointercancel","pointermove"].forEach(ev=>el.addEventListener(ev,e=>{if(ev!=="pointermove"||Math.abs(e.movementX)+Math.abs(e.movementY)>6)stop();}));
@@ -1255,7 +1260,7 @@ function paintRecentLots(){const h=hist();$$("#lotList [data-lk]").forEach(el=>{
   let vals=h["lot_"+k]||[];if(k==="plant")vals=vals.concat((h.plant||[]).filter(x=>!vals.some(y=>y.toLowerCase()===x.toLowerCase())));
   recBox(el,"lot_"+k,vals,l[k],v=>{l[k]=v;el.value=v;save();paintRecentLots();},v=>{histDel("lot_"+k,v);if(k==="plant")histDel("plant",v);renderDatalists();paintRecentLots();});});}
 function hist(){try{return JSON.parse(localStorage.getItem("cilc_hist")||"{}")||{};}catch(e){return{};}}
-function remember(){const h=hist(),add=(k,v)=>{v=String(v||"").trim();if(!v)return;const a=(h[k]||[]).filter(x=>x.toLowerCase()!==v.toLowerCase());a.unshift(v);h[k]=a.slice(0,25);};
+function remember(){if(DEMO)return;const h=hist(),add=(k,v)=>{v=String(v||"").trim();if(!v)return;const a=(h[k]||[]).filter(x=>x.toLowerCase()!==v.toLowerCase());a.unshift(v);h[k]=a.slice(0,25);};
   HIST_KEYS.forEach(k=>add(k,S.f[k]));S.lots.forEach(l=>LOT_HIST.forEach(k=>add("lot_"+k,l[k])));
   try{localStorage.setItem("cilc_hist",JSON.stringify(h));}catch(e){}renderDatalists();try{paintRecent();}catch(e){}}
 function renderDatalists(){const h=hist();let box=$("#dlBox");if(!box){box=document.createElement("div");box.id="dlBox";box.hidden=true;document.body.appendChild(box);}
@@ -1269,14 +1274,34 @@ const KEEP_SHIP=[...KEEP_SUP,"pl","booking","ctot","date","slipok","woodo","ispm
 function newInspection(){const m=modal(`<h3 style="margin:0 0 6px">${html("newT")}</h3><p class="hint" style="margin:0 0 12px">${html("newWarn")}</p><div class="ncopts newopts">
    <button type="button" class="ncopt" data-n="next"><span><b>${html("newNext")}</b><small>${html("newNextH")}</small></span></button>
    <button type="button" class="ncopt" data-n="same"><span><b>${html("newSame")}</b><small>${html("newSameH")}</small></span></button>
-   <button type="button" class="ncopt" data-n="empty"><span><b>${html("newEmpty")}</b><small>${html("newEmptyH")}</small></span></button></div>
+   <button type="button" class="ncopt" data-n="empty"><span><b>${html("newEmpty")}</b><small>${html("newEmptyH")}</small></span></button>${DEMO?"":`<button type="button" class="ncopt" data-n="demo"><span><b>▶ ${html("demo_btn")}</b><small>${html("demo_btnH")}</small></span></button>`}</div>
    <div class="btns" style="margin-top:12px"><button class="btn" data-n="x" type="button">${html("cancel")}</button></div>`);
-  m.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const v=b.dataset.n;m.remove();if(v==="x")return;startNew(v);});}
+  m.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const v=b.dataset.n;m.remove();if(v==="x")return;if(v==="demo"){demoStart();return;}startNew(v);});}
 function startNew(v){remember();const old=S;S=blank();
     if(v!=="empty")(v==="next"?KEEP_SHIP:KEEP_SUP).forEach(k=>{if(old.f[k])S.f[k]=old.f[k];});
     if(v==="next"){S.lots=old.lots.map(l=>Object.assign({},l));S.f.cnum=String((parseInt(old.f.cnum)||1)+1);if(old.f.qtyMan)S.f.qtyMan=old.f.qtyMan;}
     prefill();save(true);init();go(0);}
 
+/* ---- v1.57 demo mode: example inspection + step-by-step guide; real data kept aside ---- */
+function demoS(){const s=blank(),d=new Date(),day=n=>new Date(d.getTime()-n*864e5).toISOString().slice(0,10),today=day(0),pd=day(38);
+  Object.assign(s.f,{supplier:"Alpha Seafood S.A.",plant:"Alpha Seafood, Agadir plant",carrier:"Maersk",place:"Agadir cold store, dock 3",cont:"MSKU1234565",seal:"ML-4521873",pl:"PL-2026-0458",date:today,booking:"BKG-778812",cnum:"1",ctot:"2",
+    goods:"Frozen sardine and mackerel WR",origin:"Morocco",gross:"20450",frz:"BQF",pkg:"Carton",bpu:"1",stack:"Bundles",btype:"Pallet",palmat:"Wood",ispm:"Yes",woodo:"None",w25:"Yes",labelsOk:"Yes",csc:"Yes",
+    sound:"Yes",tight:"Yes",falsec:"Yes",unman:"Yes",tset:"-24",tinit:"-2.5",dock:"Yes",curtain:"Yes",tclose:"-9.5",trel:"-18.5",ttime:"2",genset:"No",trsn:"TT4-552310",trstart:"08:10",trtype:"Digital",clock:"Yes",rated:"Yes",trdays:"60",
+    prows:"10",risk:"C",inspec:"Yes",result:"Accepted",comments:"Demo inspection: example data only.",sstart:"08:30",send:"11:45",insp:"Demo Inspector",inspdt:today+"T11:55"});
+  s.lots=[{id:"dA",order:"M-4832",plant:"Alpha Seafood, Agadir plant",species:"Sardine",form:"WR",size:"10-15 PPK",grade:"A",pdate:pd,lot:"DKM573/6019",uw:"20"},
+          {id:"dB",order:"M-4832",plant:"Alpha Seafood, Agadir plant",species:"Mackerel",form:"WR",size:"4-6 PPK",grade:"A",pdate:pd,lot:"DKM574/6021",uw:"20"}];
+  const T=["-19.6","-20.1","-19.2","-21.0","-18.7","-19.9","-16.4","-20.4","-19.5","-20.8","-19.1","-20.0","-18.9","-19.7","-20.3","-19.4","-21.2","-19.8","-20.6","-19.3"];
+  for(let r=1;r<=10;r++)["L","R"].forEach((sd,j)=>{const k=sd+p2(r),i=(r-1)*2+j;s.bt[k]={it:r<6?[{l:"dA",u:"48"}]:r===6&&sd==="L"?[{l:"dA",u:"20"},{l:"dB",u:"28"}]:[{l:"dB",u:"48"}],t:T[i]};});
+  s.marks.I=[{id:"dm1",c:5,x:.46,y:.72,d:"Dirty floor near the doors",a:"Floor swept and washed before loading",s:"Accepted"}];
+  s.demo=true;return s;}
+function demoStart(){if(DEMO)return;try{save(true);}catch(e){}REAL=S;DEMO=true;S=demoS();document.documentElement.classList.add("demo");init();go(0);demoCard(vis()[0].dataset.t,true);toast(html("demo_intro"),6000);}
+function demoExit(){if(!DEMO)return;DEMO=false;S=REAL;REAL=null;document.documentElement.classList.remove("demo");const c=$("#demoCard");if(c)c.remove();init();go(0);toast(html("demo_done"),4000);}
+let demoMin=false;
+function demoCard(key,open){let c=$("#demoCard");if(!c){c=document.createElement("div");c.id="demoCard";const mn=$("#main");mn.parentNode.insertBefore(c,mn);}if(open)demoMin=false;
+  const V=vis(),last=step>=V.length-1;
+  c.innerHTML=`<div class="dhd"><span class="dtag">DEMO</span><b>${html("demo_t")}</b><span class="sp"></span><button type="button" class="btn x" id="demoMin">${demoMin?"▾":"▴"}</button></div>
+   ${demoMin?"":`<p>${html("demo_"+key)}</p><div class="btns"><button type="button" class="btn" id="demoX">${html("demo_exit")}</button>${last?"":`<button type="button" class="btn pri" id="demoNext">${html("demo_next")} ›</button>`}</div>`}`;
+  $("#demoMin").onclick=()=>{demoMin=!demoMin;demoCard(key);};const x=$("#demoX");if(x)x.onclick=demoExit;const n=$("#demoNext");if(n)n.onclick=()=>go(step+1);}
 /* ---- C2 loading mode: one row at a time, big buttons ---- */
 let lmRow=1,lmTimer=null;
 const lmIsOpen=()=>{const o=$("#lm");return !!(o&&!o.hidden);};
@@ -1996,7 +2021,7 @@ async function shareFiles(list){
   for(const x of list)await saveFile(x.blob,x.name,x.mime);
   toast(html("noShare",{f:esc(list.map(x=>x.name).join(", "))}),7000);}
 async function shareFile(blob,name,mime){return shareFiles([{blob,name,mime}]);}
-const fname=ext=>`CILC_${(S.f.cont||"NOCONTAINER").replace(/[^A-Za-z0-9]+/g,"")}_${S.f.date||new Date().toISOString().slice(0,10)}.${ext}`;
+const fname=ext=>`${DEMO?"DEMO_":""}CILC_${(S.f.cont||"NOCONTAINER").replace(/[^A-Za-z0-9]+/g,"")}_${S.f.date||new Date().toISOString().slice(0,10)}.${ext}`;
 let outVer=-1;
 /* The PDF carries the complete record inside it as one standard PDF attachment, cilc-data.json (every field, text only).
    Photos are not repeated: each photo is stored once, as the PDF's own image, and photos[].pdf_image gives its fingerprint
@@ -2039,7 +2064,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.56",SCHEMA_V=13;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.57",SCHEMA_V=13;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};
@@ -2432,7 +2457,7 @@ async function buildPdf(att,opt){opt=opt||{};await prepImages();
       y+=5;}
     /* temperature deviations (core reading above −14 °C) and corrective actions */
     if(DV.length){ensure(22);sec(8,y,194,`TEMPERATURE DEVIATIONS: CORE READING ABOVE -14 °C (${DV.length})`);y+=4.6;
-      col("#B42318","d");d.setLineWidth(.4);d.setLineDashPattern([1,1],0);d.setFillColor(255,255,255);d.rect(8,y,194,6.4,"FD");d.setLineDashPattern([],0);font(6,"normal");col(INK);utxt("Recorded on this checklist and on the loading plan. The loading plan is marked BY-PASS FIFO.",9.4,y+2.5,{maxW:158,size:6});font(6.6,"bold");col(RED);txt("BY-PASS FIFO",200,y+4,{align:"right"});y+=8;
+      col([180,35,24],"d");d.setLineWidth(.4);d.setLineDashPattern([1,1],0);d.setFillColor(255,255,255);d.rect(8,y,194,6.4,"FD");d.setLineDashPattern([],0);font(6,"normal");col(INK);utxt("Recorded on this checklist and on the loading plan. The loading plan is marked BY-PASS FIFO.",9.4,y+2.5,{maxW:158,size:6});font(6.6,"bold");col(RED);txt("BY-PASS FIFO",200,y+4,{align:"right"});y+=8;
       const tc=[[8,40,"LOCATION"],[48,17,"READING"],[65,93,"CORRECTIVE ACTION"],[158,44,"PHOTOS: READING · RE-CHECK"]];
       const hd=()=>{col(SOFT,"f");d.rect(8,y,194,3.8,"F");font(5.1,"bold");col(GREY);tc.forEach(([x,w,t])=>txt(t,x+1.2,y+2.7));y+=3.8;};hd();
       const th=15,tw=th*4/3;
@@ -2465,7 +2490,7 @@ async function buildPdf(att,opt){opt=opt||{};await prepImages();
 
   /* footers on every page */
   const N=d.getNumberOfPages(),gen="Generated "+new Date().toLocaleString("en-GB",{dateStyle:"short",timeStyle:"short"});
-  for(let p=1;p<=N;p++){d.setPage(p);const fy=289.5;col(LINE,"d");d.setLineWidth(.2);d.line(8,fy-2.6,202,fy-2.6);
+  for(let p=1;p<=N;p++){d.setPage(p);const fy=289.5;if(DEMO){try{d.setGState(new d.GState({opacity:.13}));}catch(e){}font(96,"bold");col([180,35,24]);txt("DEMO",105,175,{align:"center",angle:35});try{d.setGState(new d.GState({opacity:1}));}catch(e){}}col(LINE,"d");d.setLineWidth(.2);d.line(8,fy-2.6,202,fy-2.6);
     camG(8,fy-1.9);font(5.2,"italic");col(GREY);
     txt(p===1?("Photos are shown next to their fields."+(PL?"  Loading plan: page 2.":"")+(hasP2?`  Non-conformity details and photos: page ${PP}.`:"")):(PL&&p===2?"Loading plan (Appendix D). Row 1 = back of the container (reefer unit).":"Full-size photos are available in the photo grid (JPG) exported from the app."),11.8,fy);
     txt("This document is the property of Maison Denis. All rights reserved.   App v"+APP_VERSION+(S.id?"   Inspection ID "+S.id:""),8,fy+3);
