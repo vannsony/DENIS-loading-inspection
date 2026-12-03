@@ -1161,7 +1161,7 @@ function planTotals(){const R=nRows(),rows=Array(R).fill(0),rowsKg=Array(R).fill
   return{rows,rowsKg,lots,lotsKg,lotsB,g,gk,nb,noLot};}
 
 /* ---- lots (packing list) ---- */
-const LF=[["plant","plant",{}],["order","order",{}],["lot","lotno",{req:1}],["species","species",{}],["form","pform",{list:"formList",hint:"h_pform"}],["size","size",{}],["grade","grade",{}],["pdate","pdate",{type:"date"}],
+const LF=[["lot","lotno",{req:1,full:1}],["plant","plant",{}],["order","order",{}],["species","species",{}],["form","pform",{list:"formList",hint:"h_pform"}],["size","size",{}],["grade","grade",{}],["pdate","pdate",{type:"date"}],
   ["uw","uw",{type:"number",im:"decimal",unit:"kg",req:1}]];
 /* quick picks for species, grade and net weight per unit; values typed under "Other" are remembered on the phone and offered next time */
 const QUICK={species:{base:["Sardine","Mackerel"],lbl:{Sardine:"spSardine",Mackerel:"spMackerel"},hk:"q_species"},
@@ -2238,7 +2238,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.71",SCHEMA_V=13;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.72",SCHEMA_V=13;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};
