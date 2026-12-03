@@ -6,8 +6,8 @@ android {
         applicationId "com.maisondenis.inspection"
         minSdk 24
         targetSdk 34
-        versionCode 64
-        versionName "1.64"
+        versionCode 71
+        versionName "1.71"
     }
     // Release signing for Google Play: the key comes from environment variables (GitHub secrets), never from this file
     signingConfigs {
