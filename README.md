@@ -2,7 +2,7 @@
 
 © 2026 Maison Denis – All rights reserved.
 
-Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.75** (see *Version history* at the end).
+Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.78** (see *Version history* at the end).
 Works fully offline. At the end it creates the **PDF report** (checklist, loading plan, and problem pages only when needed) in `Downloads/DENIS/` and can share it (WhatsApp, email, Drive…).
 
 ## First launch
@@ -66,14 +66,14 @@ The form, photos included, is saved on the phone as you go.
 
 ## Version and file names
 Files are named **DENIS Container Loading Inspection vX.XX** (HTML app, APK, project zip). The version is set in three places, all to the same number:
-`APP_VERSION` in `web-src/app.html` (shown in the PDF footer and stored in the report), `versionName` in `app/build.gradle` (increase `versionCode` by 1 too), and `VERSION` in `web/sw.js`. Add 0.01 for every change: 1.75 → 1.76.
+`APP_VERSION` in `web-src/app.html` (shown in the PDF footer and stored in the report), `versionName` in `app/build.gradle` (increase `versionCode` by 1 too), and `VERSION` in `web/sw.js`. Add 0.01 for every change: 1.78 → 1.79.
 
 ## Build the APK
 
 ### Option A – Android Studio (about 5 minutes)
 1. Open this folder in Android Studio (Koala or newer), let Gradle sync.
 2. *Build → Build App Bundle(s) / APK(s) → Build APK(s)*.
-3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.75.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
+3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.78.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
 
 ### Option B – GitHub, no Android Studio
 Push this folder to a GitHub repository. The included workflow (`.github/workflows/build-apk.yml`) builds the APK automatically; download it from the run's **Artifacts** section.
@@ -226,3 +226,6 @@ The app was numbered **202610.xx** during its first builds (October 2026), then 
 | v1.73 | Steps in chronological order: 1 Shipment · 2 Before loading – container & pre-cooling (set point, pre-cooling, dock, curtain, new outside photos of the 4 sides, condition & non-conformities, security) · 3 Before loading – production lots · 4 Loading operation · 5 After loading – temperature control (door closing, truck release, transport, thermorecorder) · 6 Other photos · 7 Result & sign-off · 8 Review & PDF. Quantity and net weight moved from step 1 to the plan totals. Big green *Start loading now* button; while loading, a *Loading since …* bar with a red *Loading finished now* button, which then opens step 5. Data schema 14: `container_condition.exterior_photos`. |
 | v1.74 | Outside photos merged into the container drawings: 📷 under each side, automatic container detection with 4 adjustable corners, perspective straightening, photo shown inside the drawing on screen and in the PDF; the separate photo card is gone. |
 | v1.75 | Alignment: fields side by side now start their input boxes at the same height whatever the label length or language; front, back and interior drawings on one row at the same height, interior photo beside its explanation; the side-photo 📷 sits in the corner of each drawing. *Resume loading* button (green, with the start time) on the loading operation page once loading has started; after loading it shows the end time. Copyright notice (© 2026 Maison Denis – All rights reserved) on the welcome screen, in Setup, in the PDF footer and in the app file. |
+| v1.76 | Setup: *Install the app* section with the steps for this phone (Android Chrome, iPhone Safari, computer; *Install now* button when the browser offers it; already-installed and APK detected; a single .html file is told to open the web link instead, with *Copy link*). Setup backup bar (*Export / Import setup*, last backup date) always visible at the bottom of Setup. Header: 5 identical round-square buttons — ＋ new inspection, History, Setup, sunlight mode, language (globe with the language code). |
+| v1.77 | Container photos: a short instruction (what to frame, how to stand) before each side, front, back and interior photo, with *Take photo* / *From gallery*. Corner-fitting screen fits the phone screen (Use / Cancel always visible) and the page scrolls when touching the picture (only the 4 handles are draggable). Interior: one drawing in one frame with both open doors seen from inside (inner face, gasket, hinges — the outside locking bars removed), the interior photo shown inside it and a single 📷 on the drawing (the separate interior photo box is gone); also in the PDF. |
+| v1.78 | Interior photo taken from outside with both doors open; it goes through the same 4-corner fitting as the sides (handles on the outer corners of the open doors) and fills the whole interior drawing, doors included, on screen and in the PDF. *Adjust the fit* added to the interior photo menu. |
