@@ -2,7 +2,7 @@
 
 © 2026 Maison Denis – All rights reserved.
 
-Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.78** (see *Version history* at the end).
+Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.79** (see *Version history* at the end).
 Works fully offline. At the end it creates the **PDF report** (checklist, loading plan, and problem pages only when needed) in `Downloads/DENIS/` and can share it (WhatsApp, email, Drive…).
 
 ## First launch
@@ -20,7 +20,7 @@ The steps follow the order of the work at the loading place: shipment, then the 
 2. **Before loading · Container & pre-cooling**: button **Temperature requirements (frozen fish)** (the DENIS FCL loading rules, in the chosen language, with the corrective action and the 3+2 mirrored blast freezer stack); set point 📷 with the target −23 °C to −25 °C and approval by the Maison Denis representative when outside it; **after pre-cooling** 📷 (0 °C or colder, flagged red otherwise); sealed to a refrigerated dock? strip curtain?
    **Container photos (outside)**: the 📷 button under the left side, right side, front (doors) and back (reefer unit) drawings takes a photo of that side. The app finds the container in the photo (the large evenly coloured area around the middle; strongest edges as a fallback), places 4 round handles on its corners to check or drag, then straightens the photo (perspective) and fits it inside the drawing. Non-conformities are then marked on the real side. The fitted photo is also drawn in the PDF; the original photo (with its stamp) goes to the PDF photo pages and the record. Tap the 📷 again to adjust the fit, retake or remove.
    **Container condition & non-conformities**: pick a code (1–10) and tap the drawing where the non-conformity is (7 views; the interior view shows both doors opened on the sides, so their inner face can be marked). A window opens with 4 numbered parts: **1** type (code), **2** description and photos, **3** corrective action, ticking all that apply (no action needed / cleaned, dried, odour removed / repaired on site / damaged area protected / container replaced / other) plus a details box (required for "other"), **4** decision: **Accepted, no significant risk for the product** or **Rejected, risk too high for the product**. Under the drawings, a list shows every non-conformity with its decision (or "Decision needed"); tap a line or a marker to open it. Markers get a green ring when accepted and a black ring when rejected. Or tap **No non-conformity detected** (green). Interior photo 📷, 4 security checks, "Was the shipping company informed?" (informed / not significant + remark), general remark
-3. **Before loading · Production lots** (one tab per lot, ＋ to add; the lot no. comes first, next to the label scan button): one entry per production lot (order no., lot no., species, form, size, production date, net weight per unit, plant), each with a number and colour
+3. **Before loading · Production codes (lots)** (one tab per lot, ＋ to add). Fields in this order: production code (lot number, next to the label scan button), production date, production plant / producer, fish species, product form, net weight per unit, size, quality, order number: one entry per production lot (order no., lot no., species, form, size, production date, net weight per unit, plant), each with a number and colour
 4. **Loading operation** (loading plan & core temperatures), row 1 at the reefer unit to the doors. The big green **Start loading now** button in loading mode records the stuffing start time; **Loading finished now** records the end time (**Day +1** is ticked by itself after midnight) and goes straight to step 5.
    - **number of rows**: starts at about **20 rows for loose stacking** and **12 for bundles**; **+ Add a row** / **− Remove last row** under the last row (1 to 40). Removing a row that already has data asks first, then clears that row.
    - **Bundles**: 2 per row; per bundle: bundle no., lot(s) by number/colour with units (several lots per bundle possible), **units and net weight of the bundle**, core temperature + photo
@@ -66,14 +66,14 @@ The form, photos included, is saved on the phone as you go.
 
 ## Version and file names
 Files are named **DENIS Container Loading Inspection vX.XX** (HTML app, APK, project zip). The version is set in three places, all to the same number:
-`APP_VERSION` in `web-src/app.html` (shown in the PDF footer and stored in the report), `versionName` in `app/build.gradle` (increase `versionCode` by 1 too), and `VERSION` in `web/sw.js`. Add 0.01 for every change: 1.78 → 1.79.
+`APP_VERSION` in `web-src/app.html` (shown in the PDF footer and stored in the report), `versionName` in `app/build.gradle` (increase `versionCode` by 1 too), and `VERSION` in `web/sw.js`. Add 0.01 for every change: 1.79 → 1.80.
 
 ## Build the APK
 
 ### Option A – Android Studio (about 5 minutes)
 1. Open this folder in Android Studio (Koala or newer), let Gradle sync.
 2. *Build → Build App Bundle(s) / APK(s) → Build APK(s)*.
-3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.78.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
+3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.79.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
 
 ### Option B – GitHub, no Android Studio
 Push this folder to a GitHub repository. The included workflow (`.github/workflows/build-apk.yml`) builds the APK automatically; download it from the run's **Artifacts** section.
@@ -229,3 +229,4 @@ The app was numbered **202610.xx** during its first builds (October 2026), then 
 | v1.76 | Setup: *Install the app* section with the steps for this phone (Android Chrome, iPhone Safari, computer; *Install now* button when the browser offers it; already-installed and APK detected; a single .html file is told to open the web link instead, with *Copy link*). Setup backup bar (*Export / Import setup*, last backup date) always visible at the bottom of Setup. Header: 5 identical round-square buttons — ＋ new inspection, History, Setup, sunlight mode, language (globe with the language code). |
 | v1.77 | Container photos: a short instruction (what to frame, how to stand) before each side, front, back and interior photo, with *Take photo* / *From gallery*. Corner-fitting screen fits the phone screen (Use / Cancel always visible) and the page scrolls when touching the picture (only the 4 handles are draggable). Interior: one drawing in one frame with both open doors seen from inside (inner face, gasket, hinges — the outside locking bars removed), the interior photo shown inside it and a single 📷 on the drawing (the separate interior photo box is gone); also in the PDF. |
 | v1.78 | Interior photo taken from outside with both doors open; it goes through the same 4-corner fitting as the sides (handles on the outer corners of the open doors) and fills the whole interior drawing, doors included, on screen and in the PDF. *Adjust the fit* added to the interior photo menu. |
+| v1.79 | Step 3 renamed *Before loading · Production codes (lots)*; lot fields reordered and renamed: production code (lot number), production date, production plant / producer, fish species, product form, net weight per unit, size, quality, order number. |
