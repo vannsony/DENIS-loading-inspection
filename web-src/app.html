@@ -68,7 +68,9 @@ input:focus,textarea:focus{outline:2px solid var(--blue-2);outline-offset:0;bord
 textarea{min-height:70px;resize:vertical}
 .unit{position:relative}
 .unit input{padding-right:46px}
-.unit em{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted);font-size:13px}
+.unit em{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--ink);font-weight:600;font-size:14px;padding-left:8px;border-left:1.5px solid var(--line);line-height:20px;pointer-events:none;white-space:nowrap}
+.sgn{display:inline-flex;align-items:center;justify-content:center;gap:1px}.sgn i{font-style:normal}.sgn .sl{opacity:.35;font-weight:400;font-size:.8em}.sgn .sp,.sgn .sm{opacity:.55}.sgn:not(.pos) .sm,.sgn.pos .sp{opacity:1;color:var(--blue)}
+.suunit{flex:1 1 auto;min-width:0;display:flex;align-items:stretch}.suunit input{flex:1 1 auto;min-width:0;width:100%}
 /* camera button */
 .cam{flex:0 0 52px;width:52px;min-height:44px;border:1.5px dashed var(--blue-2);border-radius:8px;background:var(--soft);color:var(--blue);display:flex;align-items:center;justify-content:center;padding:0;position:relative;overflow:hidden;cursor:pointer}
 .cam svg{width:24px;height:24px}
@@ -1014,12 +1016,13 @@ const STEPS=[
    <div id="planBox"></div><div class="rowbtns"><button class="btn" type="button" data-rs="-1">− ${I_("delRow")}</button><button class="btn" type="button" data-rs="1">+ ${I_("addRow")}</button></div><p class="hint rowcount" id="rowCount"></p><div class="stats" id="stats2"></div>
    <div class="seqbox"><button class="btn" id="seqBtn" type="button">${I_("seqBtn")}</button><small class="hint" data-h="seq"></small></div></div>`+card("plTotals",`<div id="plTot"></div><div class="grid" style="margin-top:10px">${fld("qty",{im:"numeric"})}${fld("net",{type:"number",im:"decimal",unit:"kg"})}</div>`)+`<div class="card devcard" id="devCard" hidden><h3>${I_("devT")}</h3><div id="devBox"></div></div>`+card("",fld("plancm",{lbl:"planCm",hint:"x"}))+
   `<div id="riskCard">`+card("riskT",`<small class="hint" data-h="risk" style="margin:-4px 0 10px;display:block"></small><div id="rkFixed"></div><div class="ncopts" id="rkOpts" hidden>${["A","B","C"].map(v=>`<button type="button" class="ncopt rad" data-rk="${v}"><i></i><span>${I_("rk_"+v)}</span></button>`).join("")}</div>`)+`</div>`],
- ["st",()=>head("st")+`<div class="card stgate" id="stGate" hidden><p>⏳ ${I_("stGate")}</p><button type="button" class="btn pri" id="stGateBtn">${I_("lmOpen")}</button></div>`+
-  card("tempEnd",`<button class="btn trbtn tqbtn" type="button"><span class="ic">i</span><span>${I_("tq_open")}</span></button><div class="grid">${fld("tclose",{type:"text",im:"decimal",cls:"neg",unit:"°C",cam:true,req:1})}${fld("trel",{type:"text",im:"decimal",cls:"neg",unit:"°C",cam:true,req:1})}
-   ${fld("ttime",{type:"number",im:"decimal",step:"0.5",unit:"h"})}${seg("genset",["Yes","No"])}</div>`)+
+ ["st",()=>head("st")+
   card("thermo",`<button class="btn trbtn" id="trHelp" type="button"><span class="ic">i</span><span>${I_("tr_open")}</span></button><div class="grid"><div class="fld"><label>${I_("thermoPh")}<b class="req">*</b></label><div class="inrow"><small class="hint" data-h="thermoPh" style="margin:0;align-self:center"></small>${cam("thermo")}</div></div>
    ${fld("trsn",{cam:true,scan:1})}${fld("trstart",{type:"time"})}${seg("trtype",["Analog","Digital"])}${seg("clock",["Yes","No"],{wrap:"clockWrap"})}${seg("rated",["Yes","No"])}
-   ${fld("trdays",{type:"number",im:"numeric",unit:"<span data-i='days'></span>"})}</div>`)],
+   ${fld("trdays",{type:"number",im:"numeric",unit:"<span data-i='days'></span>"})}</div>`)+
+  `<div class="card stgate" id="stGate" hidden><p>⏳ ${I_("stGate")}</p><button type="button" class="btn pri" id="stGateBtn">${I_("lmOpen")}</button></div>`+
+  card("tempEnd",`<button class="btn trbtn tqbtn" type="button"><span class="ic">i</span><span>${I_("tq_open")}</span></button><div class="grid">${fld("tclose",{type:"text",im:"decimal",cls:"neg",unit:"°C",cam:true,req:1})}${fld("trel",{type:"text",im:"decimal",cls:"neg",unit:"°C",cam:true,req:1})}
+   ${fld("ttime",{type:"number",im:"decimal",step:"0.5",unit:"<span data-i='u_h'></span>"})}${seg("genset",["Yes","No"])}</div>`)],
  ["s6",()=>head("s6","photos")+
   `<div class="card"><div id="pxOther" style="margin-bottom:12px"></div><div class="btns"><button class="btn pri" id="btnCam" type="button">${I_("takePhoto")}</button><button class="btn" id="btnGal" type="button">${I_("fromGallery")}</button></div>
    <div class="ph" id="ph"></div><p class="hint" id="phCount" style="margin:10px 0 0"></p></div>`],
@@ -1272,7 +1275,8 @@ document.addEventListener("input",e=>{const el=e.target;if(!el.classList||!el.cl
   if(v.startsWith("+")){el.dataset.sg="+";v=v.slice(1);}else if(v.startsWith("-"))el.dataset.sg="-";
   else if(/^[0-9.]/.test(v)&&(el.dataset.sg||"-")==="-")v="-"+v;
   if(v!==el.value)el.value=v;sgnPaint(el);},true);
-function sgnPaint(el){const b=el.previousElementSibling;if(b&&b.classList.contains("sgn"))b.textContent=(el.dataset.sg||(el.value&&!el.value.startsWith("-")?"+":"-"))==="+"?"+":"−";}
+function sgnPaint(el){const b=el.previousElementSibling;if(!b||!b.classList.contains("sgn"))return;const p=(el.dataset.sg||(el.value&&!el.value.startsWith("-")?"+":"-"))==="+";
+  if(!b.firstElementChild)b.innerHTML='<i class="sp">+</i><i class="sl">/</i><i class="sm">−</i>';b.classList.toggle("pos",p);}
 function addSignButtons(){$$("input.neg:not([data-sgb])").forEach(el=>{el.dataset.sgb="1";const b=document.createElement("button");b.type="button";b.className="sgn";
   b.title=plainLbl("sgnT");b.setAttribute("aria-label",plainLbl("sgnT"));
   b.onclick=()=>{let v=el.value,sg=el.dataset.sg||(v&&!v.startsWith("-")?"+":"-");sg=sg==="-"?"+":"-";el.dataset.sg=sg;
@@ -1322,10 +1326,13 @@ function longPress(el,fn){let t=null,fired=false;const go=e=>{fired=false;clearT
   el.addEventListener("pointerdown",go);["pointerup","pointerleave","pointercancel","pointermove"].forEach(ev=>el.addEventListener(ev,e=>{if(ev!=="pointermove"||Math.abs(e.movementX)+Math.abs(e.movementY)>6)stop();}));
   el.addEventListener("contextmenu",e=>e.preventDefault());el.addEventListener("click",e=>{if(fired){e.stopImmediatePropagation();e.preventDefault();fired=false;}},true);}
 function askRemove(v,fn){confirmBox(html("rmChip",{v:esc(v)}),"rmBtn",fn);}
+const UNIT_OF={tset:"°C",tinit:"°C",tclose:"°C",trel:"°C",gross:"kg",ttime:"u_h",trdays:"days"};
+function fmtU(k,v){const u=UNIT_OF[k];v=String(v);if(!u)return esc(v);return esc(u==="°C"?v.replace(/^-/,"−"):v)+"&nbsp;"+esc(u.length>2?plainLbl(u):u);}
+function unitPad(){$$(".unit>em").forEach(e=>{const i=e.parentNode.querySelector("input");if(i&&e.offsetWidth)i.style.paddingRight=(e.offsetWidth+16)+"px";});}
 function recBox(el,k,vals,cur,pick,del){const at=el.closest(".inrow")||el.closest(".unit")||el;let box=at.nextElementSibling&&at.nextElementSibling.classList.contains("rchips")?at.nextElementSibling:null;
   if(!box){box=document.createElement("div");box.className="rchips";box.dataset.rk=k;at.after(box);}
   vals=vals.slice(0,(setupCfg().mode||{})[k]?12:REC_N);box.hidden=!vals.length;
-  box.innerHTML=vals.map((v,i)=>`<button type="button" class="rc${i===0&&(setupCfg().mode||{})[k]==="keep"?" kept":""}${String(cur||"").toLowerCase()===v.toLowerCase()?" on":""}" data-ix="${i}">${esc(v)}</button>`).join("");
+  box.innerHTML=vals.map((v,i)=>`<button type="button" class="rc${i===0&&(setupCfg().mode||{})[k]==="keep"?" kept":""}${String(cur||"").toLowerCase()===v.toLowerCase()?" on":""}" data-ix="${i}">${fmtU(k,v)}</button>`).join("");
   box.querySelectorAll(".rc").forEach(b=>{const v=vals[+b.dataset.ix];b.onclick=()=>pick(v);longPress(b,()=>askRemove(v,()=>del(v)));});}
 function paintRecent(){const h=hist(),md=setupCfg().mode||{};REC_F.forEach(k=>{const el=$("#f_"+k);if(!el)return;
   ddBtn(el,k,md[k]==="keep"?h[k]||[]:null);if(md[k]==="keep"){recBox(el,k,[],"",()=>{},()=>{});return;}
@@ -1335,7 +1342,7 @@ function paintRecent(){const h=hist(),md=setupCfg().mode||{};REC_F.forEach(k=>{c
 function ddBtn(el,k,vals){const row=el.closest(".inrow")||el.parentNode;let b=row.querySelector(".ddbtn");
   if(!vals){if(b)b.remove();return;}
   if(!b){b=document.createElement("button");b.type="button";b.className="ddbtn";b.setAttribute("aria-label","List");b.textContent="▾";el.after(b);}
-  b.onclick=()=>{const L=(hist()[k]||[]);const m=modal(`<p style="margin:0 0 6px"><b>${html(SET_LBL[k]||k)}</b></p><div class="ddlist">${L.map((v,i)=>`<button type="button" class="btn${String(S.f[k]||"").toLowerCase()===v.toLowerCase()?" pri":""}" data-ix="${i}">${esc(v)}</button>`).join("")||`<small class="hint">${html("setup_none")}</small>`}</div><p class="hint">${html("dd_type")}</p><div class="btns"><button type="button" class="btn" data-x="1">${html("cancel")}</button></div>`);
+  b.onclick=()=>{const L=(hist()[k]||[]);const m=modal(`<p style="margin:0 0 6px"><b>${html(SET_LBL[k]||k)}</b></p><div class="ddlist">${L.map((v,i)=>`<button type="button" class="btn${String(S.f[k]||"").toLowerCase()===v.toLowerCase()?" pri":""}" data-ix="${i}">${fmtU(k,v)}</button>`).join("")||`<small class="hint">${html("setup_none")}</small>`}</div><p class="hint">${html("dd_type")}</p><div class="btns"><button type="button" class="btn" data-x="1">${html("cancel")}</button></div>`);
     m.querySelectorAll("[data-ix]").forEach(x=>x.onclick=()=>{const v=L[+x.dataset.ix];S.f[k]=v;el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));save();m.remove();});
     m.querySelector("[data-x]").onclick=()=>m.remove();};}
 function paintRecentLots(){const h=hist();$$("#lotList [data-lk]").forEach(el=>{const k=el.dataset.lk;if(!REC_L.includes(k))return;const l=S.lots.find(x=>x.id===el.dataset.lid);if(!l)return;
@@ -1368,21 +1375,22 @@ function startNew(v){remember();const old=S;archive(old);S=blank();
 const SET_F=REC_F.slice(),SKEY="cilc_setup";
 function setupCfg(){try{return JSON.parse(localStorage.getItem(SKEY)||"{}")||{};}catch(e){return{};}}
 function setupSave(c){try{localStorage.setItem(SKEY,JSON.stringify(c));}catch(e){}}
-function setupSegs(){return $$('section.step[data-t="s1"] .seg[data-k],section.step[data-t="sb"] .seg[data-k],section.step[data-t="st"] .seg[data-k]').filter(e=>e.dataset.k!=="clock");}
+const SU_NOSET=["clock","sound","tight","falsec","unman"];
+function setupSegs(){return $$('section.step[data-t="s1"] .seg[data-k],section.step[data-t="sb"] .seg[data-k],section.step[data-t="st"] .seg[data-k]').filter(e=>!SU_NOSET.includes(e.dataset.k));}
 function lblOf(el){const w=el.closest(".fld")||el.closest(".row");let l=null;if(w)for(const c of w.children)if(c.tagName==="LABEL"||c.tagName==="SPAN"){l=c;break;}
   if(!l)return html(el.dataset.k||"");const t=l.cloneNode(true);t.querySelectorAll("small,.req,button").forEach(x=>x.remove());const v=t.textContent.trim();return v?t.innerHTML:html(el.dataset.k||"");}
 const SET_LBL={goods:"goodsDesc"},SET_GRP=[["s1",["supplier","plant","carrier","place","goods","origin","gross"]],["sb",["tset"]],["st",["ttime","trdays"]],["s7",["insp","ver"]]];
 const stepTag=t=>{const i=vis().findIndex(x=>x.dataset.t===t);return `<h4 class="sugrp">${i+1}/${vis().length} · ${html(t)}</h4>`;};
 function applySetup(){if(DEMO)return 0;const c=setupCfg(),h=hist();let n=0;
   SET_F.forEach(k=>{if((c.mode||{})[k]==="keep"&&!String(S.f[k]||"").trim()&&(h[k]||[])[0]){S.f[k]=h[k][0];n++;}});
-  Object.entries(c.def||{}).forEach(([k,v])=>{if(v&&!S.f[k]){S.f[k]=v;n++;}});return n;}
+  Object.entries(c.def||{}).forEach(([k,v])=>{if(v&&!S.f[k]&&!SU_NOSET.includes(k)){S.f[k]=v;n++;}});return n;}
 let w8o=false;
 function showSetup(focus){let ov=$("#setupOv");if(!ov){ov=document.createElement("div");ov.id="setupOv";ov.className="setupov";document.body.appendChild(ov);}
   const c=setupCfg(),h=hist();c.mode=c.mode||{};c.def=c.def||{};
   const fRow=k=>{const el=$("#f_"+k);if(!el)return"";const m=c.mode[k]||"",vals=h[k]||[];
     return `<div class="suf" data-sk="${k}"><div class="suh"><div><b>${html(SET_LBL[k]||k)}</b><small class="hint suex">${html("su_"+k)}</small></div><div class="seg sum"><button type="button" data-m="keep" class="${m==="keep"?"on":""}">${html("setup_keep")}</button><button type="button" data-m="choose" class="${m==="choose"?"on":""}">${html("setup_choose")}</button></div></div>
-      <div class="suc">${vals.length?vals.slice(0,12).map((v,i)=>`<span class="rc${i===0&&m==="keep"?" kept":""}" data-ix="${i}">${i===0&&m==="keep"?"★ ":""}${esc(v)}<button type="button" class="x" data-ix="${i}" aria-label="Remove">×</button></span>`).join(""):`<small class="hint">${html("setup_none")}</small>`}</div>
-      <div class="inrow"><input type="text" class="suin" autocomplete="off" placeholder="${esc(plainLbl("setup_addPh"))}" ${k!=="origin"&&el.getAttribute("list")?`list="${el.getAttribute("list")}"`:""} ${el.getAttribute("inputmode")?`inputmode="${el.getAttribute("inputmode")}"`:""}><button type="button" class="btn suadd">${html("setup_add")}</button></div></div>`;};
+      <div class="suc">${vals.length?vals.slice(0,12).map((v,i)=>`<span class="rc${i===0&&m==="keep"?" kept":""}" data-ix="${i}">${i===0&&m==="keep"?"★ ":""}${fmtU(k,v)}<button type="button" class="x" data-ix="${i}" aria-label="Remove">×</button></span>`).join(""):`<small class="hint">${html("setup_none")}</small>`}</div>
+      <div class="inrow">${(()=>{const u=UNIT_OF[k],inp=`<input type="text" class="suin${u==="°C"?" neg":""}" autocomplete="off" placeholder="${esc(plainLbl("setup_addPh"))}" ${k!=="origin"&&el.getAttribute("list")?`list="${el.getAttribute("list")}"`:""} ${el.getAttribute("inputmode")?`inputmode="${el.getAttribute("inputmode")}"`:""}>`;return u?`<div class="unit suunit">${inp}<em>${u.length>2?html(u):u}</em></div>`:inp;})()}<button type="button" class="btn suadd">${html("setup_add")}</button></div></div>`;};
   const D=c.def,L=D.stack==="Loose",np=!!D.btype&&D.btype!=="Pallet",NA={bpu:(!!D.frz&&D.frz!=="BQF")||D.pkg==="Nude",btype:L,palmat:L||np,ispm:L||np||D.palmat==="Plastic",slipok:L||(!!D.btype&&D.btype!=="Slip"),w25:D.btype==="Tote"};
   let chg=false;Object.keys(NA).forEach(k=>{if(NA[k]&&D[k]){delete D[k];chg=true;}});if(chg)setupSave(c);
   const ill=()=>{const o=$(".stackill");if(!o)return"";return o.outerHTML.replace(/class="stacktile/g,'class="sutile').replace(/data-pick="([^"]*)"/g,(m,v)=>`data-pick="${v}"${D.stack===v?' data-on="1"':""}`);};
@@ -1620,7 +1628,7 @@ function alignFlds(root){const R=root||$("section.step.on");if(!R)return;R.query
   const L=F.map(f=>f.querySelector(":scope>label")).filter(Boolean);L.forEach(l=>l.style.minHeight="");if(L.length<2)return;const rows=[];
   L.forEach(l=>{const t=Math.round(l.getBoundingClientRect().top);let r=rows.find(x=>Math.abs(x.t-t)<6);if(!r)rows.push(r={t,l:[]});r.l.push(l);});
   rows.forEach(r=>{if(r.l.length<2)return;const m=Math.max(...r.l.map(l=>l.getBoundingClientRect().height));r.l.forEach(l=>l.style.minHeight=m+"px");});});}
-let alT=null;const alignSoon=()=>{clearTimeout(alT);alT=setTimeout(()=>alignFlds(),60);};addEventListener("resize",alignSoon);
+let alT=null;const alignSoon=()=>{clearTimeout(alT);alT=setTimeout(()=>{unitPad();alignFlds();},60);};addEventListener("resize",alignSoon);
 function lmRender(){const o=$("#lm");if(!o)return;const R=nRows(),r=lmRow,B=!isLoose(),z=S.f.risk==="A"?zoneOf(r,R):null;
   const chips=its=>its.map(([l,u])=>{const i=lotIdx(l);return i<0?"":`<span class="lmlot"><span class="lchip" style="background:${lotCol(i)}">#${i+1}</span> ${esc(fmtN(num(u)||0))}</span>`;}).join("");
   const lotBtns=(sel,attr)=>S.lots.map((l,i)=>`<button type="button" class="lmlc${sel===l.id?" on":""}" style="--lc:${lotCol(i)}" ${attr}="${l.id}" title="${esc(l.lot||"")}">#${i+1}${l.lot?`<small>${esc(l.lot)}</small>`:""}</button>`).join("");
@@ -2379,7 +2387,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.79",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.80",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};

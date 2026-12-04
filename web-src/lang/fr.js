@@ -872,4 +872,5 @@ lf_plant:"Usine de production / Producteur",
 lf_uw:"Poids net par unité",
 lf_grade:"Qualité",
 lf_order:"N° de commande",
+u_h:"heures",
 };

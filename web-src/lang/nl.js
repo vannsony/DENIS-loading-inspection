@@ -865,4 +865,5 @@ lf_plant:"Productiefabriek / Producent",
 lf_uw:"Nettogewicht per eenheid",
 lf_grade:"Kwaliteit",
 lf_order:"Ordernummer",
+u_h:"uur",
 };

@@ -865,4 +865,5 @@ lf_plant:"Fábrica de produção / Produtor",
 lf_uw:"Peso líquido por unidade",
 lf_grade:"Qualidade",
 lf_order:"N.º de encomenda",
+u_h:"horas",
 };

@@ -2,7 +2,7 @@
 
 © 2026 Maison Denis – All rights reserved.
 
-Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.79** (see *Version history* at the end).
+Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.80** (see *Version history* at the end).
 Works fully offline. At the end it creates the **PDF report** (checklist, loading plan, and problem pages only when needed) in `Downloads/DENIS/` and can share it (WhatsApp, email, Drive…).
 
 ## First launch
@@ -36,7 +36,7 @@ The steps follow the order of the work at the loading place: shipment, then the 
    - temperature boxes have a **+/−** key: digits typed become negative automatically (frozen goods), tap it for a positive value
    - **core temperature rules** (DENIS temperature requirements): −18 °C or colder (green), tolerance down to −14 °C at stuffing (orange), above −14 °C = stop loading (red). The number and position of readings follow the **temperature risk level** set in Setup (A: back / middle / doors, B: 6 readings, C: every bundle or row); a live counter shows what is still missing (for A, the back, middle and door thirds of the container). Each reading needs a photo showing the thermometer **and the product label**.
    - **Temperature deviations**: every reading above −14 °C opens a corrective action record. −14 to −10 °C: loading stopped and buyer's agent informed, time in blast freezer (min. 3 h), stacked for airflow, re-check temperature + photo (loading resumes only at −18 °C or colder). Above −10 °C: buyer's agent informed, lot quarantined, buyer's agent decision.
-5. **After loading · Temperature control**: container temperature **at door closing** 📷 (start of pull-down); **return air at truck release** 📷 (−15 °C or colder: until then the app says the truck must not leave); transport time and genset; thermorecorder (Appendix E help): photo in place, serial no. 📷, start time, type, clock sound (analog), rated −25 °C, recording time. If loading is not finished yet, the page says so and opens loading mode.
+5. **After loading · Temperature control**: first the thermorecorder (Appendix E help): photo in place, serial no. 📷, start time, type, clock sound (analog), rated −25 °C, recording time (days); then container temperature **at door closing** 📷 (start of pull-down); **return air at truck release** 📷 (−15 °C or colder: until then the app says the truck must not leave); transport time (hours) and genset. If loading is not finished yet, the page says so and opens loading mode.
 6. **Other photos**: non-standard photos with a caption
 7. **Result & sign-off**
 8. **Review**: lists what is missing (warnings such as a container check digit never block), then **Create PDF** (saved to Downloads/DENIS) and **Share PDF** (WhatsApp, email, Drive…). The PDF is the only file to send: it carries the complete record for the database inside it (see below). **Save photo grid** still saves all photos as one picture if wanted. If sharing fails, the app says why; in a browser that cannot share files, the file is saved instead and the app says so. If anything was changed after the PDF was made, Share makes it again first, so what is shared is always up to date.
@@ -66,14 +66,14 @@ The form, photos included, is saved on the phone as you go.
 
 ## Version and file names
 Files are named **DENIS Container Loading Inspection vX.XX** (HTML app, APK, project zip). The version is set in three places, all to the same number:
-`APP_VERSION` in `web-src/app.html` (shown in the PDF footer and stored in the report), `versionName` in `app/build.gradle` (increase `versionCode` by 1 too), and `VERSION` in `web/sw.js`. Add 0.01 for every change: 1.79 → 1.80.
+`APP_VERSION` in `web-src/app.html` (shown in the PDF footer and stored in the report), `versionName` in `app/build.gradle` (increase `versionCode` by 1 too), and `VERSION` in `web/sw.js`. Add 0.01 for every change: 1.80 → 1.81.
 
 ## Build the APK
 
 ### Option A – Android Studio (about 5 minutes)
 1. Open this folder in Android Studio (Koala or newer), let Gradle sync.
 2. *Build → Build App Bundle(s) / APK(s) → Build APK(s)*.
-3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.79.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
+3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.80.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
 
 ### Option B – GitHub, no Android Studio
 Push this folder to a GitHub repository. The included workflow (`.github/workflows/build-apk.yml`) builds the APK automatically; download it from the run's **Artifacts** section.
@@ -230,3 +230,4 @@ The app was numbered **202610.xx** during its first builds (October 2026), then 
 | v1.77 | Container photos: a short instruction (what to frame, how to stand) before each side, front, back and interior photo, with *Take photo* / *From gallery*. Corner-fitting screen fits the phone screen (Use / Cancel always visible) and the page scrolls when touching the picture (only the 4 handles are draggable). Interior: one drawing in one frame with both open doors seen from inside (inner face, gasket, hinges — the outside locking bars removed), the interior photo shown inside it and a single 📷 on the drawing (the separate interior photo box is gone); also in the PDF. |
 | v1.78 | Interior photo taken from outside with both doors open; it goes through the same 4-corner fitting as the sides (handles on the outer corners of the open doors) and fills the whole interior drawing, doors included, on screen and in the PDF. *Adjust the fit* added to the interior photo menu. |
 | v1.79 | Step 3 renamed *Before loading · Production codes (lots)*; lot fields reordered and renamed: production code (lot number), production date, production plant / producer, fish species, product form, net weight per unit, size, quality, order number. |
+| v1.80 | Every °C field (app and Setup) has a **+/−** button in front of it, so temperatures can be typed on number pads without a minus key; the active sign is highlighted. Units are shown clearly beside each value (°C, kg, hours, days), also on the quick buttons (e.g. −24 °C, 2 hours, 60 days). The security points (structurally sound, weather tight, no false compartment, no unmanifested materials) are no longer set in Setup: they are answered for each container. Step 5: the thermorecorder comes first, then the door-closing and truck-release temperatures. |

@@ -872,4 +872,5 @@ lf_plant:"Production plant / Producer",
 lf_uw:"Net weight per unit",
 lf_grade:"Quality",
 lf_order:"Order number",
+u_h:"hours",
 };
