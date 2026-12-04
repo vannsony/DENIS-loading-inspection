@@ -846,4 +846,16 @@ in_copy:"Copiar link",
 in_copied:"Link copiado",
 in_other:"Outros telemóveis",
 in_apkH:"Android: recomenda-se a aplicação APK (peça ao seu contacto Maison Denis): os dados ficam mais seguros e lê números e etiquetas NFC.",
+/* v1.77 */
+phi_t:"Antes de tirar a foto",
+phi_side:"Afaste-se o suficiente para ter todo o lado na foto, com os 4 cantos visíveis. Fique de frente para o meio e segure o telemóvel direito. Depois pode ajustar os 4 cantos.",
+phi_front:"Portas fechadas. Fique de frente para as portas, longe o bastante para ver toda a frente com os 4 cantos, as barras de fecho e o selo. Segure o telemóvel direito.",
+phi_back:"Fique de frente para a unidade de frio, longe o bastante para ver toda a traseira com os 4 cantos e o visor do controlador. Segure o telemóvel direito.",
+phi_int:"Portas abertas, contentor vazio e limpo. Fique nas portas, ao centro, e fotografe todo o interior: piso, paredes, teto e parede do fundo (lado da unidade).",
+h_interior:"Foto do interior vazio e limpo antes da carga, tirada das portas (📷 no desenho). No desenho, as duas portas abertas são vistas por dentro, de cada lado: marque aí qualquer não conformidade da face interior.",
+/* v1.78 */
+fit_tI:"Ajustar o interior",
+fit_hI:"Arraste as 4 pegas redondas para os cantos exteriores das duas portas abertas (em cima e em baixo). A foto é então ajustada ao desenho do interior, com as portas.",
+phi_int:"Portas totalmente abertas, contentor vazio e limpo. Fique do lado de fora, em frente à abertura, longe o bastante para ter as duas portas abertas e todo o interior na foto: piso, paredes, teto e parede do fundo (lado da unidade).",
+h_interior:"Foto do contentor vazio e limpo antes da carga, tirada de fora com as duas portas abertas (📷 no desenho): as portas abertas e todo o interior. No desenho, marque nas portas qualquer não conformidade da face interior.",
 };

@@ -853,4 +853,16 @@ in_copy:"Copy link",
 in_copied:"Link copied",
 in_other:"Other phones",
 in_apkH:"Android: the APK app (from your Maison Denis contact) is recommended: its data is safest and it can read numbers and NFC tags.",
+/* v1.77 */
+phi_t:"Before taking the photo",
+phi_side:"Stand back far enough to get the whole side in the photo, with its 4 corners visible. Face the middle of the side and hold the phone level. You can then adjust the 4 corners.",
+phi_front:"Doors closed. Stand facing the doors, far enough to see the whole front with its 4 corners, the locking bars and the seal. Hold the phone level.",
+phi_back:"Stand facing the reefer unit, far enough to see the whole back with its 4 corners and the controller display. Hold the phone level.",
+phi_int:"Doors open, container empty and clean. Stand at the doors, in the middle, and take the whole inside: floor, walls, ceiling and the back wall (reefer end).",
+h_interior:"Photo of the empty, clean interior before loading, taken from the doors (📷 on the drawing). On the drawing, the two open doors are seen from inside, on each side: mark any non-conformity on their inner face there.",
+/* v1.78 */
+fit_tI:"Fit the interior",
+fit_hI:"Drag the 4 round handles onto the outer corners of the two open doors (top and bottom). The photo is then fitted into the interior drawing, doors included.",
+phi_int:"Doors fully open, container empty and clean. Stand outside, in front of the doorway, far enough back to get both open doors and the whole inside in the photo: floor, walls, ceiling and the back wall (reefer end).",
+h_interior:"Photo of the empty, clean container before loading, taken from outside with both doors open (📷 on the drawing): the open doors and the whole inside. On the drawing, mark any non-conformity of the doors' inner face on the doors.",
 };

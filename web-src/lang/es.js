@@ -853,4 +853,16 @@ in_copy:"Copiar enlace",
 in_copied:"Enlace copiado",
 in_other:"Otros teléfonos",
 in_apkH:"Android: se recomienda la aplicación APK (pídala a su contacto de Maison Denis): sus datos están más seguros y lee números y etiquetas NFC.",
+/* v1.77 */
+phi_t:"Antes de tomar la foto",
+phi_side:"Aléjese lo suficiente para que todo el lado quepa en la foto, con sus 4 esquinas visibles. Colóquese frente al centro y mantenga el teléfono recto. Luego podrá ajustar las 4 esquinas.",
+phi_front:"Puertas cerradas. Colóquese frente a las puertas, lo bastante lejos para ver todo el frente con sus 4 esquinas, las barras de cierre y el precinto. Mantenga el teléfono recto.",
+phi_back:"Colóquese frente al equipo de frío, lo bastante lejos para ver todo el fondo con sus 4 esquinas y la pantalla del controlador. Mantenga el teléfono recto.",
+phi_int:"Puertas abiertas, contenedor vacío y limpio. Colóquese en las puertas, en el centro, y tome todo el interior: piso, paredes, techo y pared del fondo (lado del equipo).",
+h_interior:"Foto del interior vacío y limpio antes de cargar, tomada desde las puertas (📷 en el dibujo). En el dibujo, las dos puertas abiertas se ven desde dentro, a cada lado: marque allí cualquier no conformidad de su cara interior.",
+/* v1.78 */
+fit_tI:"Ajustar el interior",
+fit_hI:"Arrastre las 4 asas redondas a las esquinas exteriores de las dos puertas abiertas (arriba y abajo). La foto se ajusta entonces al dibujo del interior, puertas incluidas.",
+phi_int:"Puertas totalmente abiertas, contenedor vacío y limpio. Colóquese fuera, frente a la abertura, lo bastante lejos para que las dos puertas abiertas y todo el interior salgan en la foto: piso, paredes, techo y pared del fondo (lado del equipo).",
+h_interior:"Foto del contenedor vacío y limpio antes de cargar, tomada desde fuera con las dos puertas abiertas (📷 en el dibujo): las puertas abiertas y todo el interior. En el dibujo, marque en las puertas cualquier no conformidad de su cara interior.",
 };

@@ -853,4 +853,16 @@ in_copy:"Copier le lien",
 in_copied:"Lien copié",
 in_other:"Autres téléphones",
 in_apkH:"Android : l'application APK (auprès de votre contact Maison Denis) est recommandée : ses données sont les plus sûres et elle lit les numéros et les puces NFC.",
+/* v1.77 */
+phi_t:"Avant de prendre la photo",
+phi_side:"Reculez assez pour avoir toute la face dans la photo, avec ses 4 coins visibles. Placez-vous face au milieu et tenez le téléphone droit. Vous pourrez ensuite ajuster les 4 coins.",
+phi_front:"Portes fermées. Placez-vous face aux portes, assez loin pour voir toute la face avant avec ses 4 coins, les barres de fermeture et le scellé. Tenez le téléphone droit.",
+phi_back:"Placez-vous face au groupe frigorifique, assez loin pour voir tout l'arrière avec ses 4 coins et l'afficheur du contrôleur. Tenez le téléphone droit.",
+phi_int:"Portes ouvertes, conteneur vide et propre. Placez-vous aux portes, au milieu, et prenez tout l'intérieur : plancher, parois, plafond et paroi du fond (côté groupe).",
+h_interior:"Photo de l'intérieur vide et propre avant chargement, prise depuis les portes (📷 sur le dessin). Sur le dessin, les deux portes ouvertes sont vues de l'intérieur, de chaque côté : marquez-y toute non-conformité de leur face intérieure.",
+/* v1.78 */
+fit_tI:"Ajuster l'intérieur",
+fit_hI:"Placez les 4 poignées rondes sur les coins extérieurs des deux portes ouvertes (haut et bas). La photo est alors ajustée dans le dessin de l'intérieur, portes comprises.",
+phi_int:"Portes grandes ouvertes, conteneur vide et propre. Placez-vous dehors, face à l'ouverture, assez loin pour avoir les deux portes ouvertes et tout l'intérieur dans la photo : plancher, parois, plafond et paroi du fond (côté groupe).",
+h_interior:"Photo du conteneur vide et propre avant chargement, prise de l'extérieur, portes grandes ouvertes (📷 sur le dessin) : les portes ouvertes et tout l'intérieur. Sur le dessin, marquez sur les portes toute non-conformité de leur face intérieure.",
 };

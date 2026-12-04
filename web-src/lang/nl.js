@@ -846,4 +846,16 @@ in_copy:"Link kopiëren",
 in_copied:"Link gekopieerd",
 in_other:"Andere telefoons",
 in_apkH:"Android: de APK-app (via uw Maison Denis-contact) wordt aanbevolen: de gegevens zijn het veiligst en hij leest nummers en NFC-tags.",
+/* v1.77 */
+phi_t:"Voordat u de foto maakt",
+phi_side:"Ga ver genoeg achteruit om de hele zijde met de 4 hoeken in beeld te krijgen. Sta recht voor het midden en houd de telefoon recht. Daarna kunt u de 4 hoeken aanpassen.",
+phi_front:"Deuren dicht. Sta voor de deuren, ver genoeg om de hele voorkant met de 4 hoeken, de sluitstangen en het zegel te zien. Houd de telefoon recht.",
+phi_back:"Sta voor de koelunit, ver genoeg om de hele achterkant met de 4 hoeken en het display van de regelaar te zien. Houd de telefoon recht.",
+phi_int:"Deuren open, container leeg en schoon. Sta in het midden bij de deuren en fotografeer de hele binnenkant: vloer, wanden, plafond en achterwand (koelunit-zijde).",
+h_interior:"Foto van de lege, schone binnenkant vóór het laden, genomen vanaf de deuren (📷 op de tekening). Op de tekening zijn de twee open deuren van binnenuit gezien, aan elke kant: markeer daar elk gebrek aan hun binnenkant.",
+/* v1.78 */
+fit_tI:"Binnenkant passend maken",
+fit_hI:"Sleep de 4 ronde grepen naar de buitenhoeken van de twee open deuren (boven en onder). De foto wordt dan in de tekening van de binnenkant geplaatst, deuren inbegrepen.",
+phi_int:"Deuren helemaal open, container leeg en schoon. Sta buiten, voor de opening, ver genoeg om beide open deuren en de hele binnenkant op de foto te krijgen: vloer, wanden, plafond en achterwand (koelunit-zijde).",
+h_interior:"Foto van de lege, schone container vóór het laden, van buitenaf genomen met beide deuren open (📷 op de tekening): de open deuren en de hele binnenkant. Markeer op de tekening elk gebrek aan de binnenkant van de deuren op de deuren.",
 };

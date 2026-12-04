@@ -595,7 +595,7 @@ body.lmon{overflow:hidden}
 .views3{display:flex!important;flex-wrap:wrap;align-items:flex-start!important;gap:16px 18px}.views3 .introw{display:contents}
 .views3 .view{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;max-width:100%;width:min-content;min-width:110px}
 .views3 .pad{height:var(--vh,150px);width:auto!important;max-width:100%}
-.views3 .vl{width:100%}
+.views3 .vl{width:100%}.vbhint{flex:1 1 100%;margin:0}.modal .btn>svg,.ddlist .btn>svg{width:20px;height:20px;flex:0 0 20px;vertical-align:-4px;margin-right:6px}.pad .vcam.need{box-shadow:0 0 0 3px #E8A33D}
 .views3 .intph{flex:1 1 100%;max-width:none;display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:start}.views3 .intph>label{min-height:0;grid-column:2;grid-row:1;margin:0}.views3 .intph>.cam{grid-column:1;grid-row:1/3;align-self:start}.views3 .intph>small{grid-column:2;grid-row:2;margin:0}.views3 .intph .cam{height:var(--vh,150px);width:auto!important;max-width:100%;aspect-ratio:4/3}
 @media (max-width:480px){.views3{--vh:112px;gap:14px 12px}}
 #lmOpen.lmres{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1f9d55,#167a42)!important;border-color:#167a42!important;color:#fff;text-align:left;animation:lmpulse 2.2s ease-in-out infinite}
@@ -605,10 +605,10 @@ body.lmon{overflow:hidden}
 .vl>span{flex:1;min-width:0}
 #fitOv{position:fixed;inset:0;z-index:78;background:rgba(10,16,28,.94);color:#fff;overflow:auto}#fitOv[hidden]{display:none}
 .fitin{max-width:760px;margin:0 auto;padding:14px 12px 24px;display:grid;gap:10px}.fitin .hint{color:#cfd6e4;margin:0}.fitin .l2{color:#9fb6e8}
-.fitstage{position:relative;width:100%;touch-action:none;user-select:none}.fitstage img{display:block;width:100%;height:auto;border-radius:6px}
+.fitstage{position:relative;width:fit-content;max-width:100%;margin:0 auto;user-select:none}.fitstage img{display:block;max-width:100%;max-height:calc(100dvh - 300px);min-height:120px;width:auto;height:auto;border-radius:6px}
 .fitsvg{position:absolute;left:0;top:0;pointer-events:none}.fq{fill:rgba(37,103,207,.18);stroke:#4ea1ff;stroke-width:2.5}
 .fh{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(37,103,207,.35);border:3px solid #fff;box-shadow:0 0 0 2px #2567CF;touch-action:none;cursor:grab}
-.fitbtns{display:flex;gap:10px}.fitbtns .btn{flex:1}.fclph{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fclc{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--soft)}.fclc>span{font-weight:600;font-size:14px;line-height:1.25;min-width:0}.fclc .cam{align-self:flex-end}
+.fitbtns{display:flex;gap:10px}.fitbtns .btn{flex:1}.fitbtns:last-child{position:sticky;bottom:0;background:rgba(10,16,28,.96);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}.fh{touch-action:none}.fclph{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fclc{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--soft)}.fclc>span{font-weight:600;font-size:14px;line-height:1.25;min-width:0}.fclc .cam{align-self:flex-end}
 .lmstart{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:18px;background:linear-gradient(135deg,#1f9d55,#167a42);color:#fff;padding:16px 18px;margin:4px 0 14px;text-align:left;box-shadow:0 6px 18px rgba(22,122,66,.35);animation:lmpulse 2.2s ease-in-out infinite;cursor:pointer}
 .lmstart .lsi{flex:0 0 52px;height:52px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:24px}
 .lmstart .lst{display:grid;gap:3px;min-width:0}.lmstart b{font-size:19px;line-height:1.2}.lmstart small{font-size:13px;opacity:.9;line-height:1.3}.lmstart .l2{color:#fff;opacity:.9}
@@ -1092,10 +1092,10 @@ function paintToggles(){const mc=markCount();if(mc&&S.f.nodef){S.f.nodef="";save
 /* ---------- defects & drawings ---------- */
 function buildDefects(){$("#codes").innerHTML=Array.from({length:10},(_,i)=>`<button type="button" data-c="${i+1}"><b>${i+1}</b>${I_("d"+(i+1))}</button>`).join("");
   $$("#codes button").forEach(b=>b.onclick=()=>{code=+b.dataset.c;paintCodes();});paintCodes();
-  const view=id=>{const v=VIEWS[id],e=VIEWS.ends[id],ph=VPH.includes(id);return `<div class="view"><div class="pad" data-f="${id}" style="aspect-ratio:${v.w}/${v.h}">${ph?`<img class="vph" data-vp="${id}" alt="" hidden>`:""}${viewSVG(id)}${ph?`<button type="button" class="vcam" data-vc="${id}" aria-label="${esc(plainLbl("ext_"+id))}">${CAM_SVG}</button>`:""}</div>
+  const view=id=>{const v=VIEWS[id],e=VIEWS.ends[id],ph=VPH.includes(id)||id==="I",pk=id==="I"?"interior":"ext_"+id,ib=v.ph?` style="left:${(v.ph.x/v.w*100).toFixed(2)}%;width:${(v.ph.w/v.w*100).toFixed(2)}%"`:"";return `<div class="view"><div class="pad" data-f="${id}" style="aspect-ratio:${v.w}/${v.h}">${ph?`<img class="vph" data-vp="${id}" alt=""${ib} hidden>`:""}${viewSVG(id)}${ph?`<button type="button" class="vcam" data-vc="${id}" data-ph="${pk}" aria-label="${esc(plainLbl(id==="I"?"v_I":pk))}">${CAM_SVG}</button>`:""}</div>
     <div class="vl">${e[0]?SYM[e[0]]:'<i class="sym"></i>'}<span>${I_("v_"+id)} <b class="cnt" id="cnt_${id}"></b></span>${e[1]?SYM[e[1]]:'<i class="sym"></i>'}</div></div>`;};
   $("#viewsA").innerHTML=["L","R","T","B"].map(view).join("");
-  $("#viewsB").innerHTML=["F","K"].map(view).join("")+`<div class="introw">${view("I")}<div class="intph"><label style="font-size:12px;color:var(--muted);font-weight:600;display:flex;gap:4px">${I_("v_I")}<b class="req">*</b></label>${cam("interior")}<small class="hint" data-h="interior"></small></div></div>`;
+  $("#viewsB").innerHTML=["F","K","I"].map(view).join("")+`<small class="hint vbhint" data-h="interior"></small>`;
   vcamBind();
   $$(".pad").forEach(p=>p.addEventListener("click",e=>{if(e.target.closest(".mk"))return;const r=p.getBoundingClientRect();
     const m={id:uid(),c:code,x:+((e.clientX-r.left)/r.width).toFixed(3),y:+((e.clientY-r.top)/r.height).toFixed(3),d:"",a:"",s:""};S.marks[p.dataset.f].push(m);S.lastMk=p.dataset.f;paintMarks();save();ncSheet(p.dataset.f,m.id,true);}));}
@@ -1467,14 +1467,22 @@ function showHist(){let ov=$("#histOv");if(!ov){ov=document.createElement("div")
       S=e.s;if(e.pdf)idbSet("pdf_"+S.id,e.pdf);save(true);init();go(0);close();});});});}
 /* ---- v1.74 outside photos inside the container drawings: detect the container, straighten it (perspective) and fit it in the side's box ---- */
 const VPH=["L","R","F","K"];
-function paintVph(){VPH.forEach(id=>{const im=$(`.vph[data-vp="${id}"]`);if(!im)return;const w=S.fph["extw_"+id];im.hidden=!w;if(w&&im.getAttribute("src")!==w)im.src=w;
-  const pad=im.closest(".pad");if(pad)pad.classList.toggle("hasph",!!w);const b=$(`.vcam[data-vc="${id}"]`);if(b)b.classList.toggle("on",!!S.fph["ext_"+id]);});}
+function paintVph(){if(S.fph.interior&&!S.fph.extw_I)intCrop();VPH.concat("I").forEach(id=>{const im=$(`.vph[data-vp="${id}"]`);if(!im)return;const w=S.fph["extw_"+id];im.hidden=!w;if(w&&im.getAttribute("src")!==w)im.src=w;
+  const pad=im.closest(".pad");if(pad)pad.classList.toggle("hasph",!!w);const b=$(`.vcam[data-vc="${id}"]`);if(b)b.classList.toggle("on",!!S.fph[id==="I"?"interior":"ext_"+id]);});}
+/* interior photo: centre-cropped to the inside part of the drawing (between the two doors) */
+let intBusy=false;async function intCrop(){if(intBusy||!S.fph.interior)return;intBusy=true;try{const im=await loadImg(S.fph.interior),v=VIEWS.I,ar=v.w/v.h,W=im.width,H=im.height;let sw=W,sh=W/ar;if(sh>H){sh=H;sw=H*ar;}
+  const c=document.createElement("canvas");c.width=Math.round(Math.min(sw,460));c.height=Math.round(c.width/ar);c.getContext("2d").drawImage(im,(W-sw)/2,(H-sh)/2,sw,sh,0,0,c.width,c.height);S.fph.extw_I=c.toDataURL("image/jpeg",.8);c.width=c.height=0;save(true);paintVph();}catch(e){}intBusy=false;}
 function vcamBind(){$$(".vcam").forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.vc,k="ext_"+id;
-  if(!S.fph[k]){phTarget={t:"f",k};pickImg(true);return;}
+  const k2=id==="I"?"interior":k;if(!S.fph[k2]){phHelp(id,k2);return;}if(id==="I"){const m=modal(`<p style="margin:0 0 10px"><b>${html("v_I")}</b></p><div class="ddlist"><button type="button" class="btn" data-a="adj">⤢ ${html("vph_adjust")}</button><button type="button" class="btn" data-a="new">${CAM_SVG} ${html("vph_retake")}</button><button type="button" class="btn" data-a="del" style="color:var(--bad)">${html("vph_remove")}</button></div><div class="btns"><button type="button" class="btn" data-a="x">${html("cancel")}</button></div>`);
+    m.querySelectorAll("[data-a]").forEach(x=>x.onclick=()=>{m.remove();if(x.dataset.a==="adj")fitOpen("I",false);else if(x.dataset.a==="new")phHelp(id,k2);else if(x.dataset.a==="del"){delete S.fph.interior;delete S.fph.extw_I;save(true);paintVph();paintCams();paintReq();}});return;}
   const m=modal(`<p style="margin:0 0 10px"><b>${html(k)}</b></p><div class="ddlist"><button type="button" class="btn" data-a="adj">⤢ ${html("vph_adjust")}</button><button type="button" class="btn" data-a="new">${CAM_SVG} ${html("vph_retake")}</button><button type="button" class="btn" data-a="del" style="color:var(--bad)">${html("vph_remove")}</button></div><div class="btns"><button type="button" class="btn" data-a="x">${html("cancel")}</button></div>`);
-  m.querySelectorAll("[data-a]").forEach(x=>x.onclick=()=>{m.remove();const a=x.dataset.a;if(a==="adj")fitOpen(id,false);else if(a==="new"){phTarget={t:"f",k};pickImg(true);}
+  m.querySelectorAll("[data-a]").forEach(x=>x.onclick=()=>{m.remove();const a=x.dataset.a;if(a==="adj")fitOpen(id,false);else if(a==="new")phHelp(id,k);
     else if(a==="del"){delete S.fph[k];delete S.fph["extw_"+id];delete (S.pm||{})["fit_"+id];save(true);paintVph();paintCams();paintReq();}});});}
 /* corner guess: strongest horizontal edges (top / bottom) and vertical edges (left / right) of a reduced grey image */
+/* short instruction before each container photo */
+function phHelp(id,k){const m=modal(`<h3 style="margin:0 0 6px">📷 ${html(id==="I"?"v_I":k)}</h3><p class="hint" style="margin:0 0 4px"><b>${html("phi_t")}</b></p><p style="margin:0 0 12px;line-height:1.5">${html(id==="I"?"phi_int":id==="F"?"phi_front":id==="K"?"phi_back":"phi_side")}</p>
+  <div class="btns"><button type="button" class="btn pri" data-a="cam">${CAM_SVG} ${html("takePhoto")}</button><button type="button" class="btn" data-a="gal">${html("fromGallery")}</button></div><div class="btns" style="margin-top:8px"><button type="button" class="btn" data-a="x">${html("cancel")}</button></div>`);
+  m.querySelectorAll("[data-a]").forEach(x=>x.onclick=()=>{m.remove();if(x.dataset.a==="x")return;phTarget={t:"f",k};pickImg(x.dataset.a==="cam");});}
 function fitGuess(img){const r=fitColor(img);return r||fitEdges(img);}
 /* 1st try: the container is the large evenly coloured area around the middle of the photo; its 4 extreme points give the corners (perspective included) */
 function fitColor(img){const sc=Math.min(1,200/Math.max(img.width,img.height)),w=Math.max(8,Math.round(img.width*sc)),h=Math.max(8,Math.round(img.height*sc));
@@ -1509,10 +1517,10 @@ function warp(img,q,W,H){const s=document.createElement("canvas");s.width=img.wi
     const x0=u|0,y0=v|0,fx=u-x0,fy=v-y0,i00=(y0*sw+x0)*4,i10=i00+4,i01=i00+sw*4,i11=i01+4;
     for(let c=0;c<3;c++)OD.data[o4+c]=(SD[i00+c]*(1-fx)+SD[i10+c]*fx)*(1-fy)+(SD[i01+c]*(1-fx)+SD[i11+c]*fx)*fy;OD.data[o4+3]=255;}
   ox.putImageData(OD,0,0);const d=o.toDataURL("image/jpeg",.8);o.width=o.height=s.width=s.height=0;return d;}
-async function fitOpen(id,fresh){const k="ext_"+id,src=S.fph[k];if(!src)return;let img;try{img=await loadImg(src);}catch(e){return;}
-  S.pm=S.pm||{};let q=(!fresh&&S.pm["fit_"+id])||fitGuess(img);const v=VIEWS[id];
+async function fitOpen(id,fresh){const k=id==="I"?"interior":"ext_"+id,src=S.fph[k];if(!src)return;let img;try{img=await loadImg(src);}catch(e){return;}
+  S.pm=S.pm||{};let q=(!fresh&&S.pm["fit_"+id])||(id==="I"?[[0,0],[img.width,0],[img.width,img.height],[0,img.height]]:fitGuess(img));const v=VIEWS[id];
   let ov=$("#fitOv");if(!ov){ov=document.createElement("div");ov.id="fitOv";document.body.appendChild(ov);}
-  ov.innerHTML=`<div class="fitin"><div class="fittop"><b>${html("fit_t")} · ${html(k)}</b></div><p class="hint">${html("fit_h")}</p>
+  ov.innerHTML=`<div class="fitin"><div class="fittop"><b>${html(id==="I"?"fit_tI":"fit_t")} · ${html(id==="I"?"v_I":k)}</b></div><p class="hint">${html(id==="I"?"fit_hI":"fit_h")}</p>
     <div class="fitstage"><img src="${src}" alt=""><svg class="fitsvg"><polygon class="fq"/></svg>${[0,1,2,3].map(i=>`<i class="fh" data-h="${i}"></i>`).join("")}</div>
     <div class="fitbtns"><button type="button" class="btn" id="fitAuto">⟲ ${html("fit_auto")}</button><button type="button" class="btn" id="fitFull">▭ ${html("fit_full")}</button></div>
     <div class="fitbtns"><button type="button" class="btn" id="fitX">${html("cancel")}</button><button type="button" class="btn pri" id="fitOk">✓ ${html("fit_use")}</button></div></div>`;
@@ -1550,7 +1558,7 @@ let reqT=null;function reqSoon(){clearTimeout(reqT);reqT=setTimeout(paintReq,120
 function paintReq(){const V=vis(),cnt=V.map(()=>0),mark=(w,on)=>{if(!w)return;w.classList.toggle("need",on);if(on){const sec=w.closest("section.step"),i=V.indexOf(sec);if(i>=0)cnt[i]++;}};
   REQ_F.forEach(k=>{const el=$("#f_"+k)||$(`section.step .seg[data-k="${k}"]`);if(!el)return;mark(el.closest(".fld")||el.closest(".row")||el,!String(S.f[k]||"").trim());});
   $$("section.step .seg[data-k]").forEach(el=>{const k=el.dataset.k;if(REQ_F.includes(k)||el.closest("[hidden]"))return;const off=[...el.querySelectorAll("button")].every(b=>b.disabled);mark(el.closest(".fld")||el.closest(".row")||el,!off&&!S.f[k]);});
-  REQ_PH.forEach(k=>$$(`section.step .cam[data-ph="${k}"]`).forEach(b=>mark(b,!S.fph[k])));
+  REQ_PH.forEach(k=>$$(`section.step .cam[data-ph="${k}"],section.step .vcam[data-ph="${k}"]`).forEach(b=>mark(b,!S.fph[k])));
   $$("#dots button").forEach((b,i)=>{b.classList.toggle("need",cnt[i]>0);b.dataset.n=cnt[i]||"";});}
 /* ---- v1.57 demo mode: example inspection + step-by-step guide; real data kept aside ---- */
 function demoS(){const s=blank(),d=new Date(),day=n=>new Date(d.getTime()-n*864e5).toISOString().slice(0,10),today=day(0),pd=day(38);
@@ -2215,6 +2223,7 @@ async function onFiles(files,cam){let list=[...files];const t=phTarget;phTarget=
     else if(t.t==="seq")assignSeq(imgs);}
   paintCams();paintPhotos();paintMarks();if(sheetRefresh)sheetRefresh();if(lmIsOpen())lmRender();save(true);
   if(t&&t.t==="f"&&imgs.length===1&&/^ext_[LRFK]$/.test(t.k))fitOpen(t.k.slice(4),true);
+  if(t&&t.t==="f"&&t.k==="interior"){delete S.fph.extw_I;if(S.pm)delete S.pm.fit_I;fitOpen("I",true);}
   if(t&&t.t==="f"&&imgs.length===1&&isTempPh(t.k))await tempFromPhoto(t.k,list[0],cam,phInfo(t,cam,list[0]));
   const iss=qs.filter(q=>q&&q.issue);
   if(iss.length===1&&imgs.length===1&&t&&t.t!=="seq")qPrompt(iss[0].issue,()=>{if(!t)S.photos.pop();else if(t.t==="d"&&S.dph[t.id])S.dph[t.id].pop();paintPhotos();paintMarks();if(sheetRefresh)sheetRefresh();phTarget=t;pickImg(cam);});
@@ -2370,7 +2379,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.76",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.78",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};
@@ -2518,7 +2527,7 @@ async function buildPdf(att,opt){opt=opt||{};await prepImages();
     if(req){col(RED,"d");d.setLineWidth(.2);d.setLineDashPattern([.6,.5],0);d.rect(x,y,w,h);d.setLineDashPattern([],0);camG(x+w/2-1.45,y+h/2-1.6,RED);}return false;}
   const cell=(x,y,w,h,label,val,hasCam)=>{col(LINE,"d");d.setLineWidth(.2);d.rect(x,y,w,h);let lx=x+1.2;if(hasCam){camG(lx,y+.75);lx+=3.7;}
     font(4.9);col(GREY);txt(label.toUpperCase(),lx,y+2.4,{charSpace:.15});utxt(val,x+1.2,y+(h>9?6.6:h-1.4),{size:7.6,bold:1,shrink:1,maxW:w-2.4-(hasCam?16:0)});};
-  function drawView(id,x,y,k){const v=VIEWS[id];const wp=S.fph["extw_"+id];if(wp){try{d.addImage(wp,"JPEG",x,y,v.w*k,v.h*k);}catch(e){}}col(INK,"d");col(INK,"f");
+  function drawView(id,x,y,k){const v=VIEWS[id];const wp=S.fph["extw_"+id];if(wp){try{if(v.ph)d.addImage(wp,"JPEG",x+v.ph.x*k,y,v.ph.w*k,v.h*k);else d.addImage(wp,"JPEG",x,y,v.w*k,v.h*k);}catch(e){}}col(INK,"d");col(INK,"f");
     v.p.forEach(q=>{const dash=q[0]==="l"?q[6]:q[7];if(dash)d.setLineDashPattern(dash.map(a=>a*k*1.1),0);
       if(q[0]==="r"){if(q[6])d.rect(x+q[1]*k,y+q[2]*k,q[3]*k,q[4]*k,"F");else{d.setLineWidth(Math.max(.07,q[5]*k*1.15));d.rect(x+q[1]*k,y+q[2]*k,q[3]*k,q[4]*k,"S");}}
       else if(q[0]==="l"){d.setLineWidth(Math.max(.07,q[5]*k*1.15));d.line(x+q[1]*k,y+q[2]*k,x+q[3]*k,y+q[4]*k);}

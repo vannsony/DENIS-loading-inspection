@@ -32,10 +32,11 @@ const VIEWS=(function(){
     [.33,.66].forEach(t=>{const x=ox+t*16.5,y=t*iy,x2=ox+w0-t*(w0-16.5-iw),y2=h-t*(h-iy-ih),d=[.55,.55];p.push(L(x,y,x2,y,.18,d),L(x,y,x,y2,.18,d),L(x2,y,x2,y2,.18,d));});
     for(let k=0;k<5;k++)p.push(L(ix+2,iy+2+k*.9,ix+iw-2,iy+2+k*.9,.2));
     for(let k=0;k<=12;k++)p.push(L(ix+k*iw/12,iy+ih,ox+k*w0/12,h,.2));
-    /* the two doors swung open against the sides, inner face visible */
-    [[0,ox-.2],[ox+w0+G,ox+w0+.2]].forEach(([x,hx])=>{p.push(R(x,1.5,DW,h-3,.5),R(x+1.4,3,DW-2.8,h-6,.2));
-      [x+DW*.3,x+DW*.7].forEach(bx=>{p.push(L(bx,2,bx,h-2,.55),R(bx-.7,22.5,1.4,5,0,1));});
+    /* the two doors swung open against the sides, seen from inside: inner face only (gasket, panel, hinges on the frame side) — the locking bars are outside, so not drawn */
+    [[0,ox-.2],[ox+w0+G,ox+w0+.2]].forEach(([x,hx])=>{p.push(R(x,1.5,DW,h-3,.5),R(x+1.2,2.7,DW-2.4,h-5.4,.25,0,[.6,.5]));
+      for(let k=1;k<=5;k++)p.push(L(x+2.4,2.7+k*(h-5.4)/6,x+DW-2.4,2.7+k*(h-5.4)/6,.15));
       [7,24,41].forEach(hy=>p.push(R(Math.min(hx,x+DW)-(hx<x?0:.9),hy,.9,2,0,1)));});
+    p.unshift(R(-.6,-.6,w+1.2,h+1.2,.75));
     return{w,h,p};})();
   return{
     L:side({kind:"side",hinges:"R",plate:"L"}), R:side({kind:"side",hinges:"L",plate:"R"}),
