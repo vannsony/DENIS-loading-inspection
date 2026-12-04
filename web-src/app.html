@@ -583,7 +583,15 @@ body.lmon{overflow:hidden}
 .suf,.sud{background:var(--card);border:1px solid var(--line,#d9dee7);border-radius:12px;padding:10px 12px;margin:8px 0}
 .suh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.seg.sum{display:flex}.seg.sum button{min-width:84px;flex:1}
 .suc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.suc .rc{display:inline-flex;align-items:center;gap:4px;cursor:pointer}.suc .x{border:0;background:none;font-size:18px;line-height:1;color:var(--mute,#777);padding:0 2px}
-.acbox{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.acbox[hidden]{display:none}.sud{display:grid;gap:6px}.copy{font-size:11.5px;color:var(--muted);text-align:center;margin:10px 0 0;letter-spacing:.02em}.pad .vcam{position:absolute;right:5px;bottom:5px;z-index:3;width:32px;height:32px;border-radius:50%;margin:0;background:var(--blue,#2567CF);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}.pad .vcam.on{background:#1f7a3a}
+.acbox{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.acbox[hidden]{display:none}.sud{display:grid;gap:6px}.hdrbtns{gap:6px!important}.hdrbtns .hb{position:relative;width:36px!important;height:36px!important;flex:0 0 36px;padding:0!important;margin:0!important;border:1.5px solid rgba(255,255,255,.55)!important;border-radius:11px!important;background:rgba(255,255,255,.08)!important;color:#fff!important;display:flex;align-items:center;justify-content:center;font:inherit}
+.hdrbtns .hb svg{width:19px!important;height:19px!important}.hdrbtns .hb:active{background:rgba(255,255,255,.25)!important}.hdrbtns .hb[aria-pressed="true"]{background:#fff!important;color:var(--blue,#2567cf)!important}
+.hdrbtns .langbtn i{position:absolute;right:-5px;bottom:-5px;min-width:18px;height:15px;padding:0 3px;border-radius:8px;background:#fff;color:var(--blue,#2567cf);font:700 9px/15px var(--font);font-style:normal;letter-spacing:.02em;text-align:center}
+@media (max-width:375px){.hdrbtns{gap:4px!important}.hdrbtns .hb{width:32px!important;height:32px!important;flex-basis:32px;border-radius:10px!important}.hdrbtns .hb svg{width:17px!important;height:17px!important}}.subar{position:sticky;bottom:0;z-index:4;margin:10px -14px 0;padding:8px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:2px solid var(--blue,#2567CF);box-shadow:0 -4px 14px rgba(0,0,0,.12);display:grid;gap:6px}
+.subar-t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.subar-t small{color:var(--muted);font-size:12.5px}.subar .btns{display:flex;gap:8px}.subar .btns .btn{flex:1;min-width:0;padding-top:8px;padding-bottom:8px}.subar-t b{font-size:14px}.subar>.hint{margin:0;font-size:12px}
+.setupov .in{padding-bottom:0!important}
+.inbox{gap:8px}.inbox.ok{border-color:#1f7a3a}.inok{color:#1f7a3a;font-weight:700;margin:0}.inwarn{color:var(--warn,#b26a00);font-weight:600;margin:0}
+.inol{margin:0;padding-left:22px;display:grid;gap:6px;line-height:1.45}.inlink{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.inlink code{flex:1 1 200px;min-width:0;overflow-wrap:anywhere;background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px}
+.inmore summary{cursor:pointer;font-weight:600;color:var(--blue,#2567CF);margin-top:4px}.inmore b{display:block;margin-top:8px}.copy{font-size:11.5px;color:var(--muted);text-align:center;margin:10px 0 0;letter-spacing:.02em}.pad .vcam{position:absolute;right:5px;bottom:5px;z-index:3;width:32px;height:32px;border-radius:50%;margin:0;background:var(--blue,#2567CF);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}.pad .vcam.on{background:#1f7a3a}
 .views3{display:flex!important;flex-wrap:wrap;align-items:flex-start!important;gap:16px 18px}.views3 .introw{display:contents}
 .views3 .view{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;max-width:100%;width:min-content;min-width:110px}
 .views3 .pad{height:var(--vh,150px);width:auto!important;max-width:100%}
@@ -780,7 +788,7 @@ html.sun .micb{min-height:40px;padding:6px 10px}
 <header class="top">
   <div class="brand">
     <div class="lg" id="hdrLogo"></div>
-    <span class="hdrbtns"><button class="gearbtn" id="histBtn" type="button" aria-label="History">🕘</button><button class="gearbtn" id="setupBtn" type="button" aria-label="Setup">⚙</button><button class="sunbtn" id="sunBtn" type="button" aria-label="Sunlight mode" aria-pressed="false"></button><button class="langbtn" id="langBtn" type="button">EN</button></span>
+    <span class="hdrbtns"><button class="hb" id="newBtn" type="button" aria-label="New inspection" title="New inspection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="hb" id="histBtn" type="button" aria-label="History" title="History"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></button><button class="hb" id="setupBtn" type="button" aria-label="Setup" title="Setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="hb sunbtn" id="sunBtn" type="button" aria-label="Sunlight mode" aria-pressed="false"></button><button class="hb langbtn" id="langBtn" type="button" aria-label="Language" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><i id="langCode">EN</i></button></span>
   </div>
   <div class="steptitle"><span id="stTitle"></span><span id="stNum"></span></div>
   <div class="bar"><i id="bar"></i></div>
@@ -839,7 +847,7 @@ const html=(k,v)=>{const[a,b]=tx(k,v);if(b&&LMODE==="only")return `<span dir="au
 const I_=k=>`<span data-i="${k}"></span>`;
 function applyLang(){alignSoon();$$("[data-i]").forEach(e=>e.innerHTML=html(e.dataset.i));try{micLang();}catch(e){}
   $$("[data-h]").forEach(e=>{const k="h_"+e.dataset.h;e.innerHTML=I[k]?html(k):"";});
-  $("#langBtn").textContent=lang?"EN + "+lang.toUpperCase():"EN · Language";
+  {const c=$("#langCode");if(c)c.textContent=lang?lang.toUpperCase():"EN";const b=$("#langBtn");if(b)b.title=lang?"English + "+lang.toUpperCase():"English";}
   document.documentElement.lang=lang||"en";go(step);paintMarks();paintCore();paintPhotos();setPlaceholders();}
 
 /* ---------- welcome: language, then how it works ---------- */
@@ -866,7 +874,7 @@ function showIntro(){$("#intro").innerHTML=`<div class="in">${logoBlock("Contain
   $("#siPdf").onclick=()=>openPdf(SI_PDF,"DENIS_Shipping_Instructions.pdf");$("#siTq").onclick=showTq;}
 function showSI(){showIntro();const e=$("#siSec");if(e)$("#intro").scrollTop=e.offsetTop-12;}
 const hd=(k,small)=>l2(k)?`<b dir="auto"${small?"":' class="big"'}>${esc(l2(k))}</b><span class="en">${esc(en(k))}</span>`:`<b${small?"":' class="big"'}>${esc(en(k))}</b>`;
-$("#langBtn").onclick=showLang;$("#setupBtn").onclick=()=>showSetup();$("#histBtn").onclick=()=>showHist();
+$("#langBtn").onclick=showLang;$("#setupBtn").onclick=()=>showSetup();$("#histBtn").onclick=()=>showHist();$("#newBtn").onclick=()=>newInspection();
 
 /* ---------- thermorecorder instruction (summary of Appendix E) ---------- */
 const TR_PDF="/*TRPDF*/";
@@ -1383,12 +1391,12 @@ function showSetup(focus){let ov=$("#setupOv");if(!ov){ov=document.createElement
   const sRow=el=>{const k=el.dataset.k,d=c.def[k]||"";if(NA[k])return `<div class="sud na" data-sk="${k}"><div><b>${lblOf(el)}</b><small class="hint suex">${html("su_"+k)}</small></div><small class="sust">⊘ ${html("setup_na")}</small></div>`;return `<div class="sud" data-sk="${k}">${k==="stack"?ill():""}<div><b>${lblOf(el)}</b><small class="hint suex">${html("su_"+k)}</small></div><div class="${el.className.replace(/\s*\bfull\b/,"")}">${el.dataset.opts.split("|").map(o=>`<button type="button" data-v="${o}" class="${d===o?"on":""}">${I_(VAL_I[o])}</button>`).join("")}<button type="button" data-v="" class="vary${d?"":" on"}">${html("setup_varies")}</button></div><small class="sust">${d?"★ "+html("setup_isConst"):html("setup_isVar")}</small></div>`;};
   ov.innerHTML=`<div class="in"><div class="suTop"><h2>⚙ ${html("setup_t")}</h2><button type="button" class="btn pri" id="suDone">${html("setup_done")}</button></div>
    <p class="hint">${html("setup_h")}</p>${browserStore()?`<div class="suwarn">⚠ ${html("bk_warn")}</div>`:""}
-   <div class="sud subk"><b>${html("bk_t")}</b><small class="hint suex">${html("bk_h")}</small><small class="sust">${html("bk_last")}: ${esc((()=>{try{return localStorage.getItem("cilc_setupBk")||"";}catch(e){return"";}})())||"—"}</small><div class="btns"><button type="button" class="btn pri" id="bkExp">⇩ ${html("bk_export")}</button><button type="button" class="btn" id="bkImp">⇧ ${html("bk_import")}</button></div></div><p class="hint"><b>${html("setup_keep")}</b>: ${html("setup_keepH")}<br><b>${html("setup_choose")}</b>: ${html("setup_chooseH")}</p>
+   ${installBox()}<p class="hint"><b>${html("setup_keep")}</b>: ${html("setup_keepH")}<br><b>${html("setup_choose")}</b>: ${html("setup_chooseH")}</p>
    <h3>${html("setup_lists")}</h3>${SET_GRP.map(([t,ks])=>stepTag(t)+ks.map(fRow).join("")).join("")}
    <h3>${html("riskT")}</h3><div class="sud surisk${c.def.risk?"":" req"}" id="suRisk"><small class="suinfo">⚠ ${html("rk_ask")}</small><small class="hint suex">${html("h_risk")}</small><div class="ncopts">${["A","B","C"].map(v=>`<button type="button" class="ncopt rad${c.def.risk===v?" on":""}" data-srk="${v}"><i></i><span>${html("rk_"+v)}</span></button>`).join("")}</div></div>
    <h3>🕘 ${html("hist_t")}</h3><div class="sud" id="suHist"><b>${html("hist_keep")}</b><small class="hint suex">${html("hist_keepH")}</small><div class="seg wide">${[0,5,10,20,50].map(v=>`<button type="button" data-hn="${v}" class="${histN()===v?"on":""}">${v?v:html("hist_off")}</button>`).join("")}</div></div>
    <h3>${html("setup_defs")}</h3><p class="suinfo">${html("setup_defsH2")}</p>${["s1","sb","st"].map(t=>stepTag(t)+setupSegs().filter(e=>e.closest("section.step").dataset.t===t).map(e=>sRow(e)+(e.dataset.k==="pkg"?bpuRow():"")).join("")).join("")}
-   <div class="act"><button type="button" class="btn" id="suApply">${html("setup_apply")}</button><button type="button" class="btn pri" id="suDone2">${html("setup_done")}</button></div><p class="copy">DENIS Container Loading Inspection v${APP_VERSION} · © 2026 Maison Denis – All rights reserved</p></div>`;
+   <div class="act"><button type="button" class="btn" id="suApply">${html("setup_apply")}</button><button type="button" class="btn pri" id="suDone2">${html("setup_done")}</button></div><p class="hint" style="margin-top:18px">💾 ${html("bk_h")}</p><p class="copy" style="margin-bottom:8px">DENIS Container Loading Inspection v${APP_VERSION} · © 2026 Maison Denis – All rights reserved</p><div class="subar"><div class="subar-t"><b>💾 ${html("bk_t")}</b><small>${html("bk_last")}: ${esc((()=>{try{return localStorage.getItem("cilc_setupBk")||"";}catch(e){return"";}})())||"—"}</small></div><div class="btns"><button type="button" class="btn pri" id="bkExp">⇩ ${html("bk_export")}</button><button type="button" class="btn" id="bkImp">⇧ ${html("bk_import")}</button></div></div></div>`;
   ov.hidden=false;applyLang();if(focus==="hist"){const r=$("#suHist");if(r)setTimeout(()=>r.scrollIntoView({block:"center"}),30);}if(focus==="risk"){const r=$("#suRisk");if(r)setTimeout(()=>r.scrollIntoView({block:"center"}),30);}
   const re=()=>{const t=ov.scrollTop;showSetup();ov.scrollTop=t;};
   ov.querySelectorAll(".suf").forEach(w=>{const k=w.dataset.sk,vals=h[k]||[];
@@ -1404,7 +1412,7 @@ function showSetup(focus){let ov=$("#setupOv");if(!ov){ov=document.createElement
     const i=w.querySelector("#suBpuO");if(i)i.onchange=()=>{const v=String(parseInt(i.value)||"");if(v&&v!=="0"){c.def.bpu=v;}else delete c.def.bpu;setupSave(c);re();};}}
   ov.querySelectorAll(".sud").forEach(w=>{const k=w.dataset.sk;if(k==="bpu"||!k)return;w.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{c.def[k]=b.dataset.v&&c.def[k]!==b.dataset.v?b.dataset.v:"";if(!c.def[k])delete c.def[k];setupSave(c);re();});});
   const done=()=>{ov.hidden=true;w8o=false;renderDatalists();paintRecent();paintRisk();if(applySetupBpu())paintBpu();paintReq();};
-  $("#suDone").onclick=done;$("#bkExp").onclick=()=>{setupExport();setTimeout(re,600);};$("#bkImp").onclick=()=>setupImport(re);$("#suDone2").onclick=done;
+  $("#suDone").onclick=done;installBind();$("#bkExp").onclick=()=>{setupExport();setTimeout(re,600);};$("#bkImp").onclick=()=>setupImport(re);$("#suDone2").onclick=done;
   $("#suApply").onclick=()=>{if(DEMO){toast(html("demo_t"));return;}done();const n=applySetup();save(true);init();go(step);toast(html("setup_applied",{n}),3500);};}
 /* ---- v1.63 setup backup: export / import file; warning for browser storage; restore offer when storage is empty ---- */
 const browserStore=()=>!window.AndroidBridge&&!(/iPhone|iPad|iPod/.test(navigator.userAgent)&&(navigator.standalone||matchMedia("(display-mode: standalone)").matches));
@@ -1518,6 +1526,25 @@ async function fitOpen(id,fresh){const k="ext_"+id,src=S.fph[k];if(!src)return;l
   $("#fitAuto").onclick=()=>{q=fitGuess(img);draw();};$("#fitFull").onclick=()=>{q=[[0,0],[img.width,0],[img.width,img.height],[0,img.height]];draw();};
   $("#fitX").onclick=()=>{ov.hidden=true;};
   $("#fitOk").onclick=()=>{const W=v.w>v.h?800:340,Hh=Math.round(W*v.h/v.w);S.fph["extw_"+id]=warp(img,q,W,Hh);S.pm["fit_"+id]=q.map(p=>p.map(n=>Math.round(n)));save(true);ov.hidden=true;paintVph();paintCams();paintReq();};}
+/* ---- v1.76 install instructions (Setup) ---- */
+let instEvt=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEvt=e;});
+const WEB_URL=()=>location.protocol==="https:"?location.origin+location.pathname.replace(/index\.html$/,""):(/^https?:/.test(UPDATE_URL)?UPDATE_URL.replace(/version\.json$/,""):"https://vannsony.github.io/denis-inspection/");
+function instEnv(){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+  const sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+  return {apk:!!window.AndroidBridge,sa,ios,and,file:location.protocol!=="https:",safari:ios&&!/CriOS|FxiOS|EdgiOS/.test(ua)};}
+function installBox(){const E=instEnv(),u=WEB_URL(),ol=ks=>`<ol class="inol">${ks.map(k=>`<li>${html(k)}</li>`).join("")}</ol>`;
+  const link=`<div class="inlink"><code>${esc(u)}</code><button type="button" class="btn" id="inCopy">${html("in_copy")}</button></div>`;
+  let main;
+  if(E.apk)main=`<p class="inok">✓ ${html("in_apk")}</p>`;
+  else if(E.sa)main=`<p class="inok">✓ ${html("in_done")}</p>`;
+  else if(E.file)main=`<p>${html("in_file")}</p>${link}`;
+  else if(E.ios)main=`${E.safari?"":`<p class="inwarn">⚠ ${html("in_i0")}</p>`}${ol(["in_i1","in_i2","in_i3"])}`;
+  else if(E.and)main=`${instEvt?`<button type="button" class="btn pri big" id="inNow">⬇ ${html("in_btn")}</button>`:""}${ol(["in_a1","in_a2","in_a3"])}<p class="hint">${html("in_apkH")}</p>`;
+  else main=`${instEvt?`<button type="button" class="btn pri big" id="inNow">⬇ ${html("in_btn")}</button>`:""}<p>${html("in_desk")}</p>`;
+  const other=E.apk||E.sa?"":`<details class="inmore"><summary>${html("in_other")}</summary><b>iPhone / iPad</b>${ol(["in_i1","in_i2","in_i3"])}<b>Android</b>${ol(["in_a1","in_a2","in_a3"])}<p class="hint">${html("in_apkH")}</p>${E.file?"":link}</details>`;
+  return `<h3>📲 ${html("in_t")}</h3><div class="sud inbox${E.apk||E.sa?" ok":""}">${main}${other}</div>`;}
+function installBind(){const c=$("#inCopy");if(c)c.onclick=async()=>{const u=WEB_URL();try{await navigator.clipboard.writeText(u);}catch(e){const t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();try{document.execCommand("copy");}catch(x){}t.remove();}toast(html("in_copied"));};
+  const n=$("#inNow");if(n)n.onclick=async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice;}catch(e){}instEvt=null;n.remove();};}
 const REQ_F=["stack","supplier","cont","seal","date","tset","tinit","tclose","trel","sstart","send","insp","result"];
 let reqT=null;function reqSoon(){clearTimeout(reqT);reqT=setTimeout(paintReq,120);alignSoon();}
 function paintReq(){const V=vis(),cnt=V.map(()=>0),mark=(w,on)=>{if(!w)return;w.classList.toggle("need",on);if(on){const sec=w.closest("section.step"),i=V.indexOf(sec);if(i>=0)cnt[i]++;}};
@@ -2343,7 +2370,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.75",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.76",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};
