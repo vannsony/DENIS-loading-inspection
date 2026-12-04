@@ -865,4 +865,11 @@ fit_tI:"Fit the interior",
 fit_hI:"Drag the 4 round handles onto the outer corners of the two open doors (top and bottom). The photo is then fitted into the interior drawing, doors included.",
 phi_int:"Doors fully open, container empty and clean. Stand outside, in front of the doorway, far enough back to get both open doors and the whole inside in the photo: floor, walls, ceiling and the back wall (reefer end).",
 h_interior:"Photo of the empty, clean container before loading, taken from outside with both doors open (📷 on the drawing): the open doors and the whole inside. On the drawing, mark any non-conformity of the doors' inner face on the doors.",
+/* v1.79 */
+sl:"Before loading · Production codes (lots)",
+lf_lot:"Production code (lot number)",
+lf_plant:"Production plant / Producer",
+lf_uw:"Net weight per unit",
+lf_grade:"Quality",
+lf_order:"Order number",
 };

@@ -865,4 +865,11 @@ fit_tI:"Ajuster l'intérieur",
 fit_hI:"Placez les 4 poignées rondes sur les coins extérieurs des deux portes ouvertes (haut et bas). La photo est alors ajustée dans le dessin de l'intérieur, portes comprises.",
 phi_int:"Portes grandes ouvertes, conteneur vide et propre. Placez-vous dehors, face à l'ouverture, assez loin pour avoir les deux portes ouvertes et tout l'intérieur dans la photo : plancher, parois, plafond et paroi du fond (côté groupe).",
 h_interior:"Photo du conteneur vide et propre avant chargement, prise de l'extérieur, portes grandes ouvertes (📷 sur le dessin) : les portes ouvertes et tout l'intérieur. Sur le dessin, marquez sur les portes toute non-conformité de leur face intérieure.",
+/* v1.79 */
+sl:"Avant chargement · Codes de production (lots)",
+lf_lot:"Code de production (n° de lot)",
+lf_plant:"Usine de production / Producteur",
+lf_uw:"Poids net par unité",
+lf_grade:"Qualité",
+lf_order:"N° de commande",
 };

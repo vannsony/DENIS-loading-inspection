@@ -1200,8 +1200,8 @@ function planTotals(){const R=nRows(),rows=Array(R).fill(0),rowsKg=Array(R).fill
   return{rows,rowsKg,lots,lotsKg,lotsB,g,gk,nb,noLot};}
 
 /* ---- lots (packing list) ---- */
-const LF=[["lot","lotno",{req:1,full:1}],["plant","plant",{}],["order","order",{}],["species","species",{}],["form","pform",{list:"formList",hint:"h_pform"}],["size","size",{}],["grade","grade",{}],["pdate","pdate",{type:"date"}],
-  ["uw","uw",{type:"number",im:"decimal",unit:"kg",req:1}]];
+const LF=[["lot","lf_lot",{req:1,full:1}],["pdate","pdate",{type:"date"}],["plant","lf_plant",{}],["species","species",{}],["form","pform",{list:"formList",hint:"h_pform"}],
+  ["uw","lf_uw",{type:"number",im:"decimal",unit:"kg",req:1}],["size","size",{}],["grade","lf_grade",{}],["order","lf_order",{}]];
 /* quick picks for species, grade and net weight per unit; values typed under "Other" are remembered on the phone and offered next time */
 const QUICK={species:{base:["Sardine","Mackerel"],lbl:{Sardine:"spSardine",Mackerel:"spMackerel"},hk:"q_species"},
   form:{base:["WR","HG","HGT"],hk:"q_form"},grade:{base:["P","A","B","C","-"],lbl:{"-":"grade_none"},hk:"q_grade"},uw:{base:["10","12","12.5","15","20"],unit:"kg",hk:"q_uw"}};
@@ -2379,7 +2379,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.78",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.79",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};

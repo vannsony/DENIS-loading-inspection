@@ -865,4 +865,11 @@ fit_tI:"Ajustar el interior",
 fit_hI:"Arrastre las 4 asas redondas a las esquinas exteriores de las dos puertas abiertas (arriba y abajo). La foto se ajusta entonces al dibujo del interior, puertas incluidas.",
 phi_int:"Puertas totalmente abiertas, contenedor vacío y limpio. Colóquese fuera, frente a la abertura, lo bastante lejos para que las dos puertas abiertas y todo el interior salgan en la foto: piso, paredes, techo y pared del fondo (lado del equipo).",
 h_interior:"Foto del contenedor vacío y limpio antes de cargar, tomada desde fuera con las dos puertas abiertas (📷 en el dibujo): las puertas abiertas y todo el interior. En el dibujo, marque en las puertas cualquier no conformidad de su cara interior.",
+/* v1.79 */
+sl:"Antes de la carga · Códigos de producción (lotes)",
+lf_lot:"Código de producción (n.º de lote)",
+lf_plant:"Planta de producción / Productor",
+lf_uw:"Peso neto por unidad",
+lf_grade:"Calidad",
+lf_order:"N.º de pedido",
 };

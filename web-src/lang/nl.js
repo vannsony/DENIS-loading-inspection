@@ -858,4 +858,11 @@ fit_tI:"Binnenkant passend maken",
 fit_hI:"Sleep de 4 ronde grepen naar de buitenhoeken van de twee open deuren (boven en onder). De foto wordt dan in de tekening van de binnenkant geplaatst, deuren inbegrepen.",
 phi_int:"Deuren helemaal open, container leeg en schoon. Sta buiten, voor de opening, ver genoeg om beide open deuren en de hele binnenkant op de foto te krijgen: vloer, wanden, plafond en achterwand (koelunit-zijde).",
 h_interior:"Foto van de lege, schone container vóór het laden, van buitenaf genomen met beide deuren open (📷 op de tekening): de open deuren en de hele binnenkant. Markeer op de tekening elk gebrek aan de binnenkant van de deuren op de deuren.",
+/* v1.79 */
+sl:"Vóór het laden · Productiecodes (partijen)",
+lf_lot:"Productiecode (partijnummer)",
+lf_plant:"Productiefabriek / Producent",
+lf_uw:"Nettogewicht per eenheid",
+lf_grade:"Kwaliteit",
+lf_order:"Ordernummer",
 };
