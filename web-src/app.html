@@ -26,6 +26,10 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.4 var(--font);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#2567cf}
+.ctabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 12px 8px;margin:0 -12px}.ctabs::-webkit-scrollbar{display:none}
+.ctab{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;max-width:200px;padding:5px 11px;border-radius:10px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font:inherit;text-align:start;cursor:pointer;line-height:1.2}
+.ctab b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.ctab small{font-size:11.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ctab.on{background:#fff;color:var(--blue,#2567cf);border-color:#fff}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#2567cf;color:#fff;
   padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
 .brand{display:flex;align-items:center;gap:10px;justify-content:space-between}
@@ -461,6 +465,8 @@ input.autov{background:var(--soft);color:var(--ink);font-weight:600}
 .seqbox{display:grid;gap:4px;margin-top:12px}
 .newopts .ncopt span b{display:block;font-size:15px}.newopts .ncopt span small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
 /* loading mode */
+body:not(.keptshow) section.step .kept{display:none!important}
+.keptbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:8px 10px 8px 12px;border-radius:10px;background:var(--soft);color:var(--muted);font-size:13.5px;line-height:1.3}.keptbar .btn{flex:0 0 auto;padding:7px 12px;font-size:13.5px;min-height:0}
 body.lmon{overflow:hidden}
 #lm{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 10px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(12px,env(safe-area-inset-left,0px));display:grid;gap:12px;align-content:start}
 .lmbar{display:flex;align-items:center;gap:10px}
@@ -542,10 +548,8 @@ body.lmon{overflow:hidden}
 .lmtemp .sgn{min-width:40px;font-size:20px;align-self:stretch;margin:0}
 .lmtemp-i{flex:1;min-width:0;font:700 28px var(--font);border:0;background:transparent;color:var(--ink);text-align:center}
 .lmtemp em{font-style:normal;font-size:16px;color:var(--muted)}
-.lmcam{display:flex;gap:6px;align-items:center}
-.lmcam img,.lmcam .lmnoph{width:46px;height:42px;object-fit:cover;border-radius:7px;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
-.lmcam .lmnoph svg,.lmcam .lmcb svg{width:22px;height:22px}
-.lmcam .btn{padding:9px 12px}.lmcam .lmgb{font-size:18px}
+.lmcam{display:flex;flex:1 1 auto;min-width:0}
+.lmcam .lmcb svg{width:24px;height:24px}
 .lmt .lmw{margin:0;font-size:13px;color:var(--bad);font-weight:600}
 /* plan: automatic (positional) bundle number, read-only */
 .bc2 .bhd .bno{flex:1;font:600 12px var(--font);color:var(--muted);padding:4px 2px;align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -626,7 +630,7 @@ body.lmon{overflow:hidden}
 .seg button{overflow-wrap:anywhere}
 .suh>div:first-child{flex:1 1 220px;min-width:0}.suh .seg{display:flex;flex:1 1 100%}.suh .seg button{flex:1;min-width:0}
 @media (max-width:480px){.bc2 .inrow{gap:3px;flex-wrap:wrap}.bc2 .inrow input{flex:1 1 0!important;min-width:44px!important;padding:6px 3px}.bc2 .inrow .cam{flex:1 0 100%!important;width:auto!important;min-width:0!important;height:32px}}
-@media (max-width:390px){.lmr2{flex-wrap:wrap}.lmr2 .lmtemp{flex:1 0 100%}}
+
 @media (max-width:375px){.brand b{font-size:17px!important;letter-spacing:.2em!important}.brand small{font-size:8.5px}.hdrbtns{gap:4px}.sunbtn,.gearbtn{width:30px!important}.langbtn{padding:5px 7px;font-size:11px}
  .seg button{padding:8px 6px;min-width:0}.bit select{font-size:12px}.bit input{flex-basis:44px;width:44px}.addl{font-size:12px;padding-left:6px;padding-right:6px}
  .bgrid2{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:4px}.bc2{padding:4px;border-left-width:4px}.bc2>*{min-width:0;max-width:100%}.bc2 .bhd{font-size:11px;flex-wrap:wrap}.bit input{flex-basis:46px;width:46px;padding:6px 3px}.bc2 .inrow input,.bc2 input.neg{flex:1 1 auto;min-width:0;width:auto;padding:6px 3px;font-size:14px}.bit select{padding:6px 1px}}
@@ -756,13 +760,19 @@ html.sun .micb{min-height:40px;padding:6px 10px}
 .lmhd b{grid-column:1;grid-row:1;white-space:nowrap;line-height:1.15}
 .lmhd>span{grid-column:1;grid-row:2;white-space:nowrap;line-height:1.1}
 .lmhd .lmsm{grid-column:2;grid-row:1/3;margin:0;min-height:36px;max-width:180px;padding:5px 10px;font-size:12.5px;line-height:1.2;text-align:center;white-space:normal}
-.lmr2{align-items:center;gap:6px}
-.lmtemp{height:48px;box-sizing:border-box;padding:0 6px;border-width:2px}
-.lmtemp .sgn{min-width:36px;height:36px;align-self:center;padding:0}
-.lmtemp-i{font-size:24px;height:44px}
-.lmcam{gap:6px}
-.lmcam img,.lmcam .lmnoph{width:48px;height:48px;border-radius:9px}
-.lmcam .btn{width:48px;height:48px;min-height:48px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:9px}
+.lmr2{align-items:stretch;gap:8px;min-height:84px}
+.lmtemp{flex:0 0 auto;width:148px;box-sizing:border-box;padding:0 6px;border-width:2px;gap:2px}
+.lmtemp .sgn{min-width:34px;height:36px;align-self:center;padding:0;font-size:16px}
+.lmtemp-i{font-size:22px;height:44px;width:100%;padding:0}
+.lmtemp em{font-size:14px}
+.lmcam .lmcb{flex:1;min-height:84px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:6px 10px;font-size:16px}
+.lmshot{flex:1;position:relative;display:block;min-width:0;height:96px;padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);cursor:pointer}
+.lmshot img{width:100%;height:100%;object-fit:cover;display:block}
+.lmre{position:absolute;right:6px;bottom:6px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center}.lmre svg{width:18px;height:18px}
+@media (max-width:340px){.lmtemp{width:132px}.lmtemp .sgn{min-width:30px}.lmtemp-i{font-size:20px}}
+.lvph{z-index:95}.lvbar3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.lvbar3 #lvX{justify-self:start}.lvbar3 .lvgal{justify-self:end;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding:10px 12px}.lvgal svg{width:20px;height:20px}
+.lvshut{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:transparent;padding:4px;cursor:pointer}.lvshut i{display:block;width:100%;height:100%;border-radius:50%;background:#fff}.lvshut:active i{background:#ddd}
+.lvflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .15s}.lvph.flash .lvflash{opacity:.85}
 .ltw{height:48px;border-radius:10px;font-size:18px}
 .ltl{min-height:48px}
 /* v1.49 start loading at the top of loading mode */
@@ -792,6 +802,7 @@ html.sun .micb{min-height:40px;padding:6px 10px}
     <div class="lg" id="hdrLogo"></div>
     <span class="hdrbtns"><button class="hb" id="newBtn" type="button" aria-label="New inspection" title="New inspection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="hb" id="histBtn" type="button" aria-label="History" title="History"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></button><button class="hb" id="setupBtn" type="button" aria-label="Setup" title="Setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="hb sunbtn" id="sunBtn" type="button" aria-label="Sunlight mode" aria-pressed="false"></button><button class="hb langbtn" id="langBtn" type="button" aria-label="Language" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><i id="langCode">EN</i></button></span>
   </div>
+  <div class="ctabs" id="ctabs" hidden></div>
   <div class="steptitle"><span id="stTitle"></span><span id="stNum"></span></div>
   <div class="bar"><i id="bar"></i></div>
   <div class="dots" id="dots"></div>
@@ -1048,6 +1059,7 @@ const idx=k=>Math.max(0,vis().findIndex(s=>s.dataset.t===k));
 function renderDots(){const V=vis();$("#dots").innerHTML=V.map((s,i)=>`<button data-s="${i}" type="button" aria-label="Step ${i+1}">${i+1}</button>`).join("");
   $$("#dots button").forEach(b=>b.onclick=()=>go(+b.dataset.s));}
 function go(i){const V=vis();step=Math.max(0,Math.min(V.length-1,i));const cur=V[step],key=cur.dataset.t;steps.forEach(s=>s.classList.toggle("on",s===cur));
+  S.at=Object.assign({},S.at,{t:key});try{save();}catch(e){}paintKept();oSync();
   if($$("#dots button").length!==V.length)renderDots();
   $("#stTitle").innerHTML=html(key==="sp"?"sp2":key);$("#stNum").textContent=`${en("step")} ${step+1}/${V.length}`;
   $("#bar").style.width=((step+1)/V.length*100)+"%";alignSoon();paintReq();if(DEMO)demoCard(key);
@@ -1366,10 +1378,10 @@ function newInspection(){const m=modal(`<h3 style="margin:0 0 6px">${html("newT"
    <button type="button" class="ncopt" data-n="empty"><span><b>${html("newEmpty")}</b><small>${html("newEmptyH")}</small></span></button>${DEMO?"":`<button type="button" class="ncopt" data-n="demo"><span><b>▶ ${html("demo_btn")}</b><small>${html("demo_btnH")}</small></span></button>`}</div>
    <div class="btns" style="margin-top:12px"><button class="btn" data-n="x" type="button">${html("cancel")}</button></div>`);
   m.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const v=b.dataset.n;m.remove();if(v==="x")return;if(v==="demo"){demoStart();return;}startNew(v);});}
-function startNew(v){remember();const old=S;archive(old);S=blank();
+function startNew(v){remember();const old=S;retire(old);S=blank();
     if(v!=="empty")(v==="next"?KEEP_SHIP:KEEP_SUP).forEach(k=>{if(old.f[k])S.f[k]=old.f[k];});
     if(v==="next"){S.lots=old.lots.map(l=>Object.assign({},l));S.f.cnum=String((parseInt(old.f.cnum)||1)+1);if(old.f.qtyMan)S.f.qtyMan=old.f.qtyMan;}
-    prefill();applySetup();save(true);init();go(0);}
+    prefill();applySetup();save(true);init();go(0);oSync();}
 
 /* ---- v1.58 setup: usual entries (Keep = prefilled / Choose = buttons), default buttons; required fields highlighted ---- */
 const SET_F=REC_F.slice(),SKEY="cilc_setup";
@@ -1400,6 +1412,7 @@ function showSetup(focus){let ov=$("#setupOv");if(!ov){ov=document.createElement
   ov.innerHTML=`<div class="in"><div class="suTop"><h2>⚙ ${html("setup_t")}</h2><button type="button" class="btn pri" id="suDone">${html("setup_done")}</button></div>
    <p class="hint">${html("setup_h")}</p>${browserStore()?`<div class="suwarn">⚠ ${html("bk_warn")}</div>`:""}
    ${installBox()}<p class="hint"><b>${html("setup_keep")}</b>: ${html("setup_keepH")}<br><b>${html("setup_choose")}</b>: ${html("setup_chooseH")}</p>
+   <div class="sud" id="suHideK"><b>${html("su_hideK")}</b><small class="hint suex">${html("su_hideKH")}</small><div class="seg wide"><button type="button" data-hk="1" class="${c.hideKeep?"on":""}">${html("yes")}</button><button type="button" data-hk="0" class="${c.hideKeep?"":"on"}">${html("no")}</button></div></div>
    <h3>${html("setup_lists")}</h3>${SET_GRP.map(([t,ks])=>stepTag(t)+ks.map(fRow).join("")).join("")}
    <h3>${html("riskT")}</h3><div class="sud surisk${c.def.risk?"":" req"}" id="suRisk"><small class="suinfo">⚠ ${html("rk_ask")}</small><small class="hint suex">${html("h_risk")}</small><div class="ncopts">${["A","B","C"].map(v=>`<button type="button" class="ncopt rad${c.def.risk===v?" on":""}" data-srk="${v}"><i></i><span>${html("rk_"+v)}</span></button>`).join("")}</div></div>
    <h3>🕘 ${html("hist_t")}</h3><div class="sud" id="suHist"><b>${html("hist_keep")}</b><small class="hint suex">${html("hist_keepH")}</small><div class="seg wide">${[0,5,10,20,50].map(v=>`<button type="button" data-hn="${v}" class="${histN()===v?"on":""}">${v?v:html("hist_off")}</button>`).join("")}</div></div>
@@ -1407,6 +1420,7 @@ function showSetup(focus){let ov=$("#setupOv");if(!ov){ov=document.createElement
    <div class="act"><button type="button" class="btn" id="suApply">${html("setup_apply")}</button><button type="button" class="btn pri" id="suDone2">${html("setup_done")}</button></div><p class="hint" style="margin-top:18px">💾 ${html("bk_h")}</p><p class="copy" style="margin-bottom:8px">DENIS Container Loading Inspection v${APP_VERSION} · © 2026 Maison Denis – All rights reserved</p><div class="subar"><div class="subar-t"><b>💾 ${html("bk_t")}</b><small>${html("bk_last")}: ${esc((()=>{try{return localStorage.getItem("cilc_setupBk")||"";}catch(e){return"";}})())||"—"}</small></div><div class="btns"><button type="button" class="btn pri" id="bkExp">⇩ ${html("bk_export")}</button><button type="button" class="btn" id="bkImp">⇧ ${html("bk_import")}</button></div></div></div>`;
   ov.hidden=false;applyLang();if(focus==="hist"){const r=$("#suHist");if(r)setTimeout(()=>r.scrollIntoView({block:"center"}),30);}if(focus==="risk"){const r=$("#suRisk");if(r)setTimeout(()=>r.scrollIntoView({block:"center"}),30);}
   const re=()=>{const t=ov.scrollTop;showSetup();ov.scrollTop=t;};
+  ov.querySelectorAll("[data-hk]").forEach(b=>b.onclick=()=>{c.hideKeep=b.dataset.hk==="1";if(!c.hideKeep)delete c.hideKeep;setupSave(c);keptShow=false;re();paintKept();});
   ov.querySelectorAll(".suf").forEach(w=>{const k=w.dataset.sk,vals=h[k]||[];
     w.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{c.mode[k]=c.mode[k]===b.dataset.m?"":b.dataset.m;if(!c.mode[k])delete c.mode[k];setupSave(c);re();});
     w.querySelectorAll(".rc").forEach(r=>r.onclick=e=>{if(e.target.classList.contains("x"))return;histAdd(k,vals[+r.dataset.ix]);re();});
@@ -1447,6 +1461,18 @@ function countryAC(inp){if(!inp||inp.dataset.ac)return;inp.dataset.ac=1;inp.setA
     box.hidden=false;box.innerHTML=m.map(c=>`<button type="button" class="rc">${esc(c)}</button>`).join("");
     box.querySelectorAll("button").forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onmousedown=e=>e.preventDefault();});box.querySelectorAll("button").forEach(b=>b.onclick=()=>{parts[parts.length-1]=b.textContent;inp.value=parts.join(", ");box.hidden=true;inp.dispatchEvent(new Event("input",{bubbles:true}));inp.dispatchEvent(new Event("change",{bubbles:true}));inp.focus();});};
   inp.addEventListener("input",e=>{if(e.isTrusted!==false)paint();});inp.addEventListener("blur",()=>setTimeout(()=>box.hidden=true,250));}
+/* v1.81 hide the entries filled with their usual value ("Always the same" + default buttons from Setup) */
+let keptShow=false;
+function paintKept(){const c=setupCfg(),h=hist(),on=!!c.hideKeep&&!DEMO;$$(".kept").forEach(e=>e.classList.remove("kept"));$$(".keptbar").forEach(e=>e.remove());if(!on)return;
+  const same=(a,b)=>String(a||"").trim().toLowerCase()===String(b||"").trim().toLowerCase()&&String(a||"").trim()!=="";
+  const mark=el=>{const w=el&&el.closest(".fld,.row");if(w&&w.closest("section.step"))w.classList.add("kept");};
+  SET_F.forEach(k=>{if((c.mode||{})[k]!=="keep")return;if(same(S.f[k],(h[k]||[])[0]))mark($("#f_"+k));});
+  Object.entries(c.def||{}).forEach(([k,v])=>{if(!v||SU_NOSET.includes(k)||!same(S.f[k],v))return;mark($(`section.step .seg[data-k="${k}"]`));});
+  $$("section.step .card").forEach(cd=>{const ins=[...cd.querySelectorAll("input,textarea,select,.seg,button")];if(ins.length&&ins.every(i=>i.closest(".kept")))cd.classList.add("kept");});
+  $$("section.step").forEach(sec=>{const n=sec.querySelectorAll(".fld.kept,.row.kept").length;if(!n)return;const b=document.createElement("div");b.className="keptbar";
+    b.innerHTML=`<span>🔒 ${html("kept_n",{n})}</span><button type="button" class="btn">${html(keptShow?"kept_hide":"kept_show")}</button>`;
+    const hd=sec.querySelector(":scope>p.hint")||sec.querySelector(":scope>h2");if(hd)hd.after(b);else sec.prepend(b);b.querySelector("button").onclick=()=>{keptShow=!keptShow;document.body.classList.toggle("keptshow",keptShow);paintKept();alignSoon();};});
+  document.body.classList.toggle("keptshow",keptShow);}
 function applySetupBpu(){const v=(setupCfg().def||{}).bpu;if(DEMO||!v||S.f.bpu)return false;S.f.bpu=v;save();return true;}
 /* ---- v1.67 history: the last N inspections (record + photos + PDF) kept on the phone ---- */
 const histN=()=>{const v=setupCfg().histN;return v===undefined||v===null||v===""?10:+v;};
@@ -1457,22 +1483,44 @@ async function archive(st){if(DEMO||!hasContent(st))return;const n=histN();const
   idbSet("h_"+st.id,{s:JSON.parse(JSON.stringify(st)),pdf});
   let L=hList().filter(x=>x.id!==st.id);L.unshift({id:st.id,cont:st.f.cont||"",date:st.f.date||"",supplier:st.f.supplier||"",result:st.f.result||"",lots:(st.lots||[]).length,pdf:!!pdf,saved:new Date().toISOString()});
   L.slice(n).forEach(x=>idbDel("h_"+x.id));hSave(L.slice(0,n));}
+/* open (unfinished) inspections: parked in IndexedDB "o_<id>", listed in "cilc_olist"; the current one lives in the main store */
+function oList(){try{return JSON.parse(localStorage.getItem("cilc_olist")||"[]")||[];}catch(e){return[];}}
+function oSave(L){try{localStorage.setItem("cilc_olist",JSON.stringify(L));}catch(e){}}
+const oMeta=st=>({id:st.id,cont:st.f.cont||"",supplier:st.f.supplier||"",t:(st.at||{}).t||"",lm:!!(st.at||{}).lm,started:st.started||""});
+function idbSetP(k,v){return new Promise(r=>{try{if(!db)return r();const tx=db.transaction("kv","readwrite");tx.objectStore("kv").put(v,k);tx.oncomplete=()=>r();tx.onerror=()=>r();}catch(e){r();}});}
+async function park(st){await idbSetP("o_"+st.id,{s:JSON.parse(JSON.stringify(st))});const L=oList(),i=L.findIndex(x=>x.id===st.id);if(i>=0)L[i]=oMeta(st);else L.push(oMeta(st));oSave(L);}
+/* the inspection being left: unfinished → stays open (tabs); PDF created → History */
+async function retire(st){if(DEMO||!hasContent(st)){oSave(oList().filter(x=>x.id!==st.id));return;}
+  if(await idbGet("pdf_"+st.id)){oSave(oList().filter(x=>x.id!==st.id));await archive(st);}else await park(st);}
+function oSync(){if(DEMO)return paintTabs();const L=oList(),i=L.findIndex(x=>x.id===S.id);if(i<0&&L.some(x=>x.id!==S.id)){L.push(oMeta(S));oSave(L);}else if(i>=0){L[i]=oMeta(S);oSave(L);}paintTabs();}
+async function switchTo(id){if(id===S.id||DEMO)return;const e=await idbGet("o_"+id);if(!e){oSave(oList().filter(x=>x.id!==id));paintTabs();toast(html("hist_gone"),4000);return;}
+  const at=S.at;if(lmIsOpen())lmClose();S.at=at;save(true);await park(S);
+  S=Object.assign(blank(),e.s);const at0=S.at;idbDel("o_"+id);save(true);init();resume(at0);oSync();toast(html("ct_sw",{c:esc(S.f.cont||plainLbl("ct_cont"))}),2500);}
+/* back to where this inspection was left: same step, and loading mode at the same row */
+function resume(at){const a=at||S.at||{},V=vis(),i=V.findIndex(x=>x.dataset.t===a.t);go(i<0?0:i);if(a.lm&&S.lots.length&&nRows()){lmRow=a.row||1;lmOpen();}}
+function paintTabs(){const b=$("#ctabs");if(!b)return;const L=oList();if(DEMO||L.length<2||!L.some(x=>x.id===S.id)){b.hidden=true;b.innerHTML="";return;}
+  b.hidden=false;const sn=t=>{const V=vis(),i=V.findIndex(x=>x.dataset.t===t);return i<0?"":`${i+1}/${V.length}`;};
+  b.innerHTML=L.map((x,i)=>{const cur=x.id===S.id,m=cur?oMeta(S):x;return `<button type="button" class="ctab${cur?" on":""}" data-oid="${x.id}"${cur?' aria-current="true"':""}><b>${esc(m.cont||plainLbl("ct_cont")+" "+(i+1))}</b><small>${m.lm?"▶ "+esc(plainLbl("lmOpen")):esc(sn(m.t))}${m.supplier?" · "+esc(m.supplier):""}</small></button>`;}).join("");
+  b.querySelectorAll("[data-oid]").forEach(t=>t.onclick=()=>switchTo(t.dataset.oid));const on=b.querySelector(".on");if(on){const br=b.getBoundingClientRect(),r=on.getBoundingClientRect();if(r.right>br.right||r.left<br.left)b.scrollLeft+=r.left-br.left-(br.width-r.width)/2;}}
 function hTrim(){const n=histN(),L=hList();if(L.length>n){L.slice(n).forEach(x=>idbDel("h_"+x.id));hSave(L.slice(0,n));}}
 function showHist(){let ov=$("#histOv");if(!ov){ov=document.createElement("div");ov.id="histOv";ov.className="setupov";document.body.appendChild(ov);}
   const L=hList(),n=histN(),rc=r=>r==="Accepted"?"ok":r==="Refused"?"bad":r?"pend":"";
   ov.innerHTML=`<div class="in"><div class="suTop"><h2>🕘 ${html("hist_t")}</h2><button type="button" class="btn pri" id="hiDone">${html("setup_done")}</button></div>
+   ${(()=>{const O=oList().filter(x=>x.id!==S.id);return O.length&&!DEMO?`<h3>${html("hist_inprog")}</h3><p class="hint">${html("hist_inprogH")}</p>${O.map(x=>`<div class="sud hrow" data-oid="${x.id}"><div class="hhd"><b>${esc(x.cont||"—")}</b>${x.lm?`<span class="pill pend">▶ ${html("lmOpen")}</span>`:""}</div><small class="hint">${esc(x.supplier||"")}</small><div class="btns"><button type="button" class="btn pri" data-oa="open">${html("ct_go")}</button><button type="button" class="btn" data-oa="del" style="color:var(--bad)">${html("del")}</button></div></div>`).join("")}<h3>${html("hist_done")}</h3>`:"";})()}
    <p class="hint">${n?html("hist_h",{n}):html("hist_offH")}</p>
    ${L.length?L.map(x=>`<div class="sud hrow" data-hid="${x.id}"><div class="hhd"><b>${esc(x.cont||"—")}</b><span>${esc(x.date||"")}</span>${x.result?`<span class="pill ${rc(x.result)}">${html(VAL_I[x.result]||x.result)}</span>`:""}</div>
      <small class="hint">${esc(x.supplier||"")}${x.supplier?" · ":""}${html("hist_lots",{n:x.lots})}${x.pdf?"":" · "+html("hist_noPdf")}</small>
      <div class="btns">${x.pdf?`<button type="button" class="btn pri" data-ha="share">${html("hist_share")}</button><button type="button" class="btn" data-ha="save">${html("hist_save")}</button>`:""}<button type="button" class="btn" data-ha="open">${html("hist_open")}</button><button type="button" class="btn" data-ha="del" style="color:var(--bad)">${html("del")}</button></div></div>`).join(""):`<p class="hint">${html("hist_none")}</p>`}
    <p class="act"><button type="button" class="btn" id="hiSet">⚙ ${html("hist_keep")}: ${n||html("hist_off")}</button></p></div>`;
-  ov.hidden=false;applyLang();const close=()=>{ov.hidden=true;};$("#hiDone").onclick=close;$("#hiSet").onclick=()=>{close();showSetup("hist");};
+  ov.hidden=false;applyLang();const close=()=>{ov.hidden=true;};$("#hiDone").onclick=close;
+  ov.querySelectorAll("[data-oid]").forEach(w=>{const id=w.dataset.oid;w.querySelectorAll("[data-oa]").forEach(b=>b.onclick=()=>{if(b.dataset.oa==="open"){close();switchTo(id);}
+    else confirmBox(html("hist_delOpenQ"),"del",()=>{idbDel("o_"+id);oSave(oList().filter(x=>x.id!==id));paintTabs();showHist();});});});$("#hiSet").onclick=()=>{close();showSetup("hist");};
   ov.querySelectorAll(".hrow").forEach(w=>{const id=w.dataset.hid,meta=L.find(x=>x.id===id);w.querySelectorAll("[data-ha]").forEach(b=>b.onclick=async()=>{const a=b.dataset.ha,e=await idbGet("h_"+id);
     if(!e&&a!=="del"){toast(html("hist_gone"),4000);hSave(hList().filter(x=>x.id!==id));showHist();return;}
     if(a==="share"||a==="save"){const f=e.pdf;if(!f){toast(html("hist_noPdf"));return;}if(a==="share")shareFiles([{blob:f.blob,name:f.name,mime:"application/pdf"}]);else saveFile(f.blob,f.name,"application/pdf");}
     else if(a==="del")confirmBox(html("hist_delQ"),"del",()=>{idbDel("h_"+id);hSave(hList().filter(x=>x.id!==id));showHist();});
-    else if(a==="open")confirmBox(html("hist_openQ"),"hist_open",async()=>{if(DEMO){toast(html("demo_t"));return;}const cur=S;hSave(hList().filter(x=>x.id!==id));idbDel("h_"+id);await archive(cur);
-      S=e.s;if(e.pdf)idbSet("pdf_"+S.id,e.pdf);save(true);init();go(0);close();});});});}
+    else if(a==="open")confirmBox(html("hist_openQ"),"hist_open",async()=>{if(DEMO){toast(html("demo_t"));return;}const cur=S;if(lmIsOpen())lmClose();hSave(hList().filter(x=>x.id!==id));idbDel("h_"+id);await retire(cur);
+      S=Object.assign(blank(),e.s);const at0=S.at;if(e.pdf)idbSet("pdf_"+S.id,e.pdf);save(true);init();resume(at0);close();});});});}
 /* ---- v1.74 outside photos inside the container drawings: detect the container, straighten it (perspective) and fit it in the side's box ---- */
 const VPH=["L","R","F","K"];
 function paintVph(){if(S.fph.interior&&!S.fph.extw_I)intCrop();VPH.concat("I").forEach(id=>{const im=$(`.vph[data-vp="${id}"]`);if(!im)return;const w=S.fph["extw_"+id];im.hidden=!w;if(w&&im.getAttribute("src")!==w)im.src=w;
@@ -1592,8 +1640,8 @@ function demoCard(key,open){let c=$("#demoCard");if(!c){c=document.createElement
 let lmRow=1,lmTimer=null;
 const lmIsOpen=()=>{const o=$("#lm");return !!(o&&!o.hidden);};
 function lmOpen(){if(!S.lots.length){toast(html("m_noLots"));return;}let o=$("#lm");if(!o){o=document.createElement("div");o.id="lm";o.setAttribute("role","dialog");document.body.appendChild(o);}
-  lmRow=Math.min(Math.max(1,lmRow),nRows());o.hidden=false;document.body.classList.add("lmon");lmRender();clearInterval(lmTimer);lmTimer=setInterval(lmClock,15000);}
-function lmClose(){$("#lm").hidden=true;document.body.classList.remove("lmon");clearInterval(lmTimer);renderPlan();lotSums();paintLmOpen();}
+  lmRow=Math.min(Math.max(1,lmRow),nRows());o.hidden=false;document.body.classList.add("lmon");S.at=Object.assign({},S.at,{lm:1});lmRender();oSync();clearInterval(lmTimer);lmTimer=setInterval(lmClock,15000);}
+function lmClose(){$("#lm").hidden=true;S.at=Object.assign({},S.at,{lm:0});save();oSync();document.body.classList.remove("lmon");clearInterval(lmTimer);renderPlan();lotSums();paintLmOpen();}
 function paintLmOpen(){const b=$("#lmOpen");if(!b)return;const run=!!S.f.sstart&&!S.f.send;b.classList.toggle("lmres",run);
   b.innerHTML=run?`<span class="lsi">▶</span><span class="lst"><b>${html("lmResume")}</b><small>${html("lmRunning",{t:esc(S.f.sstart)})}</small></span>`:S.f.send?`<span>${html("lmOpen")}</span><small class="lmdone">✓ ${html("lmDoneAt",{t:esc(S.f.send)})}</small>`:html("lmOpen");}
 function lmClock(){lmClock0();const e=$("#lmClock"),b=$("#lmEl");if(e&&b&&S.f.sstart&&!S.f.send){b.textContent=e.textContent.includes("·")?" · "+e.textContent.split("·").pop().trim():"";e.textContent="";}}
@@ -1629,11 +1677,11 @@ function alignFlds(root){const R=root||$("section.step.on");if(!R)return;R.query
   L.forEach(l=>{const t=Math.round(l.getBoundingClientRect().top);let r=rows.find(x=>Math.abs(x.t-t)<6);if(!r)rows.push(r={t,l:[]});r.l.push(l);});
   rows.forEach(r=>{if(r.l.length<2)return;const m=Math.max(...r.l.map(l=>l.getBoundingClientRect().height));r.l.forEach(l=>l.style.minHeight=m+"px");});});}
 let alT=null;const alignSoon=()=>{clearTimeout(alT);alT=setTimeout(()=>{unitPad();alignFlds();},60);};addEventListener("resize",alignSoon);
-function lmRender(){const o=$("#lm");if(!o)return;const R=nRows(),r=lmRow,B=!isLoose(),z=S.f.risk==="A"?zoneOf(r,R):null;
+function lmRender(){const o=$("#lm");if(!o)return;if(S.at&&S.at.row!==lmRow){S.at.row=lmRow;save();}const R=nRows(),r=lmRow,B=!isLoose(),z=S.f.risk==="A"?zoneOf(r,R):null;
   const chips=its=>its.map(([l,u])=>{const i=lotIdx(l);return i<0?"":`<span class="lmlot"><span class="lchip" style="background:${lotCol(i)}">#${i+1}</span> ${esc(fmtN(num(u)||0))}</span>`;}).join("");
   const lotBtns=(sel,attr)=>S.lots.map((l,i)=>`<button type="button" class="lmlc${sel===l.id?" on":""}" style="--lc:${lotCol(i)}" ${attr}="${l.id}" title="${esc(l.lot||"")}">#${i+1}${l.lot?`<small>${esc(l.lot)}</small>`:""}</button>`).join("");
   const unitsIn=(attr,v)=>`<input class="lmu" ${attr} type="text" inputmode="numeric" value="${esc(v||"")}" placeholder="${esc(plainLbl("units"))}" aria-label="${esc(plainLbl("units"))}">`;
-  const photoBox=phk=>`<div class="lmcam">${S.fph[phk]?`<img src="${S.fph[phk]}" alt="">`:`<span class="lmnoph">${CAM_SVG}</span>`}<button type="button" class="btn pri lmcb" data-lmc="${phk}" aria-label="${esc(plainLbl("lmPhoto"))}">${CAM_SVG}</button><button type="button" class="btn lmgb" data-lmg="${phk}" aria-label="${esc(plainLbl("fromGallery"))}">▦</button></div>`;
+  const photoBox=phk=>`<div class="lmcam">${S.fph[phk]?`<button type="button" class="lmshot" data-lmc="${phk}" aria-label="${esc(plainLbl("vph_retake"))}"><img src="${S.fph[phk]}" alt=""><span class="lmre">${CAM_SVG}</span></button>`:`<button type="button" class="btn pri lmcb" data-lmc="${phk}">${CAM_SVG}<span>${html("lmPhoto")}</span></button>`}</div>`;
   const tempBox=(key,t)=>`<div class="lmtemp"><input class="neg lmtemp-i" data-lmk="${key}" type="text" inputmode="decimal" value="${esc(t)}" placeholder="–" aria-label="°C"><em>°C</em></div>`;
   /* one line per lot: colour + lot no. on the left, units on the right; totals of this bundle / row at the bottom */
   const lotTable=(attr,val,wcol)=>{let tu=0,tk=0;const cw=!!wcol&&S.lots.some(l=>l.lw);const rows=S.lots.map((l,i)=>{const v=val(l),u=num(v)||0,wv=cw&&l.lw?wcol.val(l):"",w=num(wv);tu+=u;tk+=u*(l.lw&&w>0?w:(num(l.uw)||0));
@@ -1681,8 +1729,7 @@ function lmRender(){const o=$("#lm");if(!o)return;const R=nRows(),r=lmRow,B=!isL
   o.querySelectorAll("[data-lmk]").forEach(el=>el.addEventListener("input",()=>{const k=el.dataset.lmk,v=el.value;
     if(k[0]==="W"){const rr=parseInt(k.slice(1));if(v!=="")S.lt[rr]=v;else delete S.lt[rr];}else bt(k).t=v;save();
     const c=tcl(num(v)),tl=el.closest(".lmt");tl.className="lmt "+c;tl.querySelector(".lmw").hidden=!(c==="dev"||c==="ab");}));
-  o.querySelectorAll("[data-lmc]").forEach(b=>b.onclick=()=>{phTarget={t:"f",k:b.dataset.lmc};pickImg(true);});
-  o.querySelectorAll("[data-lmg]").forEach(b=>b.onclick=()=>{phTarget={t:"f",k:b.dataset.lmg};pickImg(false);});
+  o.querySelectorAll("[data-lmc]").forEach(b=>b.onclick=()=>camLive({t:"f",k:b.dataset.lmc}));
   $("#lmSeq").onclick=()=>{phTarget={t:"seq"};pickImg(false);};
   const hm=()=>{const d=new Date();return p2(d.getHours())+":"+p2(d.getMinutes());};
   const st=$("#lmStart");if(st)st.onclick=()=>{S.f.sstart=hm();save();const e=$("#f_sstart");if(e)e.value=S.f.sstart;durLine();lmRender();};
@@ -1934,6 +1981,21 @@ async function processShot(src,hit,info){const W=src.naturalWidth||src.width,H=s
   if(res&&res.pts&&res.pts.length)drawCodeMark(cx,res.pts.map(p=>({x:p.x*sc,y:p.y*sc})),c.width,c.height);
   drawStamp(cx,c.width,c.height,info);
   const img=c.toDataURL("image/jpeg",.8);c.width=c.height=0;keepMeta(img,info);return{values:res?res.values:[],img,marked:!!(res&&res.pts),q};}
+/* in-app camera for loading mode: one button; the gallery is offered inside the camera screen */
+const GAL_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>`;
+function camLive(t){geoPoke();const fb=()=>{phTarget=t;pickImg(true);};
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){fb();return;}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false}).then(stream=>{
+    const ov=document.createElement("div");ov.className="lvs lvph";
+    ov.innerHTML=`<div class="lvstage"><video playsinline muted autoplay></video><i class="lvflash"></i></div>
+      <div class="lvbar lvbar3"><button type="button" class="btn" id="lvX">${html("cancel")}</button><button type="button" class="lvshut" id="lvCap" aria-label="${esc(plainLbl("takePhoto"))}"><i></i></button><button type="button" class="btn lvgal" id="lvGal">${GAL_SVG}<span>${html("fromGallery")}</span></button></div>`;
+    document.body.appendChild(ov);const V=ov.querySelector("video");V.srcObject=stream;V.play().catch(()=>{});
+    const stop=()=>{try{stream.getTracks().forEach(x=>x.stop());}catch(e){}ov.remove();};
+    $("#lvX").onclick=stop;$("#lvGal").onclick=()=>{stop();phTarget=t;pickImg(false);};
+    $("#lvCap").onclick=()=>{const vw=V.videoWidth,vh=V.videoHeight;if(!vw)return;const sc=Math.min(1,2400/Math.max(vw,vh)),c=document.createElement("canvas");c.width=Math.round(vw*sc);c.height=Math.round(vh*sc);c.getContext("2d").drawImage(V,0,0,c.width,c.height);
+      ov.classList.add("flash");try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}
+      c.toBlob(bl=>{c.width=c.height=0;stop();if(!bl){fb();return;}const f=new File([bl],"photo.jpg",{type:"image/jpeg",lastModified:Date.now()});phTarget=t;onFiles([f],true);},"image/jpeg",.92);};
+  }).catch(fb);}
 function liveScan(done,hint){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){done({fallback:1});return;}
   navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false}).then(stream=>{
@@ -2387,7 +2449,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.80",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.81",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};
@@ -2833,10 +2895,11 @@ async function buildPdf(att,opt){opt=opt||{};await prepImages();
 function prefill(){if(!S.id)S.id=newId();if(!S.f.date)S.f.date=new Date().toISOString().slice(0,10);
   if(!S.f.inspdt){const n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset());S.f.inspdt=n.toISOString().slice(0,16);}}
 function init(){bindFields();paintLim();paintCont();renderLots();paintMarks();paintPhotos();paintCams();paintToggles();Object.values(pads).forEach(({cv})=>{cv.width=0;});sizeSigs();applyLang();renderDatalists();paintAuto();renderFill();bindNewTools();countryAC($("#f_origin"));addMics();sunInit();ageCheck();updCheck();restoreOffer();paintRecent();
+  ["cont","supplier"].forEach(k=>{const el=$("#f_"+k);if(el&&!el.dataset.ocb){el.dataset.ocb="1";el.addEventListener("change",oSync);}});
   REC_F.forEach(k=>{const el=$("#f_"+k);if(el&&!el.dataset.rcb){el.dataset.rcb="1";el.addEventListener("change",()=>{histAdd(k,el.value);renderDatalists();paintRecent();});}});}
 window.__cilc={get S(){return S;},set S(v){S=v;init();},buildPdf,buildJson,photoGrid,checks,makePdf:async()=>{await makeOutputs();return lastPdf;},setLang:l=>{lang=l;applyLang();},go:i=>go(i),uid,showLang,showIntro,scanMap,scanFrame,processShot,sha256,photoQ,trackEdits,startNew};
 initLogos();buildDefects();bindUndo();bindLots();$("#trHelp").onclick=showTr;$$(".tqbtn").forEach(b=>b.onclick=showTq);$("#siBtn").onclick=showSI;bindPhotoBtns();setupSig("insp");setupSig("ver");bindSigClear();bindOutput();
-load().then(()=>{prefill();init();go(0);if(firstRun)showLang();});
+load().then(()=>{const at0=S.at;prefill();init();if(firstRun){go(0);showLang();}else resume(at0);});
 window.addEventListener("resize",sizeSigs);
 /* installed from an https link (GitHub Pages): works offline afterwards */
 if(!window.AndroidBridge&&window.isSecureContext&&/^https?:$/.test(location.protocol)&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
