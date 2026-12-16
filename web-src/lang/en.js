@@ -907,4 +907,7 @@ lm_photo:"Photo of the temperature reading needed",
 lm_opt:"Temperature reading: optional",
 lm_done:"Temperature reading done",
 lm_reqQ:"A temperature reading and its photo (thermometer + label) are still required on this row. Go to the next row anyway?",
+rk_A:"A – minimum 3 temperature readings: back (reefer side), middle, doors",
+rk_B:"B – minimum 6 temperature readings, spread along the container",
+rk_C:"C – a temperature reading on every bundle, or every row (loose stacking)",
 };

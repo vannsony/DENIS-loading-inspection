@@ -2,7 +2,7 @@
 
 © 2026 Maison Denis – All rights reserved.
 
-Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.85** (see *Version history* at the end).
+Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.86** (see *Version history* at the end).
 Works fully offline. At the end it creates the **PDF report** (checklist, loading plan, and problem pages only when needed) in `Downloads/DENIS/` and can share it (WhatsApp, email, Drive…).
 
 ## First launch
@@ -83,7 +83,7 @@ For an update to install **over** the old app (keeping its data), every APK must
 ### Option A – Android Studio (about 5 minutes)
 1. Open this folder in Android Studio (Koala or newer), let Gradle sync.
 2. *Build → Build App Bundle(s) / APK(s) → Build APK(s)*.
-3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.85.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
+3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.86.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
 
 ### Option B – GitHub, no Android Studio
 Push this folder to a GitHub repository. The included workflow (`.github/workflows/build-apk.yml`) builds the APK automatically; download it from the run's **Artifacts** section.
@@ -248,3 +248,4 @@ The app was numbered **202610.xx** during its first builds (October 2026), then 
 | v1.83 | **Update message**: when a new version is published, the installed app shows a message *New version x available* with *What’s new* (this table's row) and two buttons, *Update now* / *Later*. Web app (iPhone, Android): *Update now* fetches the new files and restarts; inspections in progress, photos and Setup stay on the phone. APK: *Update now* downloads the new APK from the repository's *apk-latest* release, to install over the old one (needs the fixed signing key, see *Updates of the APK*). *Later*: asked again after 12 h; the update bar stays at the top. The message never interrupts loading mode or the camera. |
 | v1.84 | Setup: the separate *Default buttons* section is gone. Answer buttons (product form, packaging, blocks per unit, stacking, bundle type, pallet material, thermorecorder type, genset…) are now set like the usual entries, inside the same step groups: **Always the same** (then pick the value once, highlighted until picked; it is preselected in every new inspection) or **Change often / choose** (answered at each inspection). Rows that do not apply (e.g. bundle type with loose stacking) stay greyed. Existing default values are kept as *Always the same*. |
 | v1.85 | **Malayalam (മലയാളം)** added: 11 languages. Loading mode no longer shows the temperature risk level; each bundle / row has a clear **Temperature reading (core of a block, °C)** caption above the °C field and photo, and the badges say *Temperature reading required (°C + photo)*, *Photo of the temperature reading needed*, *Temperature reading: optional* or *done*. |
+| v1.86 | Risk level texts now say **temperature readings** everywhere (loading operation progress box, Setup, review): A – minimum 3 temperature readings (back, middle, doors), B – minimum 6 temperature readings along the container, C – a temperature reading on every bundle or row. All 11 languages. |

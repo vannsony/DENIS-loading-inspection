@@ -907,4 +907,7 @@ lm_photo:"Falta la foto de la lectura de temperatura",
 lm_opt:"Lectura de temperatura: opcional",
 lm_done:"Lectura de temperatura hecha",
 lm_reqQ:"Aún se requiere una lectura de temperatura y su foto (termómetro + etiqueta) en esta fila. ¿Pasar a la fila siguiente de todos modos?",
+rk_A:"A – mínimo 3 lecturas de temperatura: fondo (lado del equipo de frío), centro, puertas",
+rk_B:"B – mínimo 6 lecturas de temperatura, repartidas a lo largo del contenedor",
+rk_C:"C – una lectura de temperatura en cada bulto, o en cada fila (estiba suelta)",
 };

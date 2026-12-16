@@ -900,4 +900,7 @@ lm_photo:"Foto van de temperatuurmeting nodig",
 lm_opt:"Temperatuurmeting: optioneel",
 lm_done:"Temperatuurmeting gedaan",
 lm_reqQ:"Op deze rij zijn nog een temperatuurmeting en de foto ervan (thermometer + etiket) nodig. Toch naar de volgende rij?",
+rk_A:"A – minimaal 3 temperatuurmetingen: achterkant (koelunitzijde), midden, deuren",
+rk_B:"B – minimaal 6 temperatuurmetingen, verdeeld over de lengte van de container",
+rk_C:"C – een temperatuurmeting op elke bundel, of elke rij (los gestapeld)",
 };
