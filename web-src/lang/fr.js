@@ -897,4 +897,8 @@ updLater:"Plus tard",
 updWait:"Mise à jour…",
 updDl:"La mise à jour se télécharge. Ouvrez le fichier téléchargé et touchez Installer (la première fois, autorisez l’installation depuis cette source).",
 updOpen:"La nouvelle version s’ouvre dans le navigateur.",
+su_pick:"Valeur utilisée à chaque fois :",
+su_pickReq:"Choisissez la valeur utilisée à chaque fois ↓",
+setup_keepH:"préremplie dans chaque nouvelle inspection (★ = valeur utilisée ; touchez une autre entrée pour l'utiliser à la place). Dans l'inspection, le champ n'a pas de boutons, seulement une liste ▾ pour la changer, ou tapez une nouvelle valeur. Boutons de réponse : choisissez la valeur une fois ; elle est présélectionnée dans chaque nouvelle inspection.",
+setup_chooseH:"toutes les entrées apparaissent en boutons sous le champ ; appui long sur un bouton pour le supprimer. Boutons de réponse : répondus à chaque inspection.",
 };

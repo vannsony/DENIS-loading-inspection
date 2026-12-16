@@ -890,4 +890,8 @@ updLater:"Later",
 updWait:"Bijwerken…",
 updDl:"De update wordt gedownload. Open het gedownloade bestand en tik op Installeren (de eerste keer: installeren vanuit deze bron toestaan).",
 updOpen:"De nieuwe versie opent in de browser.",
+su_pick:"Waarde die altijd geldt:",
+su_pickReq:"Kies de waarde die altijd geldt ↓",
+setup_keepH:"vooraf ingevuld in elke nieuwe inspectie (★ = gebruikte waarde; tik op een andere om die te gebruiken). In de inspectie heeft het veld geen knoppen, alleen een ▾-lijst om te wijzigen, of typ een nieuwe waarde. Antwoordknoppen: kies de waarde één keer; die is vooraf geselecteerd in elke nieuwe inspectie.",
+setup_chooseH:"alle waarden verschijnen als knoppen onder het veld; lang drukken op een knop om die te verwijderen. Antwoordknoppen: bij elke inspectie beantwoord.",
 };

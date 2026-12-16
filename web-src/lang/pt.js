@@ -890,4 +890,8 @@ updLater:"Mais tarde",
 updWait:"A atualizar…",
 updDl:"A atualização está a ser transferida. Abra o ficheiro transferido e toque em Instalar (na primeira vez, permita instalar a partir desta origem).",
 updOpen:"A nova versão abre no navegador.",
+su_pick:"Valor usado sempre:",
+su_pickReq:"Escolha o valor usado sempre ↓",
+setup_keepH:"pré-preenchido em cada nova inspeção (★ = valor usado; toque noutra entrada para a usar). Na inspeção o campo não tem botões, só uma lista ▾ para o mudar, ou escreva um valor novo. Botões de resposta: escolha o valor uma vez; fica pré-selecionado em cada nova inspeção.",
+setup_chooseH:"todas as entradas aparecem como botões sob o campo; toque longo num botão para o apagar. Botões de resposta: respondidos em cada inspeção.",
 };

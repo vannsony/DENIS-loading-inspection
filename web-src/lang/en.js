@@ -897,4 +897,8 @@ updLater:"Later",
 updWait:"Updating…",
 updDl:"The update is downloading. Open the downloaded file and tap Install (the first time, allow installing from this source).",
 updOpen:"The new version opens in the browser.",
+su_pick:"Value used every time:",
+su_pickReq:"Pick the value used every time ↓",
+setup_keepH:"prefilled in every new inspection (★ = the value used; tap another entry to use it instead). In the inspection the field has no buttons, only a ▾ list to change it, or type a new value. Answer buttons: pick the value once; it is preselected in every new inspection.",
+setup_chooseH:"all entries shown as buttons under the field; long-press a button to delete it. Answer buttons: answered at each inspection.",
 };
