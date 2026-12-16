@@ -2,7 +2,7 @@
 
 © 2026 Maison Denis – All rights reserved.
 
-Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.81** (see *Version history* at the end).
+Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.82** (see *Version history* at the end).
 Works fully offline. At the end it creates the **PDF report** (checklist, loading plan, and problem pages only when needed) in `Downloads/DENIS/` and can share it (WhatsApp, email, Drive…).
 
 ## First launch
@@ -68,12 +68,16 @@ The form, photos included, is saved on the phone as you go.
 Files are named **DENIS Container Loading Inspection vX.XX** (HTML app, APK, project zip). The version is set in three places, all to the same number:
 `APP_VERSION` in `web-src/app.html` (shown in the PDF footer and stored in the report), `versionName` in `app/build.gradle` (increase `versionCode` by 1 too), and `VERSION` in `web/sw.js`. Add 0.01 for every change: 1.80 → 1.81.
 
+## Android shell (MainActivity)
+
+`app/src/main/java/com/maisondenis/inspection/MainActivity.java` shows the app in a WebView served from `https://appassets.androidplatform.net/assets/index.html` (androidx.webkit `WebViewAssetLoader`) and adds `window.AndroidBridge`: `saveFile`, `shareFile`, `shareFiles`, `openFile`, `openUrl`, `readText` (ML Kit), `location`, `nfcState` / `nfcRead` / `nfcCancel`, `dictate`. Asynchronous answers come back through `window.__denisCb(id, json)`. The Android back button calls `window.__denisBack()`. Camera permission is asked the first time the camera is used; location the first time a photo is stamped.
+
 ## Build the APK
 
 ### Option A – Android Studio (about 5 minutes)
 1. Open this folder in Android Studio (Koala or newer), let Gradle sync.
 2. *Build → Build App Bundle(s) / APK(s) → Build APK(s)*.
-3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.81.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
+3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.82.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
 
 ### Option B – GitHub, no Android Studio
 Push this folder to a GitHub repository. The included workflow (`.github/workflows/build-apk.yml`) builds the APK automatically; download it from the run's **Artifacts** section.
@@ -234,3 +238,4 @@ The app was numbered **202610.xx** during its first builds (October 2026), then 
 | v1.79 | Step 3 renamed *Before loading · Production codes (lots)*; lot fields reordered and renamed: production code (lot number), production date, production plant / producer, fish species, product form, net weight per unit, size, quality, order number. |
 | v1.80 | Every °C field (app and Setup) has a **+/−** button in front of it, so temperatures can be typed on number pads without a minus key; the active sign is highlighted. Units are shown clearly beside each value (°C, kg, hours, days), also on the quick buttons (e.g. −24 °C, 2 hours, 60 days). The security points (structurally sound, weather tight, no false compartment, no unmanifested materials) are no longer set in Setup: they are answered for each container. Step 5: the thermorecorder comes first, then the door-closing and truck-release temperatures. |
 | v1.81 | Loading mode: one large **Photo** button per bundle / row; it opens the in-app camera, with *From gallery* inside the camera screen. No empty camera placeholder: once taken, the photo fills the space (tap to retake); the temperature field is more compact. Setup: option to **hide the “Always the same” entries** (and default buttons) when they hold their usual value, with a Show / Hide bar on each step. **Several containers at once**: unfinished inspections stay open as tabs in the header; switching reopens each one at its step, and loading mode at its row; the app also resumes where it was left. History has an *In progress* section. |
+| v1.82 | **Android app shell rewritten** (`app/src/main/java/com/maisondenis/inspection/MainActivity.java`, missing from the repository, so the GitHub APK could not start). The app is served inside the APK from a secure address (`https://appassets.androidplatform.net/assets/`), so the in-app camera, storage and checks work as in the web app. AndroidBridge: save to Downloads/DENIS, share one or several files, open PDFs, text reading (ML Kit, offline), GPS for the photo stamp, NFC tag reading, voice dictation, open links. Phone camera and gallery for file inputs. Android back button closes the top window (photo, camera, loading mode, Setup, History), then goes to the previous step; on step 1 the app goes to the background (nothing is lost). |

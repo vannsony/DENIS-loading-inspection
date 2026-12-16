@@ -1981,6 +1981,18 @@ async function processShot(src,hit,info){const W=src.naturalWidth||src.width,H=s
   if(res&&res.pts&&res.pts.length)drawCodeMark(cx,res.pts.map(p=>({x:p.x*sc,y:p.y*sc})),c.width,c.height);
   drawStamp(cx,c.width,c.height,info);
   const img=c.toDataURL("image/jpeg",.8);c.width=c.height=0;keepMeta(img,info);return{values:res?res.values:[],img,marked:!!(res&&res.pts),q};}
+/* Android back button (APK): closes the top window; false = nothing open (the app then goes to the background) */
+window.__denisBack=()=>{const vis_=e=>e&&!e.hidden;const clk=sel=>{const b=$(sel);if(b){b.click();return true;}return false;};
+  const lv=$(".lvs");if(lv){if(!clk("#lvX"))lv.remove();return true;}
+  const ms=$$(".modal");if(ms.length){const m=ms[ms.length-1];const x=m.querySelector('[data-a="x"],[data-n="x"],[data-o="x"],[data-q="keep"]');if(x)x.click();else{m.remove();sheetRefresh=null;}return true;}
+  if(vis_($("#fitOv")))return clk("#fitX");
+  if(vis_($("#setupOv")))return clk("#suDone");
+  if(vis_($("#histOv")))return clk("#hiDone");
+  if(vis_($("#trsheet")))return clk("#trClose");
+  if(lmIsOpen()){lmClose();return true;}
+  if(vis_($("#intro"))&&!firstRun){$("#intro").hidden=true;return true;}
+  if(step>0){go(step-1);scrollTo(0,0);return true;}
+  return false;};
 /* in-app camera for loading mode: one button; the gallery is offered inside the camera screen */
 const GAL_SVG=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>`;
 function camLive(t){geoPoke();const fb=()=>{phTarget=t;pickImg(true);};
@@ -2449,7 +2461,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.81",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.82",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};
