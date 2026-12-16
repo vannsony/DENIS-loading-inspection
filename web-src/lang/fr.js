@@ -888,4 +888,13 @@ hist_delOpenQ:"Supprimer cette inspection non terminée et ses photos ? Action i
 newWarn:"Si l’inspection en cours n’a pas encore de PDF, elle reste ouverte : revenez-y depuis la barre bleue en haut. Une fois son PDF créé, elle passe dans l’Historique.",
 hist_openQ:"Rouvrir cette inspection pour la consulter ou la corriger ? L’inspection en cours reste ouverte dans la barre bleue en haut (ou passe dans l’Historique si son PDF a été créé).",
 hist_none:"Aucune inspection terminée pour l’instant. Une inspection arrive ici une fois son PDF créé, quand vous en commencez une nouvelle.",
+updT:"Nouvelle version {v} disponible",
+updQ:"Mettre à jour maintenant ? Vos inspections en cours, photos et réglages restent sur ce téléphone.",
+updQx:"Demandez la nouvelle version de l’app à Maison Denis.",
+updNew:"Nouveautés (en anglais)",
+updNow:"Mettre à jour",
+updLater:"Plus tard",
+updWait:"Mise à jour…",
+updDl:"La mise à jour se télécharge. Ouvrez le fichier téléchargé et touchez Installer (la première fois, autorisez l’installation depuis cette source).",
+updOpen:"La nouvelle version s’ouvre dans le navigateur.",
 };

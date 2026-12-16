@@ -888,4 +888,13 @@ hist_delOpenQ:"Delete this unfinished inspection and its photos? This cannot be 
 newWarn:"If the current inspection has no PDF yet, it stays open: switch back to it from the blue bar at the top. Once its PDF is created, it goes to History.",
 hist_openQ:"Reopen this inspection to view or correct it? The current one stays open in the blue bar at the top (or goes to History if its PDF was created).",
 hist_none:"No finished inspection yet. An inspection goes here once its PDF has been created and you start a new one.",
+updT:"New version {v} available",
+updQ:"Update now? Your inspections in progress, photos and Setup stay on this phone.",
+updQx:"Ask Maison Denis for the new version of the app.",
+updNew:"What’s new (in English)",
+updNow:"Update now",
+updLater:"Later",
+updWait:"Updating…",
+updDl:"The update is downloading. Open the downloaded file and tap Install (the first time, allow installing from this source).",
+updOpen:"The new version opens in the browser.",
 };

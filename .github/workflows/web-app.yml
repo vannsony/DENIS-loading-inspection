@@ -15,7 +15,10 @@ jobs:
       - run: |
           OWNER="${GITHUB_REPOSITORY_OWNER,,}"; REPO="${GITHUB_REPOSITORY#*/}"
           V=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' app/build.gradle)
-          printf '{"version":"%s","url":"https://%s.github.io/%s/"}\n' "$V" "$OWNER" "$REPO" > site/version.json
+          # what's new: the README "Version history" row of this version (shown in the app's update message)
+          NOTES=$(grep -m1 "^| v$V |" README.md | sed -e "s/^| v$V | //" -e 's/ |$//' || true)
+          jq -n --arg v "$V" --arg u "https://$OWNER.github.io/$REPO/" --arg a "https://github.com/$GITHUB_REPOSITORY/releases/download/apk-latest/DENIS-Inspection.apk" --arg n "$NOTES" \
+            '{version:$v,url:$u,apk:$a,notes:$n}' > site/version.json
           cat site/version.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

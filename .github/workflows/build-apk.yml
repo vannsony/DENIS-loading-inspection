@@ -3,6 +3,7 @@ on:
   push:
     paths-ignore: ["web/**", ".github/workflows/web-app.yml"]
   workflow_dispatch:
+permissions: { contents: write }   # to publish the APK on the "apk-latest" release (the in-app update downloads it from there)
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,10 +16,30 @@ jobs:
       - run: |
           OWNER="${GITHUB_REPOSITORY_OWNER,,}"; REPO="${GITHUB_REPOSITORY#*/}"
           sed -i "s#__UPDATE_URL__#https://$OWNER.github.io/$REPO/version.json#g" app/src/main/assets/index.html
+      # Fixed signing key (optional, repository secrets): every APK then installs over the previous one, keeping the data.
+      # Without the secrets the APK is signed with a temporary key and the old app must be uninstalled first.
+      - name: Restore the signing key
+        env: { K: "${{ secrets.DENIS_KEYSTORE_BASE64 }}" }
+        run: |
+          if [ -n "$K" ]; then echo "$K" | base64 -d > "$RUNNER_TEMP/denis.jks"; echo "DENIS_KEYSTORE_FILE=$RUNNER_TEMP/denis.jks" >> "$GITHUB_ENV"; echo "Fixed signing key: yes"; else echo "::warning::No signing key secret: temporary key"; fi
       - run: gradle assembleDebug
+        env:
+          DENIS_KEYSTORE_PASSWORD: ${{ secrets.DENIS_KEYSTORE_PASSWORD }}
+          DENIS_KEY_ALIAS: ${{ secrets.DENIS_KEY_ALIAS }}
+          DENIS_KEY_PASSWORD: ${{ secrets.DENIS_KEY_PASSWORD }}
       - id: v
         run: echo "name=$(sed -n 's/.*versionName \"\(.*\)\".*/\1/p' app/build.gradle)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: DENIS Container Loading Inspection v${{ steps.v.outputs.name }}
           path: app/build/outputs/apk/debug/*.apk
+      # main branch only: the APK becomes the download behind the app's "Update now" button
+      - name: Publish on the apk-latest release
+        if: github.ref == 'refs/heads/main'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cp app/build/outputs/apk/debug/*.apk DENIS-Inspection.apk
+          N="DENIS Container Loading Inspection v${{ steps.v.outputs.name }}"
+          gh release view apk-latest >/dev/null 2>&1 || gh release create apk-latest --title "$N" --notes "Latest APK (installed by the app's update message)." --latest
+          gh release edit apk-latest --title "$N"
+          gh release upload apk-latest DENIS-Inspection.apk --clobber

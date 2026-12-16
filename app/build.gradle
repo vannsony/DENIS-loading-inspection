@@ -6,8 +6,8 @@ android {
         applicationId "com.maisondenis.inspection"
         minSdk 24
         targetSdk 34
-        versionCode 82
-        versionName "1.82"
+        versionCode 83
+        versionName "1.83"
     }
     // Release signing for Google Play: the key comes from environment variables (GitHub secrets), never from this file
     signingConfigs {
@@ -22,6 +22,8 @@ android {
         }
     }
     buildTypes {
+        // GitHub builds: same fixed key as release when the signing secrets exist, so updates install over the old app
+        debug { if (System.getenv("DENIS_KEYSTORE_FILE")) signingConfig signingConfigs.release }
         release {
             minifyEnabled false
             if (System.getenv("DENIS_KEYSTORE_FILE")) signingConfig signingConfigs.release

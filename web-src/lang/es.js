@@ -888,4 +888,13 @@ hist_delOpenQ:"¿Eliminar esta inspección no terminada y sus fotos? No se puede
 newWarn:"Si la inspección actual aún no tiene PDF, queda abierta: vuelva a ella desde la barra azul de arriba. Una vez creado su PDF, pasa al Historial.",
 hist_openQ:"¿Reabrir esta inspección para verla o corregirla? La actual queda abierta en la barra azul de arriba (o pasa al Historial si ya tiene PDF).",
 hist_none:"Aún no hay inspecciones terminadas. Una inspección llega aquí cuando su PDF está creado y empieza una nueva.",
+updT:"Nueva versión {v} disponible",
+updQ:"¿Actualizar ahora? Sus inspecciones en curso, fotos y ajustes se quedan en este teléfono.",
+updQx:"Pida la nueva versión de la app a Maison Denis.",
+updNew:"Novedades (en inglés)",
+updNow:"Actualizar",
+updLater:"Más tarde",
+updWait:"Actualizando…",
+updDl:"La actualización se está descargando. Abra el archivo descargado y toque Instalar (la primera vez, permita instalar desde esta fuente).",
+updOpen:"La nueva versión se abre en el navegador.",
 };

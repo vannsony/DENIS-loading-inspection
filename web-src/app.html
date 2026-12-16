@@ -466,6 +466,8 @@ input.autov{background:var(--soft);color:var(--ink);font-weight:600}
 .newopts .ncopt span b{display:block;font-size:15px}.newopts .ncopt span small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
 /* loading mode */
 body:not(.keptshow) section.step .kept{display:none!important}
+.modal h3.updh{margin:0 0 8px;font-size:18px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.updnotes{margin:0 0 12px;font-size:13.5px}.updnotes summary{cursor:pointer;color:var(--blue);font-weight:600}.updnotes p{margin:6px 0 0;max-height:34vh;overflow:auto;white-space:pre-wrap}
 .keptbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:8px 10px 8px 12px;border-radius:10px;background:var(--soft);color:var(--muted);font-size:13.5px;line-height:1.3}.keptbar .btn{flex:0 0 auto;padding:7px 12px;font-size:13.5px;min-height:0}
 body.lmon{overflow:hidden}
 #lm{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 10px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(12px,env(safe-area-inset-left,0px));display:grid;gap:12px;align-content:start}
@@ -1943,8 +1945,23 @@ async function updCheck(){const web=/^https?:$/.test(location.protocol);let url=
   try{const last=+localStorage.getItem("cilc_updchk")||0;if(!web&&Date.now()-last<4*3600e3)return;}catch(e){}
   try{const ac=new AbortController();setTimeout(()=>ac.abort(),6000);const r=await fetch(url+(url.includes("?")?"&":"?")+"t="+Date.now(),{signal:ac.signal,cache:"no-store"});if(!r.ok)return;const j=await r.json();
     try{localStorage.setItem("cilc_updchk",String(Date.now()));}catch(e){}
-    if(j&&j.version&&verNewer(j.version,APP_VERSION)){const href=String((NB&&j.apk)||j.url||"");
-      banner("updBar",html("updAvail",{v:esc(j.version)}),web?{lbl:"updReload",fn:()=>location.reload()}:/^https:\/\//.test(href)?{lbl:"updGet",fn:()=>openUrl(href)}:null);}}catch(e){}}
+    if(j&&j.version&&verNewer(j.version,APP_VERSION)){const href=String((NB&&j.apk)||j.url||""),go=web?updNow:/^https:\/\//.test(href)?()=>{openUrl(href);toast(html(NB?"updDl":"updOpen"),9000);}:null;
+      banner("updBar",html("updAvail",{v:esc(j.version)}),go?{lbl:web?"updReload":"updGet",fn:go}:null);
+      /* the message: once per opening of the app, not during loading mode or the camera; "Later" = not again for 12 h (the bar stays) */
+      if(updAsked)return;updAsked=true;let lt={};try{lt=JSON.parse(localStorage.getItem("cilc_updLater")||"{}")||{};}catch(e){}
+      if(lt.v===j.version&&Date.now()<lt.until)return;
+      const ask=()=>{if(lmIsOpen()||$(".lvs")||$(".modal")){setTimeout(ask,20000);return;}updAsk(j,go);};ask();}}catch(e){}}
+let updAsked=false;
+function updAsk(j,go){const notes=String(j.notes||"").replace(/\*\*|`|\*/g,"").trim();
+  const m=modal(`<h3 class="updh">⬆ ${html("updT",{v:esc(j.version)})}</h3><p style="margin:0 0 10px;line-height:1.45">${html(go?"updQ":"updQx")}</p>
+    ${notes?`<details class="updnotes"><summary>${html("updNew")}</summary><p class="hint" dir="ltr">${esc(notes)}</p></details>`:""}
+    <div class="btns"><button type="button" class="btn" data-a="x">${html(go?"updLater":"close")}</button>${go?`<button type="button" class="btn pri" data-a="go">${html("updNow")}</button>`:""}</div>`);
+  m.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{m.remove();if(b.dataset.a==="go")go();else try{localStorage.setItem("cilc_updLater",JSON.stringify({v:j.version,until:Date.now()+12*3600e3}));}catch(e){}});}
+/* web app: fetch the new files past every cache, then restart the app (inspections, photos and Setup stay on the phone) */
+async function updNow(){toast(html("updWait"),8000);try{await save(true);}catch(e){}
+  try{await Promise.all(["./","index.html","sw.js","version.json"].map(u=>fetch(u,{cache:"reload"}).catch(()=>{})));
+    if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update();}}catch(e){}
+  location.reload();}
 /* ---- scan = one button: "what to scan" sheet -> live camera (or the phone camera) -> VGA photo of the full frame
    with the code circled in green + the data read. Both camera paths go through processShot(). ---- */
 const ZX_FMT=()=>{const B=window.ZXing.BarcodeFormat;return ["CODE_128","DATA_MATRIX","QR_CODE","EAN_13","EAN_8","UPC_A","ITF","CODE_39","PDF_417"].map(n=>B[n]).filter(v=>v!==undefined);};
@@ -2461,7 +2478,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.82",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.83",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};

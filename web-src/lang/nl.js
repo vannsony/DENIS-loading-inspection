@@ -881,4 +881,13 @@ hist_delOpenQ:"Deze onafgemaakte inspectie en haar foto’s verwijderen? Dit kan
 newWarn:"Heeft de huidige inspectie nog geen pdf, dan blijft ze open: ga terug via de blauwe balk bovenaan. Zodra de pdf gemaakt is, gaat ze naar Geschiedenis.",
 hist_openQ:"Deze inspectie heropenen om te bekijken of te corrigeren? De huidige blijft open in de blauwe balk bovenaan (of gaat naar Geschiedenis als de pdf gemaakt is).",
 hist_none:"Nog geen afgeronde inspectie. Een inspectie komt hier zodra de pdf gemaakt is en u een nieuwe begint.",
+updT:"Nieuwe versie {v} beschikbaar",
+updQ:"Nu bijwerken? Uw lopende inspecties, foto’s en instellingen blijven op deze telefoon.",
+updQx:"Vraag Maison Denis om de nieuwe versie van de app.",
+updNew:"Wat is er nieuw (in het Engels)",
+updNow:"Nu bijwerken",
+updLater:"Later",
+updWait:"Bijwerken…",
+updDl:"De update wordt gedownload. Open het gedownloade bestand en tik op Installeren (de eerste keer: installeren vanuit deze bron toestaan).",
+updOpen:"De nieuwe versie opent in de browser.",
 };
