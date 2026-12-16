@@ -903,4 +903,5 @@ lm_reqQ:"Op deze rij zijn nog een temperatuurmeting en de foto ervan (thermomete
 rk_A:"A – minimaal 3 temperatuurmetingen: achterkant (koelunitzijde), midden, deuren",
 rk_B:"B – minimaal 6 temperatuurmetingen, verdeeld over de lengte van de container",
 rk_C:"C – een temperatuurmeting op elke bundel, of elke rij (los gestapeld)",
+setup_upd:"Wijziging in instellingen toegepast op deze inspectie ({n} velden)",
 };

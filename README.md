@@ -2,7 +2,7 @@
 
 © 2026 Maison Denis – All rights reserved.
 
-Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.86** (see *Version history* at the end).
+Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.87** (see *Version history* at the end).
 Works fully offline. At the end it creates the **PDF report** (checklist, loading plan, and problem pages only when needed) in `Downloads/DENIS/` and can share it (WhatsApp, email, Drive…).
 
 ## First launch
@@ -83,7 +83,7 @@ For an update to install **over** the old app (keeping its data), every APK must
 ### Option A – Android Studio (about 5 minutes)
 1. Open this folder in Android Studio (Koala or newer), let Gradle sync.
 2. *Build → Build App Bundle(s) / APK(s) → Build APK(s)*.
-3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.86.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
+3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.87.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
 
 ### Option B – GitHub, no Android Studio
 Push this folder to a GitHub repository. The included workflow (`.github/workflows/build-apk.yml`) builds the APK automatically; download it from the run's **Artifacts** section.
@@ -249,3 +249,4 @@ The app was numbered **202610.xx** during its first builds (October 2026), then 
 | v1.84 | Setup: the separate *Default buttons* section is gone. Answer buttons (product form, packaging, blocks per unit, stacking, bundle type, pallet material, thermorecorder type, genset…) are now set like the usual entries, inside the same step groups: **Always the same** (then pick the value once, highlighted until picked; it is preselected in every new inspection) or **Change often / choose** (answered at each inspection). Rows that do not apply (e.g. bundle type with loose stacking) stay greyed. Existing default values are kept as *Always the same*. |
 | v1.85 | **Malayalam (മലയാളം)** added: 11 languages. Loading mode no longer shows the temperature risk level; each bundle / row has a clear **Temperature reading (core of a block, °C)** caption above the °C field and photo, and the badges say *Temperature reading required (°C + photo)*, *Photo of the temperature reading needed*, *Temperature reading: optional* or *done*. |
 | v1.86 | Risk level texts now say **temperature readings** everywhere (loading operation progress box, Setup, review): A – minimum 3 temperature readings (back, middle, doors), B – minimum 6 temperature readings along the container, C – a temperature reading on every bundle or row. All 11 languages. |
+| v1.87 | Fix: a changed *Always the same* value in Setup is used straight away. A new inspection (next container, same supplier or empty) always takes the Setup value, even over a value copied from the previous container. When Setup is closed, the open inspection is updated too, where the field is empty or still holds the previous Setup value (a value the inspector changed by hand is kept; stacking is not changed once the loading plan has data). A message says how many entries were updated. |

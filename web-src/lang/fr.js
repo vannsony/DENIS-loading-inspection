@@ -910,4 +910,5 @@ lm_reqQ:"Un relevé de température et sa photo (thermomètre + étiquette) sont
 rk_A:"A – minimum 3 relevés de température : fond (côté groupe froid), milieu, portes",
 rk_B:"B – minimum 6 relevés de température, répartis sur toute la longueur du conteneur",
 rk_C:"C – un relevé de température sur chaque colis, ou chaque rangée (vrac)",
+setup_upd:"Modification du réglage appliquée à cette inspection ({n} champs)",
 };

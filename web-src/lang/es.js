@@ -910,4 +910,5 @@ lm_reqQ:"Aún se requiere una lectura de temperatura y su foto (termómetro + et
 rk_A:"A – mínimo 3 lecturas de temperatura: fondo (lado del equipo de frío), centro, puertas",
 rk_B:"B – mínimo 6 lecturas de temperatura, repartidas a lo largo del contenedor",
 rk_C:"C – una lectura de temperatura en cada bulto, o en cada fila (estiba suelta)",
+setup_upd:"Cambio de ajustes aplicado a esta inspección ({n} campos)",
 };

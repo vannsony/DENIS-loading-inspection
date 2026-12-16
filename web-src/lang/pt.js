@@ -903,4 +903,5 @@ lm_reqQ:"Ainda é necessária uma leitura de temperatura e a sua foto (termómet
 rk_A:"A – mínimo 3 leituras de temperatura: fundo (lado do equipamento de frio), meio, portas",
 rk_B:"B – mínimo 6 leituras de temperatura, distribuídas ao longo do contentor",
 rk_C:"C – uma leitura de temperatura em cada volume, ou em cada fila (estiva solta)",
+setup_upd:"Alteração da configuração aplicada a esta inspeção ({n} campos)",
 };

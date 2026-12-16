@@ -1388,7 +1388,7 @@ function newInspection(){const m=modal(`<h3 style="margin:0 0 6px">${html("newT"
 function startNew(v){remember();const old=S;retire(old);S=blank();
     if(v!=="empty")(v==="next"?KEEP_SHIP:KEEP_SUP).forEach(k=>{if(old.f[k])S.f[k]=old.f[k];});
     if(v==="next"){S.lots=old.lots.map(l=>Object.assign({},l));S.f.cnum=String((parseInt(old.f.cnum)||1)+1);if(old.f.qtyMan)S.f.qtyMan=old.f.qtyMan;}
-    prefill();applySetup();save(true);init();go(0);oSync();}
+    prefill();applySetup(true);save(true);init();go(0);oSync();}
 
 /* ---- v1.58 setup: usual entries (Keep = prefilled / Choose = buttons), default buttons; required fields highlighted ---- */
 const SET_F=REC_F.slice(),SKEY="cilc_setup";
@@ -1400,11 +1400,17 @@ function lblOf(el){const w=el.closest(".fld")||el.closest(".row");let l=null;if(
   if(!l)return html(el.dataset.k||"");const t=l.cloneNode(true);t.querySelectorAll("small,.req,button").forEach(x=>x.remove());const v=t.textContent.trim();return v?t.innerHTML:html(el.dataset.k||"");}
 const SET_LBL={goods:"goodsDesc"},SET_GRP=[["s1",["supplier","plant","carrier","place","goods","origin","gross"]],["sb",["tset"]],["st",["ttime","trdays"]],["s7",["insp","ver"]]];
 const stepTag=t=>{const i=vis().findIndex(x=>x.dataset.t===t);return `<h4 class="sugrp">${i+1}/${vis().length} · ${html(t)}</h4>`;};
-function applySetup(){if(DEMO)return 0;const c=setupCfg(),h=hist();let n=0;
-  SET_F.forEach(k=>{if((c.mode||{})[k]==="keep"&&!String(S.f[k]||"").trim()&&(h[k]||[])[0]){S.f[k]=h[k][0];n++;}});
-  Object.entries(c.def||{}).forEach(([k,v])=>{if(v&&!S.f[k]&&!SU_NOSET.includes(k)){S.f[k]=v;n++;}});return n;}
+/* the "Always the same" values of Setup: text fields (★ = first in the list) and answer buttons */
+function setupVals(){const c=setupCfg(),h=hist(),o={};
+  SET_F.forEach(k=>{if((c.mode||{})[k]==="keep"&&(h[k]||[])[0])o[k]=h[k][0];});
+  Object.entries(c.def||{}).forEach(([k,v])=>{if(v&&!SU_NOSET.includes(k))o[k]=v;});return o;}
+/* force (new inspection): the Setup value wins over a value copied from the previous container; otherwise only empty fields are filled */
+function applySetup(force){if(DEMO)return 0;let n=0;
+  Object.entries(setupVals()).forEach(([k,v])=>{if(force?S.f[k]!==v:!String(S.f[k]||"").trim()){S.f[k]=v;n++;}});return n;}
+let suSnap=null;
 let w8o=false;
 function showSetup(focus){let ov=$("#setupOv");if(!ov){ov=document.createElement("div");ov.id="setupOv";ov.className="setupov";document.body.appendChild(ov);}
+  if(ov.hidden||!suSnap)suSnap=setupVals();
   const c=setupCfg(),h=hist();c.mode=c.mode||{};c.def=c.def||{};
   const fRow=k=>{const el=$("#f_"+k);if(!el)return"";const m=c.mode[k]||"",vals=h[k]||[];
     return `<div class="suf" data-sk="${k}"><div class="suh"><div><b>${html(SET_LBL[k]||k)}</b><small class="hint suex">${html("su_"+k)}</small></div><div class="seg sum"><button type="button" data-m="keep" class="${m==="keep"?"on":""}">${html("setup_keep")}</button><button type="button" data-m="choose" class="${m==="choose"?"on":""}">${html("setup_choose")}</button></div></div>
@@ -1447,7 +1453,12 @@ function showSetup(focus){let ov=$("#setupOv");if(!ov){ov=document.createElement
   ov.querySelectorAll(".subt").forEach(w=>{const k=w.dataset.sk;
     w.querySelectorAll("[data-bm]").forEach(b=>b.onclick=()=>{const m=b.dataset.bm,cur=bMode(k);delete c.def[k];if(cur===m)delete c.mode[k];else c.mode[k]=m;if(k==="bpu")w8o=false;setupSave(c);re();});
     if(k==="bpu")return;w.querySelectorAll(".supick .seg button[data-v]").forEach(b=>b.onclick=()=>{c.def[k]=b.dataset.v;c.mode[k]="keep";setupSave(c);re();});});
-  const done=()=>{ov.hidden=true;w8o=false;renderDatalists();paintRecent();paintRisk();if(applySetupBpu())paintBpu();paintReq();};
+  const done=()=>{ov.hidden=true;w8o=false;
+    /* an "Always the same" value changed in Setup: also change it in the open inspection, where the field is empty or still holds the previous Setup value */
+    let n=0;const nv=setupVals(),old=suSnap||{};suSnap=null;
+    if(!DEMO)Object.entries(nv).forEach(([k,v])=>{if(v!==old[k]&&S.f[k]!==v&&!(k==="stack"&&planHasData())&&(!String(S.f[k]||"").trim()||S.f[k]===old[k])){S.f[k]=v;n++;}});
+    if(n){save(true);init();go(step);toast(html("setup_upd",{n}),3500);}
+    renderDatalists();paintRecent();paintRisk();if(applySetupBpu())paintBpu();paintReq();};
   $("#suDone").onclick=done;installBind();$("#bkExp").onclick=()=>{setupExport();setTimeout(re,600);};$("#bkImp").onclick=()=>setupImport(re);$("#suDone2").onclick=done;
   $("#suApply").onclick=()=>{if(DEMO){toast(html("demo_t"));return;}done();const n=applySetup();save(true);init();go(step);toast(html("setup_applied",{n}),3500);};}
 /* ---- v1.63 setup backup: export / import file; warning for browser storage; restore offer when storage is empty ---- */
@@ -2490,7 +2501,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.86",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.87",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};
