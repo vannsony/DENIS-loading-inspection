@@ -38,6 +38,8 @@ dependencies {
     implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'androidx.activity:activity:1.9.2'
+    // serves the app from a secure https origin inside the APK (camera, storage and crypto need it)
+    implementation 'androidx.webkit:webkit:1.11.0'
     // on-phone text reading (container / seal / recorder numbers); model bundled, about 4 MB, works offline
     implementation 'com.google.mlkit:text-recognition:16.0.1'
 }
