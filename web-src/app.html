@@ -356,6 +356,9 @@ table.plan .rk{font:600 12px var(--mono);color:var(--ink);min-width:60px;padding
 .ttab th:nth-child(2),.ttab td:nth-child(2){text-align:left}
 .ttab td{padding:5px 4px;border-top:1px solid var(--line);text-align:right;font-family:var(--mono)}
 .ttab tr.tot td{font-weight:700;color:var(--blue)}
+.ttab th{overflow-wrap:anywhere;hyphens:auto}.ttab td:nth-child(2){overflow-wrap:anywhere}
+@media (max-width:360px){.ttab{font-size:12px}.ttab th{font-size:10px;padding:4px 2px}.ttab td{padding:5px 2px}}
+.lmreq{white-space:normal;max-width:100%}
 .cmp{display:grid;gap:4px;margin:10px 0 0;font-size:13px}
 .cmp .ok{color:var(--ok);font-weight:600}.cmp .bad{color:var(--bad);font-weight:600}
 .cmp .l2{display:inline;margin-left:4px}
@@ -546,6 +549,7 @@ body.lmon{overflow:hidden}
 .lmu{width:62px;min-width:0;font:700 20px var(--font);text-align:center;padding:7px 4px;border:0;background:transparent;color:var(--ink)}
 .lmhint{font-size:13px;color:var(--muted)}
 .lmr2{display:flex;gap:8px;align-items:stretch}
+.lmrdl{margin:10px 0 5px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.25}
 .lmtemp{flex:1;display:flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:10px;padding:2px 10px;background:var(--card)}
 .lmtemp .sgn{min-width:40px;font-size:20px;align-self:stretch;margin:0}
 .lmtemp-i{flex:1;min-width:0;font:700 28px var(--font);border:0;background:transparent;color:var(--ink);text-align:center}
@@ -1692,7 +1696,7 @@ function lmRender(){const o=$("#lm");if(!o)return;if(S.at&&S.at.row!==lmRow){S.a
   const lotBtns=(sel,attr)=>S.lots.map((l,i)=>`<button type="button" class="lmlc${sel===l.id?" on":""}" style="--lc:${lotCol(i)}" ${attr}="${l.id}" title="${esc(l.lot||"")}">#${i+1}${l.lot?`<small>${esc(l.lot)}</small>`:""}</button>`).join("");
   const unitsIn=(attr,v)=>`<input class="lmu" ${attr} type="text" inputmode="numeric" value="${esc(v||"")}" placeholder="${esc(plainLbl("units"))}" aria-label="${esc(plainLbl("units"))}">`;
   const photoBox=phk=>`<div class="lmcam">${S.fph[phk]?`<button type="button" class="lmshot" data-lmc="${phk}" aria-label="${esc(plainLbl("vph_retake"))}"><img src="${S.fph[phk]}" alt=""><span class="lmre">${CAM_SVG}</span></button>`:`<button type="button" class="btn pri lmcb" data-lmc="${phk}">${CAM_SVG}<span>${html("lmPhoto")}</span></button>`}</div>`;
-  const tempBox=(key,t)=>`<div class="lmtemp"><input class="neg lmtemp-i" data-lmk="${key}" type="text" inputmode="decimal" value="${esc(t)}" placeholder="–" aria-label="°C"><em>°C</em></div>`;
+  const tempBox=(key,t)=>`<div class="lmtemp"><input class="neg lmtemp-i" data-lmk="${key}" type="text" inputmode="decimal" value="${esc(t)}" placeholder="–" aria-label="${esc(plainLbl("lm_read"))}"><em>°C</em></div>`;
   /* one line per lot: colour + lot no. on the left, units on the right; totals of this bundle / row at the bottom */
   const lotTable=(attr,val,wcol)=>{let tu=0,tk=0;const cw=!!wcol&&S.lots.some(l=>l.lw);const rows=S.lots.map((l,i)=>{const v=val(l),u=num(v)||0,wv=cw&&l.lw?wcol.val(l):"",w=num(wv);tu+=u;tk+=u*(l.lw&&w>0?w:(num(l.uw)||0));
       const sub=[l.species,l.grade,l.uw?fmtN(num(l.uw))+" kg"+(l.lw?" "+plainLbl("lwInv"):""):""].filter(Boolean).join(" · ");
@@ -1704,13 +1708,13 @@ function lmRender(){const o=$("#lm");if(!o)return;if(S.at&&S.at.row!==lmRow){S.a
     return `<div class="lmt ${c}" data-tile="${k}">
       <div class="lmhd"><b>${esc(plainLbl("bundleNo"))} ${esc(bn)}</b><span>${plainLbl(sd==="L"?"sideL":"sideR")}</span>${lmPrevKey(k)?`<button type="button" class="btn lmsm" data-lmsame="${k}">↑ ${esc(plainLbl("samePrev"))}</button>`:""}</div>
       ${lotTable(l=>`data-lmu2="${k}|${l.id}"`,l=>{const it=its.find(x=>x.l===l.id);return it?it.u:"";},{attr:l=>`data-lmw2="${k}|${l.id}"`,val:l=>{const it=its.find(x=>x.l===l.id);return it&&it.w?it.w:"";}})}
-      <div class="lmr2">${tempBox(k,b.t||"")}${photoBox("core"+k)}</div>
+      <div class="lmrdl">🌡 ${html("lm_read")}</div><div class="lmr2">${tempBox(k,b.t||"")}${photoBox("core"+k)}</div>
       <p class="lmw"${c==="dev"||c==="ab"?"":" hidden"}>${html("lmDev")}</p></div>`;};
   const tileL=()=>{const k="W"+p2(r),c=tcl(num(S.lt[r]));
     return `<div class="lmt ${c}" data-tile="${k}">
       <div class="lmhd"><b>${plainLbl("row")} ${p2(r)}</b><span>/ ${R}${z?" · "+plainLbl("z_"+z):""}</span>${r>1?`<button type="button" class="btn lmsm" data-lmcprow="1">↑ ${esc(plainLbl("samePrevRow"))}</button>`:""}</div>
       ${lotTable(l=>`data-lmcell="${r}|${l.id}"`,l=>S.cells[r+"|"+l.id])}
-      <div class="lmr2">${tempBox(k,S.lt[r]||"")}${photoBox("coreW"+p2(r))}</div>
+      <div class="lmrdl">🌡 ${html("lm_read")}</div><div class="lmr2">${tempBox(k,S.lt[r]||"")}${photoBox("coreW"+p2(r))}</div>
       <p class="lmw"${c==="dev"||c==="ab"?"":" hidden"}>${html("lmDev")}</p></div>`;};
   let tiles=B?["L","R"].map(tileB).join(""):tileL();
   const rk=riskStatus();
@@ -1718,7 +1722,7 @@ function lmRender(){const o=$("#lm");if(!o)return;if(S.at&&S.at.row!==lmRow){S.a
    ${!S.f.sstart?`<button type="button" class="lmstart" id="lmStart"><span class="lsi">▶</span><span class="lst"><b>${html("lmStart")}</b><small>${html("lmStartH")}</small></span></button>`:!S.f.send?`<div class="lmrun"><span>● ${html("lmRunning",{t:esc(S.f.sstart)})}<b id="lmEl"></b></span><button type="button" class="btn lmendb" id="lmEnd2">■ ${html("lmEnd")}</button></div>`:""}
    <div class="lmtiles ${B?"two":"one"}">${tiles}</div><div class="lmcont" id="lmCont"></div>
    <div class="lmnav"><button type="button" class="btn big" id="lmPrev"${r<=1?" disabled":""}>◀ ${html("lmPrev")}</button>${r>=R?`<button type="button" class="btn pri big" data-rs="1" id="lmAdd">+ ${html("addRow")}</button>`:`<button type="button" class="btn pri big" id="lmNext">${html("lmNext")} ▶</button>`}</div>
-   <div class="lmfoot"><span class="lmrk ${rk.ok?"ok":"bad"}">${rk.lvl?html("rk_"+rk.lvl):html("rkNone")}${rk.lvl==="B"?` · ${rk.n}/${rk.need}`:rk.lvl==="C"?` · ${rk.n}/${rk.t}`:rk.lvl==="A"?" · "+rk.zs.map(zz=>(rk.got.has(zz)?"✓ ":"✗ ")+plainLbl("z_"+zz)).join("  "):""}</span>
+   <div class="lmfoot">
     <button type="button" class="btn" id="lmSeq">${html("seqBtn")}</button>${S.f.sstart&&!S.f.send?`<button type="button" class="btn" id="lmEnd">${html("lmEnd")}</button>`:""}</div>`;
   lmReqPaint(o);o.querySelectorAll("[data-lmk]").forEach(el=>el.addEventListener("input",()=>setTimeout(()=>lmReqPaint(o),0)));
   $("#lmX").onclick=lmClose;$("#lmPrev").onclick=()=>{lmRow--;lmRender();};const nx=$("#lmNext");if(nx)nx.onclick=()=>{const go_=()=>{lmRow++;lmRender();o.scrollTop=0;};const miss=lmReqMissing(r);if(miss)confirmBox(html("lm_reqQ",{l:esc(S.f.risk||"")}),"lmNext",go_);else go_();};
@@ -1901,7 +1905,7 @@ async function nfcRead(k){
   nfcMsg("nfcApp");}
 /* voice: the phone's speech recognition writes into the remark; the Android app uses the system recogniser */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const BCP={en:"en-GB",fr:"fr-FR",es:"es-ES",ar:"ar-SA",ko:"ko-KR",ja:"ja-JP",zh:"zh-CN",ru:"ru-RU",pt:"pt-PT",nl:"nl-NL"};
+const BCP={en:"en-GB",fr:"fr-FR",es:"es-ES",ar:"ar-SA",ko:"ko-KR",ja:"ja-JP",zh:"zh-CN",ru:"ru-RU",pt:"pt-PT",nl:"nl-NL",ml:"ml-IN"};
 const canDictate=()=>!!SR||nbHas("dictate");
 let recActive=null;
 function addMics(root){if(!canDictate())return;(root||document).querySelectorAll("textarea:not([data-mic])").forEach(ta=>{ta.dataset.mic="1";
@@ -2486,7 +2490,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.84",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.85",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};

@@ -3,7 +3,7 @@
 # and zxing.umd.min.js (@zxing/library 0.21.3, Apache-2.0: npm i @zxing/library@0.21.3, node_modules/@zxing/library/umd/index.min.js).
 # Texts: one file per language in lang/ (see lang/README.md); LANG_FILES below lists them.
 import os, base64
-LANG_FILES=['en','fr','es','ar','ko','ja','zh','ru','pt','nl']
+LANG_FILES=['en','fr','es','ar','ko','ja','zh','ru','pt','nl','ml']
 h=os.path.dirname(os.path.abspath(__file__))
 r=lambda n:open(os.path.join(h,n),encoding='utf-8').read()
 b=lambda n:base64.b64encode(open(os.path.join(h,n),'rb').read()).decode()

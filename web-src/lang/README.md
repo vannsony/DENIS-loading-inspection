@@ -16,6 +16,6 @@ Each language is one file in this folder: `<code>.js`, for example `nl.js`.
   * `build.py` → add `'<code>'` to `LANG_FILES`.
 * Run `python3 build.py` and copy `index.html` to the app (see the main README).
 
-Current languages: fr, es (Latin America), ar, ko, ja, zh, ru, pt (Portugal), nl.
-The ru, pt and nl texts were machine-assisted: have a native speaker check them.
+Current languages: fr, es (Latin America), ar, ko, ja, zh, ru, pt (Portugal), nl, ml (Malayalam).
+The ru, pt, nl and ml texts were machine-assisted: have a native speaker check them.
 The PDF report itself always stays in English.
