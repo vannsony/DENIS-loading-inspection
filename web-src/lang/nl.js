@@ -904,4 +904,6 @@ rk_A:"A – minimaal 3 temperatuurmetingen: achterkant (koelunitzijde), midden, 
 rk_B:"B – minimaal 6 temperatuurmetingen, verdeeld over de lengte van de container",
 rk_C:"C – een temperatuurmeting op elke bundel, of elke rij (los gestapeld)",
 setup_upd:"Wijziging in instellingen toegepast op deze inspectie ({n} velden)",
+flash:"Flitser",
+flashPh:"Flitser: de camera in de app kan de flitser op deze telefoon niet gebruiken. De telefooncamera opent: gebruik daar de flitsknop.",
 };

@@ -904,4 +904,6 @@ rk_A:"A – mínimo 3 leituras de temperatura: fundo (lado do equipamento de fri
 rk_B:"B – mínimo 6 leituras de temperatura, distribuídas ao longo do contentor",
 rk_C:"C – uma leitura de temperatura em cada volume, ou em cada fila (estiva solta)",
 setup_upd:"Alteração da configuração aplicada a esta inspeção ({n} campos)",
+flash:"Flash",
+flashPh:"Flash: a câmara da app não consegue usar o flash neste telefone. Abre-se a câmara do telefone: use o botão de flash.",
 };

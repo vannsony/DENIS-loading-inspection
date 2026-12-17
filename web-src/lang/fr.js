@@ -911,4 +911,6 @@ rk_A:"A – minimum 3 relevés de température : fond (côté groupe froid), mil
 rk_B:"B – minimum 6 relevés de température, répartis sur toute la longueur du conteneur",
 rk_C:"C – un relevé de température sur chaque colis, ou chaque rangée (vrac)",
 setup_upd:"Modification du réglage appliquée à cette inspection ({n} champs)",
+flash:"Flash",
+flashPh:"Flash : la caméra de l’app ne peut pas utiliser le flash sur ce téléphone. L’appareil photo du téléphone s’ouvre : utilisez son bouton flash.",
 };
