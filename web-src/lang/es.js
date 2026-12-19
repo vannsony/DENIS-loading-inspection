@@ -913,4 +913,9 @@ rk_C:"C – una lectura de temperatura en cada bulto, o en cada fila (estiba sue
 setup_upd:"Cambio de ajustes aplicado a esta inspección ({n} campos)",
 flash:"Flash",
 flashPh:"Flash: la cámara de la app no puede usar el flash en este teléfono. Se abre la cámara del teléfono: use su botón de flash.",
+setup_keepH:"se rellena en cada nueva inspección: la entrada en azul es el valor usado (toque otra entrada para usarla en su lugar). En la inspección el campo no tiene botones, solo una lista ▾ para cambiarlo, o escriba un valor nuevo. Botones de respuesta: toque el valor; se vuelve azul y queda preseleccionado en cada nueva inspección.",
+su_pickTap:"Toque un valor para que sea «Siempre igual»",
+su_l_trdays:"Termógrafo – tiempo de registro",
+su_l_trtype:"Termógrafo – tipo",
+su_l_rated:"Termógrafo – apto para −25 °C",
 };

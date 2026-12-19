@@ -906,4 +906,9 @@ rk_C:"C – uma leitura de temperatura em cada volume, ou em cada fila (estiva s
 setup_upd:"Alteração da configuração aplicada a esta inspeção ({n} campos)",
 flash:"Flash",
 flashPh:"Flash: a câmara da app não consegue usar o flash neste telefone. Abre-se a câmara do telefone: use o botão de flash.",
+setup_keepH:"preenchido em cada nova inspeção: a entrada a azul é o valor usado (toque noutra entrada para a usar). Na inspeção o campo não tem botões, só uma lista ▾ para o alterar, ou escreva um valor novo. Botões de resposta: toque no valor; fica azul e é pré-selecionado em cada nova inspeção.",
+su_pickTap:"Toque num valor para o tornar «Sempre igual»",
+su_l_trdays:"Registador de temperatura – tempo de registo",
+su_l_trtype:"Registador de temperatura – tipo",
+su_l_rated:"Registador de temperatura – próprio para −25 °C",
 };

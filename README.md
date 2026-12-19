@@ -2,7 +2,7 @@
 
 © 2026 Maison Denis – All rights reserved.
 
-Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.88** (see *Version history* at the end).
+Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.89** (see *Version history* at the end).
 Works fully offline. At the end it creates the **PDF report** (checklist, loading plan, and problem pages only when needed) in `Downloads/DENIS/` and can share it (WhatsApp, email, Drive…).
 
 ## First launch
@@ -83,7 +83,7 @@ For an update to install **over** the old app (keeping its data), every APK must
 ### Option A – Android Studio (about 5 minutes)
 1. Open this folder in Android Studio (Koala or newer), let Gradle sync.
 2. *Build → Build App Bundle(s) / APK(s) → Build APK(s)*.
-3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.88.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
+3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.89.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
 
 ### Option B – GitHub, no Android Studio
 Push this folder to a GitHub repository. The included workflow (`.github/workflows/build-apk.yml`) builds the APK automatically; download it from the run's **Artifacts** section.
@@ -146,7 +146,7 @@ The two libraries it bundles are included: `jspdf.umd.min.js` (jsPDF 2.5.1, MIT)
 - **Setup (v1.58):** the ⚙ button in the header (also on the welcome screen) opens the setup page.
   - *Your usual entries*: for supplier, production plant, carrier, loading place, goods, country of origin, gross weight, set temperature, transport time, recording time, inspected by and verified by, enter the usual values once. Each field is set to **Always the same** (the ★ value is prefilled in every new inspection; tap another value to use it instead; in the inspection the field has no buttons, only a ▾ list to change it, or a new value can be typed) or **Change often / choose** (all values, up to 12, shown as buttons under the field; long-press to delete). The values are the same list as the quick buttons, so long-press still removes one in the inspection.
   - Every field and button group in Setup has its own explanation (what it means, when to make it constant), in all 11 languages.
-  - *Answer buttons* (since v1.84, in the same step groups as the usual entries): **Always the same** — pick the value once, it is preselected in every new inspection (the inspector can still change it) — or **Change often / choose** — answered at each inspection. Rows that do not apply are greyed.
+  - *Answer buttons* (since v1.84, in the same step groups as the usual entries): the choices are always shown; tap one to make it **Always the same** (it turns blue and is preselected in every new inspection; the inspector can still change it), or choose **Change often / choose** to answer it at each inspection. Rows that do not apply are greyed.
   - *Fill the current inspection now* applies the *Always the same* values (fields and answer buttons) to the empty fields of the inspection in progress.
   - Settings stay on the phone (`cilc_setup` and `cilc_hist` in local storage). **Backup:** *Export setup* saves them to `DENIS_CILC_setup_YYYY-MM-DD.json` (Downloads); *Import setup* loads such a file (values are merged with the phone's own quick buttons). The date of the last backup is shown. When the app opens with no setup at all (new phone, data cleared), it offers *Import setup* on the welcome screen and in a banner.
   - In the browser and web versions (not the APK, not an iPhone Home Screen app), Setup warns that clearing the browser's *Cookies and site data* erases the setup, and recommends a backup file.
@@ -251,3 +251,4 @@ The app was numbered **202610.xx** during its first builds (October 2026), then 
 | v1.86 | Risk level texts now say **temperature readings** everywhere (loading operation progress box, Setup, review): A – minimum 3 temperature readings (back, middle, doors), B – minimum 6 temperature readings along the container, C – a temperature reading on every bundle or row. All 11 languages. |
 | v1.87 | Fix: a changed *Always the same* value in Setup is used straight away. A new inspection (next container, same supplier or empty) always takes the Setup value, even over a value copied from the previous container. When Setup is closed, the open inspection is updated too, where the field is empty or still holds the previous Setup value (a value the inspector changed by hand is kept; stacking is not changed once the loading plan has data). A message says how many entries were updated. |
 | v1.88 | **Flash** ⚡ on the in-app cameras (loading-mode photos and the barcode / label scanner): tap to switch the light on or off; the choice is remembered. Where the phone does not let the in-app camera use the flash (e.g. some iPhones), the ⚡ button opens the phone camera, which has its own flash. The other photo buttons already open the phone camera with its flash. Fix: *Fill several rows at once* missed the last production code added; its lot list (and row count) now follows the lots and rows entered. |
+| v1.89 | Setup, clearer: the choices of every answer button are always shown (also in *Change often / choose* or when nothing is set); tapping a value makes it *Always the same* and it turns blue (tap it again to clear). For the usual-entry lists, the value used is now shown in **blue** instead of a ★. Thermorecorder fields say so in their Setup title (*Thermorecorder – recording time / type / rated for −25 °C*). Fix: with *Hide the “Always the same” entries*, blocks per packaged unit and the stacking pictures are now hidden too (and the hidden-entry marker no longer removed the blue highlight of the usual value). |

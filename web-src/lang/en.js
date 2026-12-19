@@ -913,4 +913,9 @@ rk_C:"C – a temperature reading on every bundle, or every row (loose stacking)
 setup_upd:"Setup change applied to this inspection ({n} entries)",
 flash:"Flash",
 flashPh:"Flash: the in-app camera cannot use the flash on this phone. The phone camera opens: use its flash button.",
+setup_keepH:"prefilled in every new inspection: the entry in blue is the value used (tap another entry to use it instead). In the inspection the field has no buttons, only a ▾ list to change it, or type a new value. Answer buttons: tap the value; it turns blue and is preselected in every new inspection.",
+su_pickTap:"Tap a value to make it “Always the same”",
+su_l_trdays:"Thermorecorder – recording time",
+su_l_trtype:"Thermorecorder – type",
+su_l_rated:"Thermorecorder – rated for −25 °C",
 };

@@ -468,7 +468,7 @@ input.autov{background:var(--soft);color:var(--ink);font-weight:600}
 .seqbox{display:grid;gap:4px;margin-top:12px}
 .newopts .ncopt span b{display:block;font-size:15px}.newopts .ncopt span small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
 /* loading mode */
-body:not(.keptshow) section.step .kept{display:none!important}
+body:not(.keptshow) section.step .khide{display:none!important}
 .modal h3.updh{margin:0 0 8px;font-size:18px;text-transform:none;letter-spacing:0;color:var(--ink)}
 .updnotes{margin:0 0 12px;font-size:13.5px}.updnotes summary{cursor:pointer;color:var(--blue);font-weight:600}.updnotes p{margin:6px 0 0;max-height:34vh;overflow:auto;white-space:pre-wrap}
 .keptbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:8px 10px 8px 12px;border-radius:10px;background:var(--soft);color:var(--muted);font-size:13.5px;line-height:1.3}.keptbar .btn{flex:0 0 auto;padding:7px 12px;font-size:13.5px;min-height:0}
@@ -587,11 +587,12 @@ body.lmon{overflow:hidden}
 .need .seg{box-shadow:0 0 0 2px #E8A33D;border-radius:10px}.sugrp{margin:16px 0 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute,#667)}
 .cam.need{outline:2.5px solid #E8A33D;outline-offset:2px}
 #dots button.need{position:relative}#dots button.need::after{content:attr(data-n);position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;border-radius:8px;background:#E8A33D;color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center;padding:0 3px}
-.rc.kept{border-color:var(--blue,#2567CF);font-weight:600}
+.suc .rc.kept{border-color:var(--blue,#2567CF);background:var(--blue,#2567CF);color:#fff;font-weight:600}.suc .rc.kept .x{color:#fff}
 .gearbtn{background:none;border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;width:40px;height:40px;font-size:20px;line-height:1;margin-right:6px}
 #histOv:not([hidden])~.modal,#setupOv:not([hidden])~.modal{z-index:80}.setupov{position:fixed;inset:0;z-index:75;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}.setupov[hidden]{display:none}
 .setupov .in{max-width:720px;margin:0 auto;padding:14px 14px 90px}.setupov h3{margin:22px 0 8px;color:var(--blue,#2567CF)}
 .suTop{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}.suTop h2{margin:0}
+.supick.sunk .seg button{opacity:.8}
 .supick{display:grid;gap:6px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--line,#d9dee7)}.sud.subt{display:block}.sud.subt.req{border-color:#E8A33D;box-shadow:inset 3px 0 0 #E8A33D}
 .suf,.sud{background:var(--card);border:1px solid var(--line,#d9dee7);border-radius:12px;padding:10px 12px;margin:8px 0}
 .suh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.seg.sum{display:flex}.seg.sum button{min-width:84px;flex:1}
@@ -1418,19 +1419,20 @@ function showSetup(focus){let ov=$("#setupOv");if(!ov){ov=document.createElement
   if(ov.hidden||!suSnap)suSnap=setupVals();
   const c=setupCfg(),h=hist();c.mode=c.mode||{};c.def=c.def||{};
   const fRow=k=>{const el=$("#f_"+k);if(!el)return"";const m=c.mode[k]||"",vals=h[k]||[];
-    return `<div class="suf" data-sk="${k}"><div class="suh"><div><b>${html(SET_LBL[k]||k)}</b><small class="hint suex">${html("su_"+k)}</small></div><div class="seg sum"><button type="button" data-m="keep" class="${m==="keep"?"on":""}">${html("setup_keep")}</button><button type="button" data-m="choose" class="${m==="choose"?"on":""}">${html("setup_choose")}</button></div></div>
-      <div class="suc">${vals.length?vals.slice(0,12).map((v,i)=>`<span class="rc${i===0&&m==="keep"?" kept":""}" data-ix="${i}">${i===0&&m==="keep"?"★ ":""}${fmtU(k,v)}<button type="button" class="x" data-ix="${i}" aria-label="Remove">×</button></span>`).join(""):`<small class="hint">${html("setup_none")}</small>`}</div>
+    return `<div class="suf" data-sk="${k}"><div class="suh"><div><b>${html(SU_TR[k]||SET_LBL[k]||k)}</b><small class="hint suex">${html("su_"+k)}</small></div><div class="seg sum"><button type="button" data-m="keep" class="${m==="keep"?"on":""}">${html("setup_keep")}</button><button type="button" data-m="choose" class="${m==="choose"?"on":""}">${html("setup_choose")}</button></div></div>
+      <div class="suc">${vals.length?vals.slice(0,12).map((v,i)=>`<span class="rc${i===0&&m==="keep"?" kept":""}" data-ix="${i}">${fmtU(k,v)}<button type="button" class="x" data-ix="${i}" aria-label="Remove">×</button></span>`).join(""):`<small class="hint">${html("setup_none")}</small>`}</div>
       <div class="inrow">${(()=>{const u=UNIT_OF[k],inp=`<input type="text" class="suin${u==="°C"?" neg":""}" autocomplete="off" placeholder="${esc(plainLbl("setup_addPh"))}" ${k!=="origin"&&el.getAttribute("list")?`list="${el.getAttribute("list")}"`:""} ${el.getAttribute("inputmode")?`inputmode="${el.getAttribute("inputmode")}"`:""}>`;return u?`<div class="unit suunit">${inp}<em>${u.length>2?html(u):u}</em></div>`:inp;})()}<button type="button" class="btn suadd">${html("setup_add")}</button></div></div>`;};
   const D=c.def,L=D.stack==="Loose",np=!!D.btype&&D.btype!=="Pallet",NA={bpu:(!!D.frz&&D.frz!=="BQF")||D.pkg==="Nude",btype:L,palmat:L||np,ispm:L||np||D.palmat==="Plastic",slipok:L||(!!D.btype&&D.btype!=="Slip"),w25:D.btype==="Tote"};
   let chg=false;Object.keys(NA).forEach(k=>{if(NA[k]&&D[k]){delete D[k];chg=true;}});if(chg)setupSave(c);
   const ill=()=>{const o=$(".stackill");if(!o)return"";return o.outerHTML.replace(/class="stacktile/g,'class="sutile').replace(/data-pick="([^"]*)"/g,(m,v)=>`data-pick="${v}"${D.stack===v?' data-on="1"':""}`);};
   /* answer buttons: Always the same (+ the value, preselected) / Change often (answered at each inspection) */
+  const SU_TR={trdays:"su_l_trdays",trtype:"su_l_trtype",rated:"su_l_rated"};
   const bMode=k=>c.def[k]?"keep":(c.mode[k]==="keep"||c.mode[k]==="choose"?c.mode[k]:"");
   const bHead=(k,lbl)=>{const m=bMode(k);return `<div class="suh"><div><b>${lbl}</b><small class="hint suex">${html("su_"+k)}</small></div><div class="seg sum"><button type="button" data-bm="keep" class="${m==="keep"?"on":""}">${html("setup_keep")}</button><button type="button" data-bm="choose" class="${m==="choose"?"on":""}">${html("setup_choose")}</button></div></div>`;};
-  const bPick=(k,inner)=>bMode(k)==="keep"?`<div class="supick"><small class="${c.def[k]?"hint":"suinfo"}">${html(c.def[k]?"su_pick":"su_pickReq")}</small>${inner}</div>`:"";
+  const bPick=(k,inner)=>{const m=bMode(k);return `<div class="supick${m==="keep"?"":" sunk"}"><small class="${m==="keep"&&!c.def[k]?"suinfo":"hint"}">${html(m==="keep"?(c.def[k]?"su_pick":"su_pickReq"):"su_pickTap")}</small>${inner}</div>`;};
   const bpuRow=()=>{const k="bpu",d=String(c.def.bpu||""),oth=!!d&&!["1","2","3"].includes(d);if(NA.bpu)return `<div class="sud na" data-sk="bpu"><div><b>${html("bpu")}</b><small class="hint suex">${html("su_bpu")}</small></div><small class="sust">⊘ ${html("setup_na")}</small></div>`;
     return `<div class="sud subt${bMode(k)==="keep"&&!d?" req":""}" data-sk="bpu">${bHead(k,html("bpu"))}${bPick(k,`<div class="seg tiles bpuseg">${["1","2","3"].map(n=>`<button type="button" data-v="${n}" class="${d===n?"on":""}">${html(n==="1"?"bpc1":"bpcN",{n})}</button>`).join("")}<button type="button" data-v="__o" class="${oth?"on":""}">${html("qOther")}</button></div>${oth||w8o?`<div class="inrow"><input type="number" inputmode="numeric" min="1" class="suin" id="suBpuO" value="${oth?esc(d):""}" placeholder="${esc(plainLbl("bpu"))}"></div>`:""}`)}</div>`;};
-  const sRow=el=>{const k=el.dataset.k,d=c.def[k]||"";if(NA[k])return `<div class="sud na" data-sk="${k}"><div><b>${lblOf(el)}</b><small class="hint suex">${html("su_"+k)}</small></div><small class="sust">⊘ ${html("setup_na")}</small></div>`;return `<div class="sud subt${bMode(k)==="keep"&&!d?" req":""}" data-sk="${k}">${bHead(k,lblOf(el))}${bPick(k,(k==="stack"?ill():"")+`<div class="${el.className.replace(/\s*\bfull\b/,"")}">${el.dataset.opts.split("|").map(o=>`<button type="button" data-v="${o}" class="${d===o?"on":""}">${I_(VAL_I[o])}</button>`).join("")}</div>`)}</div>`;};
+  const sRow=el=>{const k=el.dataset.k,d=c.def[k]||"";if(NA[k])return `<div class="sud na" data-sk="${k}"><div><b>${lblOf(el)}</b><small class="hint suex">${html("su_"+k)}</small></div><small class="sust">⊘ ${html("setup_na")}</small></div>`;return `<div class="sud subt${bMode(k)==="keep"&&!d?" req":""}" data-sk="${k}">${bHead(k,SU_TR[k]?html(SU_TR[k]):lblOf(el))}${bPick(k,(k==="stack"?ill():"")+`<div class="${el.className.replace(/\s*\bfull\b/,"")}">${el.dataset.opts.split("|").map(o=>`<button type="button" data-v="${o}" class="${d===o?"on":""}">${I_(VAL_I[o])}</button>`).join("")}</div>`)}</div>`;};
   const segRows=t=>setupSegs().filter(e=>e.closest("section.step").dataset.t===t).map(e=>sRow(e)+(e.dataset.k==="pkg"?bpuRow():"")).join("");
   ov.innerHTML=`<div class="in"><div class="suTop"><h2>⚙ ${html("setup_t")}</h2><button type="button" class="btn pri" id="suDone">${html("setup_done")}</button></div>
    <p class="hint">${html("setup_h")}</p>${browserStore()?`<div class="suwarn">⚠ ${html("bk_warn")}</div>`:""}
@@ -1450,14 +1452,14 @@ function showSetup(focus){let ov=$("#setupOv");if(!ov){ov=document.createElement
     w.querySelectorAll(".x").forEach(x=>x.onclick=()=>{histDel(k,vals[+x.dataset.ix]);re();});
     const inp=w.querySelector(".suin"),add=()=>{const v=inp.value.trim();if(!v)return;const a=(hist()[k]||[]).filter(x=>x.toLowerCase()!==v.toLowerCase());if(c.mode[k]==="keep"&&a.length)a.splice(1,0,v);else a.unshift(v);histSet(k,a.slice(0,25));re();};
     w.querySelector(".suadd").onclick=add;if(k==="origin")countryAC(inp);inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add();}};});
-  ov.querySelectorAll(".sutile").forEach(t=>{if(t.dataset.on)t.classList.add("sel");t.onclick=()=>{c.def.stack=t.dataset.pick;c.mode.stack="keep";setupSave(c);re();};});
+  ov.querySelectorAll(".sutile").forEach(t=>{if(t.dataset.on)t.classList.add("sel");t.onclick=()=>{if(c.def.stack===t.dataset.pick)delete c.def.stack;else{c.def.stack=t.dataset.pick;c.mode.stack="keep";}setupSave(c);re();};});
   ov.querySelectorAll("[data-hn]").forEach(b=>b.onclick=()=>{const v=+b.dataset.hn,cnt=hList().length,go=()=>{c.histN=v;setupSave(c);hTrim();re();};if(cnt>v)confirmBox(html("hist_trimQ",{n:cnt-v}),"del",go);else go();});
   ov.querySelectorAll("[data-srk]").forEach(b=>b.onclick=()=>{c.def.risk=b.dataset.srk;setupSave(c);re();});
-  {const w=ov.querySelector('.sud[data-sk="bpu"]');if(w){w.querySelectorAll(".bpuseg button").forEach(b=>b.onclick=()=>{if(b.dataset.v==="__o"){w8o=true;re();setTimeout(()=>{const i=$("#suBpuO");if(i)i.focus();},50);return;}w8o=false;c.def.bpu=b.dataset.v;c.mode.bpu="keep";setupSave(c);re();});
+  {const w=ov.querySelector('.sud[data-sk="bpu"]');if(w){w.querySelectorAll(".bpuseg button").forEach(b=>b.onclick=()=>{if(b.dataset.v==="__o"){w8o=true;re();setTimeout(()=>{const i=$("#suBpuO");if(i)i.focus();},50);return;}w8o=false;if(c.def.bpu===b.dataset.v)delete c.def.bpu;else{c.def.bpu=b.dataset.v;c.mode.bpu="keep";}setupSave(c);re();});
     const i=w.querySelector("#suBpuO");if(i)i.onchange=()=>{const v=String(parseInt(i.value)||"");if(v&&v!=="0"){c.def.bpu=v;}else delete c.def.bpu;setupSave(c);re();};}}
   ov.querySelectorAll(".subt").forEach(w=>{const k=w.dataset.sk;
     w.querySelectorAll("[data-bm]").forEach(b=>b.onclick=()=>{const m=b.dataset.bm,cur=bMode(k);delete c.def[k];if(cur===m)delete c.mode[k];else c.mode[k]=m;if(k==="bpu")w8o=false;setupSave(c);re();});
-    if(k==="bpu")return;w.querySelectorAll(".supick .seg button[data-v]").forEach(b=>b.onclick=()=>{c.def[k]=b.dataset.v;c.mode[k]="keep";setupSave(c);re();});});
+    if(k==="bpu")return;w.querySelectorAll(".supick .seg button[data-v]").forEach(b=>b.onclick=()=>{if(c.def[k]===b.dataset.v){delete c.def[k];}else{c.def[k]=b.dataset.v;c.mode[k]="keep";}setupSave(c);re();});});
   const done=()=>{ov.hidden=true;w8o=false;
     /* an "Always the same" value changed in Setup: also change it in the open inspection, where the field is empty or still holds the previous Setup value */
     let n=0;const nv=setupVals(),old=suSnap||{};suSnap=null;
@@ -1493,13 +1495,13 @@ function countryAC(inp){if(!inp||inp.dataset.ac)return;inp.dataset.ac=1;inp.setA
   inp.addEventListener("input",e=>{if(e.isTrusted!==false)paint();});inp.addEventListener("blur",()=>setTimeout(()=>box.hidden=true,250));}
 /* v1.81 hide the entries filled with their usual value ("Always the same" + default buttons from Setup) */
 let keptShow=false;
-function paintKept(){const c=setupCfg(),h=hist(),on=!!c.hideKeep&&!DEMO;$$(".kept").forEach(e=>e.classList.remove("kept"));$$(".keptbar").forEach(e=>e.remove());if(!on)return;
+function paintKept(){const c=setupCfg(),h=hist(),on=!!c.hideKeep&&!DEMO;$$(".khide").forEach(e=>e.classList.remove("khide"));$$(".keptbar").forEach(e=>e.remove());if(!on)return;
   const same=(a,b)=>String(a||"").trim().toLowerCase()===String(b||"").trim().toLowerCase()&&String(a||"").trim()!=="";
-  const mark=el=>{const w=el&&el.closest(".fld,.row");if(w&&w.closest("section.step"))w.classList.add("kept");};
+  const mark=el=>{const w=el&&el.closest(".fld,.row");if(w&&w.closest("section.step"))w.classList.add("khide");};
   SET_F.forEach(k=>{if((c.mode||{})[k]!=="keep")return;if(same(S.f[k],(h[k]||[])[0]))mark($("#f_"+k));});
-  Object.entries(c.def||{}).forEach(([k,v])=>{if(!v||SU_NOSET.includes(k)||!same(S.f[k],v))return;mark($(`section.step .seg[data-k="${k}"]`));});
-  $$("section.step .card").forEach(cd=>{const ins=[...cd.querySelectorAll("input,textarea,select,.seg,button")];if(ins.length&&ins.every(i=>i.closest(".kept")))cd.classList.add("kept");});
-  $$("section.step").forEach(sec=>{const n=sec.querySelectorAll(".fld.kept,.row.kept").length;if(!n)return;const b=document.createElement("div");b.className="keptbar";
+  Object.entries(c.def||{}).forEach(([k,v])=>{if(!v||SU_NOSET.includes(k)||!same(S.f[k],v))return;mark($(`section.step .seg[data-k="${k}"]`)||$("#f_"+k));if(k==="stack")$$(".stackill").forEach(e=>e.classList.add("khide"));});
+  $$("section.step .card").forEach(cd=>{const ins=[...cd.querySelectorAll("input,textarea,select,.seg,button")];if(ins.length&&ins.every(i=>i.closest(".khide")))cd.classList.add("khide");});
+  $$("section.step").forEach(sec=>{const n=sec.querySelectorAll(".fld.khide,.row.khide").length;if(!n)return;const b=document.createElement("div");b.className="keptbar";
     b.innerHTML=`<span>🔒 ${html("kept_n",{n})}</span><button type="button" class="btn">${html(keptShow?"kept_hide":"kept_show")}</button>`;
     const hd=sec.querySelector(":scope>p.hint")||sec.querySelector(":scope>h2");if(hd)hd.after(b);else sec.prepend(b);b.querySelector("button").onclick=()=>{keptShow=!keptShow;document.body.classList.toggle("keptshow",keptShow);paintKept();alignSoon();};});
   document.body.classList.toggle("keptshow",keptShow);}
@@ -2517,7 +2519,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.88",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.89",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};

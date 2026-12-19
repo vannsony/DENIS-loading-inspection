@@ -913,4 +913,9 @@ rk_C:"C – un relevé de température sur chaque colis, ou chaque rangée (vrac
 setup_upd:"Modification du réglage appliquée à cette inspection ({n} champs)",
 flash:"Flash",
 flashPh:"Flash : la caméra de l’app ne peut pas utiliser le flash sur ce téléphone. L’appareil photo du téléphone s’ouvre : utilisez son bouton flash.",
+setup_keepH:"prérempli dans chaque nouvelle inspection : l’entrée en bleu est la valeur utilisée (touchez une autre entrée pour l’utiliser à la place). Dans l’inspection, le champ n’a pas de boutons, seulement une liste ▾ pour le changer, ou tapez une nouvelle valeur. Boutons de réponse : touchez la valeur ; elle devient bleue et est présélectionnée dans chaque nouvelle inspection.",
+su_pickTap:"Touchez une valeur pour la rendre « Toujours pareil »",
+su_l_trdays:"Thermo-enregistreur – durée d’enregistrement",
+su_l_trtype:"Thermo-enregistreur – type",
+su_l_rated:"Thermo-enregistreur – prévu pour −25 °C",
 };
