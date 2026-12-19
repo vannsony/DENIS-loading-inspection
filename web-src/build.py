@@ -16,5 +16,15 @@ _w,_h=struct.unpack('>II',open(os.path.join(h,'logo_blue.png'),'rb').read()[16:2
 s=s.replace('/*LOGOPNG*/','const LOGO_PNG={blue:"data:image/png;base64,%s",white:"data:image/png;base64,%s",ar:%.5f};'%(b('logo_blue.png'),b('logo_white.png'),_w/_h))
 import datetime as _dt
 s=s.replace('__BUILD_DATE__',_dt.date.today().isoformat())  # shown in the 'old copy' warning
+# v1.90: 'what's new' after an update = the README version history rows (English), newest first
+import json as _json,re as _re
+_rn=[]
+try:
+  for _l in open(os.path.join(h,'..','README.md'),encoding='utf-8'):
+    _m=_re.match(r'^\| v(\d+\.\d+) \| (.*?) \|\s*$',_l)
+    if _m:_rn.append({'v':_m.group(1),'t':_m.group(2)})
+except Exception:pass
+_rn=sorted(_rn,key=lambda x:[int(p) for p in x['v'].split('.')],reverse=True)[:12]
+s=s.replace('/*RELNOTES*/[]',_json.dumps(_rn,ensure_ascii=False).replace('</','<\\/'))
 open(os.path.join(h,'..','app','src','main','assets','index.html'),'w',encoding='utf-8').write(s)
 print('assets/index.html updated')

@@ -470,6 +470,7 @@ input.autov{background:var(--soft);color:var(--ink);font-weight:600}
 /* loading mode */
 body:not(.keptshow) section.step .khide{display:none!important}
 .modal h3.updh{margin:0 0 8px;font-size:18px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.updnotes.open{max-height:42vh;overflow:auto;background:var(--soft);border-radius:10px;padding:8px 10px}.updnotes.open p{margin:0 0 8px;font-size:13.5px;line-height:1.45;color:var(--ink);max-height:none;white-space:normal}
 .updnotes{margin:0 0 12px;font-size:13.5px}.updnotes summary{cursor:pointer;color:var(--blue);font-weight:600}.updnotes p{margin:6px 0 0;max-height:34vh;overflow:auto;white-space:pre-wrap}
 .keptbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:8px 10px 8px 12px;border-radius:10px;background:var(--soft);color:var(--muted);font-size:13.5px;line-height:1.3}.keptbar .btn{flex:0 0 auto;padding:7px 12px;font-size:13.5px;min-height:0}
 body.lmon{overflow:hidden}
@@ -549,6 +550,9 @@ body.lmon{overflow:hidden}
 .lmu{width:62px;min-width:0;font:700 20px var(--font);text-align:center;padding:7px 4px;border:0;background:transparent;color:var(--ink)}
 .lmhint{font-size:13px;color:var(--muted)}
 .lmr2{display:flex;gap:8px;align-items:stretch}
+.plan td.ct.treq,.bc2.treq{box-shadow:inset 0 0 0 2px #E8A33D;background:#FFF4E0}.plan tr.treqr td.rh{background:#FFE3B3;color:#7A4A00;font-weight:700}.plan td.ct.treq::before,.bc2.treq::before{content:"🌡";position:absolute;margin:-10px 0 0 -6px;font-size:12px}.plan td.ct.treq,.bc2.treq{position:relative}.plan td.ct.tok,.bc2.tok{box-shadow:inset 0 0 0 2px #2E9E5B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .plan td.ct.treq,:root:not([data-theme="light"]) .bc2.treq{background:#3a2a10}}
+.lmmore{margin-top:8px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 10px;font-size:14px;border-style:dashed}.lmmore svg{width:20px;height:20px}
 .lmrdl{margin:10px 0 5px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.25}
 .lmtemp{flex:1;display:flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:10px;padding:2px 10px;background:var(--card)}
 .lmtemp .sgn{min-width:40px;font-size:20px;align-self:stretch;margin:0}
@@ -1034,7 +1038,7 @@ const STEPS=[
  ["sl",()=>head("sl","lotsT")+`<div id="lotList"></div><button class="btn" id="addLot" type="button" style="width:100%;margin-bottom:12px;border-style:dashed">+ ${I_("addLot")}</button><datalist id="formList"><option value="WR"></option><option value="HG"></option><option value="HGT"></option></datalist>`],
  ["sp",()=>head("sp2")+`<p class="hint" id="planHint"></p><div class="lmbox"><button class="btn pri big" id="lmOpen" type="button">${I_("lmOpen")}</button><small class="hint" data-h="lmOpen"></small></div>`+`<div class="card corerule"><div id="rkProg" class="rkp"></div><p id="coreRule"></p><div class="legend"><span class="lg ok">≤ −18 °C</span><span class="lg tol">−18 … −14 °C · ${I_("lg_tol")}</span><span class="lg out">&gt; −14 °C · ${I_("lg_stop")}</span></div><button class="btn trbtn tqbtn" type="button"><span class="ic">i</span><span>${I_("tq_open")}</span></button></div>`+
   `<div class="card"><details class="fillbox" id="fillBox"><summary>${I_("fillT")}</summary><div id="fillForm"></div></details>
-   <div id="planBox"></div><div class="rowbtns"><button class="btn" type="button" data-rs="-1">− ${I_("delRow")}</button><button class="btn" type="button" data-rs="1">+ ${I_("addRow")}</button></div><p class="hint rowcount" id="rowCount"></p><div class="stats" id="stats2"></div>
+   ${fld("prows",{type:"number",im:"numeric",lbl:"rows",hint:"rows"})}<div id="planBox"></div><div class="rowbtns"><button class="btn" type="button" data-rs="-1">− ${I_("delRow")}</button><button class="btn" type="button" data-rs="1">+ ${I_("addRow")}</button></div><p class="hint rowcount" id="rowCount"></p><div class="stats" id="stats2"></div>
    <div class="seqbox"><button class="btn" id="seqBtn" type="button">${I_("seqBtn")}</button><small class="hint" data-h="seq"></small></div></div>`+card("plTotals",`<div id="plTot"></div><div class="grid" style="margin-top:10px">${fld("qty",{im:"numeric"})}${fld("net",{type:"number",im:"decimal",unit:"kg"})}</div>`)+`<div class="card devcard" id="devCard" hidden><h3>${I_("devT")}</h3><div id="devBox"></div></div>`+card("",fld("plancm",{lbl:"planCm",hint:"x"}))+
   `<div id="riskCard">`+card("riskT",`<small class="hint" data-h="risk" style="margin:-4px 0 10px;display:block"></small><div id="rkFixed"></div><div class="ncopts" id="rkOpts" hidden>${["A","B","C"].map(v=>`<button type="button" class="ncopt rad" data-rk="${v}"><i></i><span>${I_("rk_"+v)}</span></button>`).join("")}</div>`)+`</div>`],
  ["st",()=>head("st")+
@@ -1343,7 +1347,7 @@ function applyFill(){const a=+$("#fl_from").value,b=+$("#fl_to").value,R=nRows()
 const COUNTRIES=["Albania", "Algeria", "Angola", "Argentina", "Australia", "Bangladesh", "Belgium", "Brazil", "Cambodia", "Cameroon", "Canada", "Chile", "China", "Colombia", "Côte d'Ivoire", "Croatia", "Denmark", "Ecuador", "Egypt", "Estonia", "Faroe Islands", "Finland", "France", "Germany", "Ghana", "Greece", "Greenland", "Iceland", "India", "Indonesia", "Iran", "Ireland", "Italy", "Japan", "Kenya", "South Korea", "Latvia", "Lithuania", "Madagascar", "Malaysia", "Maldives", "Mauritania", "Mexico", "Morocco", "Mozambique", "Myanmar", "Namibia", "Netherlands", "New Zealand", "Nigeria", "Norway", "Oman", "Pakistan", "Peru", "Philippines", "Poland", "Portugal", "Russia", "Senegal", "Seychelles", "Sierra Leone", "Singapore", "South Africa", "Spain", "Sri Lanka", "Sweden", "Taiwan", "Tanzania", "Thailand", "Tunisia", "Turkey", "Ukraine", "United Kingdom", "United States", "Uruguay", "Vietnam", "Yemen"];
 const HIST_KEYS=["supplier","plant","carrier","place","origin","packing","goods","insp","ver","booking","gross","trdays"],LOT_HIST=["species","size","plant","order"];
 /* quick buttons with the values entered before (most recent first); long-press a button, then confirm, to remove it */
-const REC_F=["supplier","plant","carrier","place","goods","origin","gross","tset","ttime","trdays","insp","ver"],REC_L=["plant","order","size"],REC_N=6;
+const REC_F=["supplier","plant","carrier","place","goods","origin","gross","tset","prows","ttime","trdays","insp","ver"],REC_L=["plant","order","size"],REC_N=6;
 function histSet(k,a){const h=hist();h[k]=a;try{localStorage.setItem("cilc_hist",JSON.stringify(h));}catch(e){}}
 function histAdd(k,v){if(DEMO)return;v=String(v||"").trim();if(!v)return;const a=(hist()[k]||[]).filter(x=>x.toLowerCase()!==v.toLowerCase());a.unshift(v);histSet(k,a.slice(0,25));}
 function histDel(k,v){histSet(k,(hist()[k]||[]).filter(x=>x.toLowerCase()!==String(v).toLowerCase()));}
@@ -1404,7 +1408,7 @@ const SU_NOSET=["clock","sound","tight","falsec","unman"];
 function setupSegs(){return $$('section.step[data-t="s1"] .seg[data-k],section.step[data-t="sb"] .seg[data-k],section.step[data-t="st"] .seg[data-k]').filter(e=>!SU_NOSET.includes(e.dataset.k));}
 function lblOf(el){const w=el.closest(".fld")||el.closest(".row");let l=null;if(w)for(const c of w.children)if(c.tagName==="LABEL"||c.tagName==="SPAN"){l=c;break;}
   if(!l)return html(el.dataset.k||"");const t=l.cloneNode(true);t.querySelectorAll("small,.req,button").forEach(x=>x.remove());const v=t.textContent.trim();return v?t.innerHTML:html(el.dataset.k||"");}
-const SET_LBL={goods:"goodsDesc"},SET_GRP=[["s1",["supplier","plant","carrier","place","goods","origin","gross"]],["sb",["tset"]],["st",["ttime","trdays"]],["s7",["insp","ver"]]];
+const SET_LBL={goods:"goodsDesc",prows:"su_l_prows"},SET_GRP=[["s1",["supplier","plant","carrier","place","goods","origin","gross"]],["sb",["tset"]],["sp",["prows"]],["st",["ttime","trdays"]],["s7",["insp","ver"]]];
 const stepTag=t=>{const i=vis().findIndex(x=>x.dataset.t===t);return `<h4 class="sugrp">${i+1}/${vis().length} · ${html(t)}</h4>`;};
 /* the "Always the same" values of Setup: text fields (★ = first in the list) and answer buttons */
 function setupVals(){const c=setupCfg(),h=hist(),o={};
@@ -1433,7 +1437,11 @@ function showSetup(focus){let ov=$("#setupOv");if(!ov){ov=document.createElement
   const bpuRow=()=>{const k="bpu",d=String(c.def.bpu||""),oth=!!d&&!["1","2","3"].includes(d);if(NA.bpu)return `<div class="sud na" data-sk="bpu"><div><b>${html("bpu")}</b><small class="hint suex">${html("su_bpu")}</small></div><small class="sust">⊘ ${html("setup_na")}</small></div>`;
     return `<div class="sud subt${bMode(k)==="keep"&&!d?" req":""}" data-sk="bpu">${bHead(k,html("bpu"))}${bPick(k,`<div class="seg tiles bpuseg">${["1","2","3"].map(n=>`<button type="button" data-v="${n}" class="${d===n?"on":""}">${html(n==="1"?"bpc1":"bpcN",{n})}</button>`).join("")}<button type="button" data-v="__o" class="${oth?"on":""}">${html("qOther")}</button></div>${oth||w8o?`<div class="inrow"><input type="number" inputmode="numeric" min="1" class="suin" id="suBpuO" value="${oth?esc(d):""}" placeholder="${esc(plainLbl("bpu"))}"></div>`:""}`)}</div>`;};
   const sRow=el=>{const k=el.dataset.k,d=c.def[k]||"";if(NA[k])return `<div class="sud na" data-sk="${k}"><div><b>${lblOf(el)}</b><small class="hint suex">${html("su_"+k)}</small></div><small class="sust">⊘ ${html("setup_na")}</small></div>`;return `<div class="sud subt${bMode(k)==="keep"&&!d?" req":""}" data-sk="${k}">${bHead(k,SU_TR[k]?html(SU_TR[k]):lblOf(el))}${bPick(k,(k==="stack"?ill():"")+`<div class="${el.className.replace(/\s*\bfull\b/,"")}">${el.dataset.opts.split("|").map(o=>`<button type="button" data-v="${o}" class="${d===o?"on":""}">${I_(VAL_I[o])}</button>`).join("")}</div>`)}</div>`;};
-  const segRows=t=>setupSegs().filter(e=>e.closest("section.step").dataset.t===t).map(e=>sRow(e)+(e.dataset.k==="pkg"?bpuRow():"")).join("");
+  const sp=c.spOk||{};
+  const spRow=()=>`<div class="sud subt" id="suSp"><div><b>${html("su_spT")}</b><small class="hint suex">${html("su_spH")}</small></div>
+    <div class="grid2" style="margin-top:8px"><div class="fld"><label>${html("tset")}</label><div class="unit"><input type="text" class="suin neg" id="suSpT" inputmode="decimal" value="${esc(sp.t||"")}" placeholder="−20"><em>°C</em></div></div>
+    <div class="fld"><label>${html("spRep")}</label><input type="text" class="suin" id="suSpR" value="${esc(sp.rep||"")}"></div></div>${sp.t&&sp.rep?`<small class="sust">✓ ${html("su_spOk",{t:esc(String(sp.t).replace(/^-/,"−")),r:esc(sp.rep)})}</small>`:""}</div>`;
+  const segRows=t=>(t==="sb"?spRow():"")+setupSegs().filter(e=>e.closest("section.step").dataset.t===t).map(e=>sRow(e)+(e.dataset.k==="pkg"?bpuRow():"")).join("");
   ov.innerHTML=`<div class="in"><div class="suTop"><h2>⚙ ${html("setup_t")}</h2><button type="button" class="btn pri" id="suDone">${html("setup_done")}</button></div>
    <p class="hint">${html("setup_h")}</p>${browserStore()?`<div class="suwarn">⚠ ${html("bk_warn")}</div>`:""}
    ${installBox()}<p class="hint"><b>${html("setup_keep")}</b>: ${html("setup_keepH")}<br><b>${html("setup_choose")}</b>: ${html("setup_chooseH")}</p>
@@ -1457,13 +1465,14 @@ function showSetup(focus){let ov=$("#setupOv");if(!ov){ov=document.createElement
   ov.querySelectorAll("[data-srk]").forEach(b=>b.onclick=()=>{c.def.risk=b.dataset.srk;setupSave(c);re();});
   {const w=ov.querySelector('.sud[data-sk="bpu"]');if(w){w.querySelectorAll(".bpuseg button").forEach(b=>b.onclick=()=>{if(b.dataset.v==="__o"){w8o=true;re();setTimeout(()=>{const i=$("#suBpuO");if(i)i.focus();},50);return;}w8o=false;if(c.def.bpu===b.dataset.v)delete c.def.bpu;else{c.def.bpu=b.dataset.v;c.mode.bpu="keep";}setupSave(c);re();});
     const i=w.querySelector("#suBpuO");if(i)i.onchange=()=>{const v=String(parseInt(i.value)||"");if(v&&v!=="0"){c.def.bpu=v;}else delete c.def.bpu;setupSave(c);re();};}}
-  ov.querySelectorAll(".subt").forEach(w=>{const k=w.dataset.sk;
+  {const t=$("#suSpT"),r=$("#suSpR"),sv=()=>{const v=t.value.trim().replace("−","-"),n=r.value.trim();if(v||n)c.spOk={t:v,rep:n};else delete c.spOk;setupSave(c);};if(t){t.onchange=()=>{sv();re();};r.onchange=()=>{sv();re();};}}
+  ov.querySelectorAll(".subt").forEach(w=>{const k=w.dataset.sk;if(!k)return;
     w.querySelectorAll("[data-bm]").forEach(b=>b.onclick=()=>{const m=b.dataset.bm,cur=bMode(k);delete c.def[k];if(cur===m)delete c.mode[k];else c.mode[k]=m;if(k==="bpu")w8o=false;setupSave(c);re();});
     if(k==="bpu")return;w.querySelectorAll(".supick .seg button[data-v]").forEach(b=>b.onclick=()=>{if(c.def[k]===b.dataset.v){delete c.def[k];}else{c.def[k]=b.dataset.v;c.mode[k]="keep";}setupSave(c);re();});});
   const done=()=>{ov.hidden=true;w8o=false;
     /* an "Always the same" value changed in Setup: also change it in the open inspection, where the field is empty or still holds the previous Setup value */
     let n=0;const nv=setupVals(),old=suSnap||{};suSnap=null;
-    if(!DEMO)Object.entries(nv).forEach(([k,v])=>{if(v!==old[k]&&S.f[k]!==v&&!(k==="stack"&&planHasData())&&(!String(S.f[k]||"").trim()||S.f[k]===old[k])){S.f[k]=v;n++;}});
+    if(!DEMO)Object.entries(nv).forEach(([k,v])=>{if(v!==old[k]&&S.f[k]!==v&&!((k==="stack"||k==="prows")&&planHasData())&&(!String(S.f[k]||"").trim()||S.f[k]===old[k])){S.f[k]=v;n++;}});
     if(n){save(true);init();go(step);toast(html("setup_upd",{n}),3500);}
     renderDatalists();paintRecent();paintRisk();if(applySetupBpu())paintBpu();paintReq();};
   $("#suDone").onclick=done;installBind();$("#bkExp").onclick=()=>{setupExport();setTimeout(re,600);};$("#bkImp").onclick=()=>setupImport(re);$("#suDone2").onclick=done;
@@ -1500,7 +1509,12 @@ function paintKept(){const c=setupCfg(),h=hist(),on=!!c.hideKeep&&!DEMO;$$(".khi
   const mark=el=>{const w=el&&el.closest(".fld,.row");if(w&&w.closest("section.step"))w.classList.add("khide");};
   SET_F.forEach(k=>{if((c.mode||{})[k]!=="keep")return;if(same(S.f[k],(h[k]||[])[0]))mark($("#f_"+k));});
   Object.entries(c.def||{}).forEach(([k,v])=>{if(!v||SU_NOSET.includes(k)||!same(S.f[k],v))return;mark($(`section.step .seg[data-k="${k}"]`)||$("#f_"+k));if(k==="stack")$$(".stackill").forEach(e=>e.classList.add("khide"));});
-  $$("section.step .card").forEach(cd=>{const ins=[...cd.querySelectorAll("input,textarea,select,.seg,button")];if(ins.length&&ins.every(i=>i.closest(".khide")))cd.classList.add("khide");});
+  /* a card with nothing left to fill (only hidden entries, or an empty optional note such as packing details) is hidden too */
+  const vis=e=>e.getClientRects().length>0,body=document.body,was=body.classList.contains("keptshow");body.classList.remove("keptshow");
+  $$("section.step.on .fld").forEach(f=>{const i=f.querySelector("#f_packing");if(i&&!i.value.trim()){const cd=f.closest(".card");const rest=[...cd.querySelectorAll("input,textarea,select,.seg,button")].filter(x=>x!==i&&!x.closest(".khide")&&vis(x));if(!rest.length)f.classList.add("khide");}});
+  $$("section.step.on .card").forEach(cd=>{const ins=[...cd.querySelectorAll("input,textarea,select,.seg,button")];
+    if(ins.length&&ins.every(i=>i.closest(".khide")||!vis(i)))cd.classList.add("khide");});
+  body.classList.toggle("keptshow",was);
   $$("section.step").forEach(sec=>{const n=sec.querySelectorAll(".fld.khide,.row.khide").length;if(!n)return;const b=document.createElement("div");b.className="keptbar";
     b.innerHTML=`<span>🔒 ${html("kept_n",{n})}</span><button type="button" class="btn">${html(keptShow?"kept_hide":"kept_show")}</button>`;
     const hd=sec.querySelector(":scope>p.hint")||sec.querySelector(":scope>h2");if(hd)hd.after(b);else sec.prepend(b);b.querySelector("button").onclick=()=>{keptShow=!keptShow;document.body.classList.toggle("keptshow",keptShow);paintKept();alignSoon();};});
@@ -1722,17 +1736,18 @@ function lmRender(){const o=$("#lm");if(!o)return;if(S.at&&S.at.row!==lmRow){S.a
       return `<label class="ltr${u?" has":""}" style="--lc:${lotCol(i)}" data-li="${i}"><span class="ltl"><span class="lchip" style="background:${lotCol(i)}">#${i+1}</span><span class="ltn">${esc(l.lot||"–")}${sub?`<small>${esc(sub)}</small>`:""}</span></span>${wIn}
         <span class="ltub"><input class="ltu" ${attr(l)} type="text" inputmode="numeric" value="${esc(v||"")}" placeholder="0" aria-label="#${i+1} ${esc(plainLbl("units"))}"><em>${esc(plainLbl("units").toLowerCase())}</em></span></label>`;}).join("");
     return `<div class="ltab${cw?" cw":""}">${rows}<div class="ltot"><span>${html("total")}</span>${cw?"<span></span>":""}<span class="ltv"><b data-ltu>${fmtN(tu)}</b><small data-ltk>${fmtN(tk,1)} kg</small></span></div></div>`;};
+  const moreBtn=cap=>{const n=S.photos.filter(x=>x.cap===cap).length;return `<button type="button" class="btn lmmore" data-lmx="${esc(cap)}">${CAM_SVG}<span>${html("lm_more")}${n?` <b>(${n})</b>`:""}</span></button>`;};
   const tileB=sd=>{const k=sd+p2(r),b=S.bt[k]||{},its=(b.it&&b.it.length?b.it:[]),c=tcl(num(b.t)),bn=bNo(k);
     return `<div class="lmt ${c}" data-tile="${k}">
       <div class="lmhd"><b>${esc(plainLbl("bundleNo"))} ${esc(bn)}</b><span>${plainLbl(sd==="L"?"sideL":"sideR")}</span>${lmPrevKey(k)?`<button type="button" class="btn lmsm" data-lmsame="${k}">↑ ${esc(plainLbl("samePrev"))}</button>`:""}</div>
       ${lotTable(l=>`data-lmu2="${k}|${l.id}"`,l=>{const it=its.find(x=>x.l===l.id);return it?it.u:"";},{attr:l=>`data-lmw2="${k}|${l.id}"`,val:l=>{const it=its.find(x=>x.l===l.id);return it&&it.w?it.w:"";}})}
-      <div class="lmrdl">🌡 ${html("lm_read")}</div><div class="lmr2">${tempBox(k,b.t||"")}${photoBox("core"+k)}</div>
+      <div class="lmrdl">🌡 ${html("lm_read")}</div><div class="lmr2">${tempBox(k,b.t||"")}${photoBox("core"+k)}</div>${moreBtn(`Loading · Row ${p2(r)} · Bundle ${bn}`)}
       <p class="lmw"${c==="dev"||c==="ab"?"":" hidden"}>${html("lmDev")}</p></div>`;};
   const tileL=()=>{const k="W"+p2(r),c=tcl(num(S.lt[r]));
     return `<div class="lmt ${c}" data-tile="${k}">
       <div class="lmhd"><b>${plainLbl("row")} ${p2(r)}</b><span>/ ${R}${z?" · "+plainLbl("z_"+z):""}</span>${r>1?`<button type="button" class="btn lmsm" data-lmcprow="1">↑ ${esc(plainLbl("samePrevRow"))}</button>`:""}</div>
       ${lotTable(l=>`data-lmcell="${r}|${l.id}"`,l=>S.cells[r+"|"+l.id])}
-      <div class="lmrdl">🌡 ${html("lm_read")}</div><div class="lmr2">${tempBox(k,S.lt[r]||"")}${photoBox("coreW"+p2(r))}</div>
+      <div class="lmrdl">🌡 ${html("lm_read")}</div><div class="lmr2">${tempBox(k,S.lt[r]||"")}${photoBox("coreW"+p2(r))}</div>${moreBtn(`Loading · Row ${p2(r)}`)}
       <p class="lmw"${c==="dev"||c==="ab"?"":" hidden"}>${html("lmDev")}</p></div>`;};
   let tiles=B?["L","R"].map(tileB).join(""):tileL();
   const rk=riskStatus();
@@ -1762,6 +1777,7 @@ function lmRender(){const o=$("#lm");if(!o)return;if(S.at&&S.at.row!==lmRow){S.a
     if(k[0]==="W"){const rr=parseInt(k.slice(1));if(v!=="")S.lt[rr]=v;else delete S.lt[rr];}else bt(k).t=v;save();
     const c=tcl(num(v)),tl=el.closest(".lmt");tl.className="lmt "+c;tl.querySelector(".lmw").hidden=!(c==="dev"||c==="ab");}));
   o.querySelectorAll("[data-lmc]").forEach(b=>b.onclick=()=>camLive({t:"f",k:b.dataset.lmc}));
+  o.querySelectorAll("[data-lmx]").forEach(b=>b.onclick=()=>camLive({t:"lmx",cap:b.dataset.lmx}));
   $("#lmSeq").onclick=()=>{phTarget={t:"seq"};pickImg(false);};
   const hm=()=>{const d=new Date();return p2(d.getHours())+":"+p2(d.getMinutes());};
   const st=$("#lmStart");if(st)st.onclick=()=>{S.f.sstart=hm();save();const e=$("#f_sstart");if(e)e.value=S.f.sstart;durLine();lmRender();};
@@ -1971,7 +1987,7 @@ function banner(id,msg,act){if($("#"+id))return;const b=document.createElement("
   b.querySelector('[data-u="x"]').onclick=()=>b.remove();if(act)b.querySelector('[data-u="go"]').onclick=act.fn;const mn=$("#main");mn.parentNode.insertBefore(b,mn);}
 function openUrl(u){if(nbHas("openUrl")){try{NB.openUrl(u);return;}catch(e){}}const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();}
 function ageCheck(){const d=Date.parse(BUILD_DATE);if(isNaN(d))return;if((Date.now()-d)/864e5>183)banner("ageBar",html("oldCopy",{d:esc(BUILD_DATE)}));}
-async function updCheck(){const web=/^https?:$/.test(location.protocol);let url=/^https:\/\//.test(UPDATE_URL)?UPDATE_URL:web?"version.json":"";if(!url)return;
+async function updCheck(){const web=/^https?:$/.test(location.protocol)&&!window.AndroidBridge;let url=/^https:\/\//.test(UPDATE_URL)?UPDATE_URL:web?"version.json":"";if(!url)return;
   try{const last=+localStorage.getItem("cilc_updchk")||0;if(!web&&Date.now()-last<4*3600e3)return;}catch(e){}
   try{const ac=new AbortController();setTimeout(()=>ac.abort(),6000);const r=await fetch(url+(url.includes("?")?"&":"?")+"t="+Date.now(),{signal:ac.signal,cache:"no-store"});if(!r.ok)return;const j=await r.json();
     try{localStorage.setItem("cilc_updchk",String(Date.now()));}catch(e){}
@@ -1982,9 +1998,16 @@ async function updCheck(){const web=/^https?:$/.test(location.protocol);let url=
       if(lt.v===j.version&&Date.now()<lt.until)return;
       const ask=()=>{if(lmIsOpen()||$(".lvs")||$(".modal")){setTimeout(ask,20000);return;}updAsk(j,go);};ask();}}catch(e){}}
 let updAsked=false;
+/* v1.90: after an update, the first start shows what changed (embedded from the README version history at build time) */
+const RELNOTES=/*RELNOTES*/[];
+function whatsNew(){let seen="";try{seen=localStorage.getItem("cilc_seenVer")||"";localStorage.setItem("cilc_seenVer",APP_VERSION);}catch(e){return;}
+  if(!seen||seen===APP_VERSION||!verNewer(APP_VERSION,seen))return;const L=RELNOTES.filter(n=>verNewer(n.v,seen)&&!verNewer(n.v,APP_VERSION)).slice(0,6);if(!L.length)return;
+  const show=()=>{if(lmIsOpen()||$(".lvs")||$(".modal")||!$("#intro").hidden){setTimeout(show,4000);return;}
+    const m=modal(`<h3 class="updh">✅ ${html("updDone",{v:esc(APP_VERSION)})}</h3><p class="hint" style="margin:0 0 6px">${html("updNew")}</p><div class="updnotes open">${L.map(n=>`<p dir="ltr"><b>v${esc(n.v)}</b> · ${esc(n.t.replace(/\*\*|`|\*/g,""))}</p>`).join("")}</div><div class="btns"><button type="button" class="btn pri" data-a="x">OK</button></div>`);
+    m.querySelector("[data-a]").onclick=()=>m.remove();};setTimeout(show,1200);}
 function updAsk(j,go){const notes=String(j.notes||"").replace(/\*\*|`|\*/g,"").trim();
   const m=modal(`<h3 class="updh">⬆ ${html("updT",{v:esc(j.version)})}</h3><p style="margin:0 0 10px;line-height:1.45">${html(go?"updQ":"updQx")}</p>
-    ${notes?`<details class="updnotes"><summary>${html("updNew")}</summary><p class="hint" dir="ltr">${esc(notes)}</p></details>`:""}
+    ${notes?`<p class="hint" style="margin:0 0 4px">${html("updNew")}</p><div class="updnotes open"><p dir="ltr">${esc(notes)}</p></div>`:""}
     <div class="btns"><button type="button" class="btn" data-a="x">${html(go?"updLater":"close")}</button>${go?`<button type="button" class="btn pri" data-a="go">${html("updNow")}</button>`:""}</div>`);
   m.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{m.remove();if(b.dataset.a==="go")go();else try{localStorage.setItem("cilc_updLater",JSON.stringify({v:j.version,until:Date.now()+12*3600e3}));}catch(e){}});}
 /* web app: fetch the new files past every cache, then restart the app (inspections, photos and Setup stay on the phone) */
@@ -2237,6 +2260,7 @@ function bcard(k){const o=S.bt[k]||{},its=(o.it&&o.it.length)?o.it:[{l:"",u:""}]
   <div class="inrow"><input data-bt="${k}" class="neg" type="text" inputmode="decimal" placeholder="°C" aria-label="${k} °C">${cam("core"+k,1)}</div></div>`;}
 function bundleSum(k){const o=S.bt[k]||{};let u=0,kg=0;(o.it||[]).forEach(it=>{const j=lotIdx(it.l);if(j<0)return;const n=parseInt(it.u)||0;u+=n;kg+=n*itemW(it,S.lots[j]);});return{u,kg};}
 function renderPlan(){const box=$("#planBox");if(!box)return;const R=nRows(),lab=k=>esc(l2(k)||en(k)),y0=window.scrollY;
+  const pr=$("#f_prows");if(pr&&document.activeElement!==pr)pr.value=nRows();
   const rc=$("#rowCount");if(rc)rc.innerHTML=`<b>${R}</b> ${esc(en("rowsN"))}${l2("rowsN")?" / "+esc(l2("rowsN")):""} · `+html("rows_h");
   $("#planHint").innerHTML=isLoose()?html("h_plan")+" "+html("h_plan2"):html("h_planB");
   if(!S.lots.length){box.innerHTML=`<p class="hint" style="margin:0;color:var(--bad);font-weight:600">${html("m_noLots")}</p>`;planTot();paintCore();return;}
@@ -2281,7 +2305,11 @@ function renderTotals(t){const b=$("#plTot");if(!b)return;const lab=k=>esc(l2(k)
     <div class="cmp">${t.g&&q?(t.g===q?`<span class="ok">✓ ${fmtN(t.g)} ${html("matchQ")}</span>`:`<span class="bad">✗ ${fmtN(t.g)} ${html("diffQ",{b:S.f.qty})}</span>`):""}${t.gk&&nw?(okN?`<span class="ok">✓ ${fmtN(t.gk,1)} kg ${html("matchN")}</span>`:`<span class="bad">✗ ${fmtN(t.gk,1)} kg ${html("diffN",{b:nw})}</span>`):""}</div>`;}
 function coreStats(){const L=coreList(),v=L.map(c=>num(c.t)).filter(x=>x!==null),sp=C_TOL;if(!v.length)return{n:0,out:0,sp,t:L.length};
   return{t:L.length,n:v.length,min:Math.min(...v),max:Math.max(...v),avg:v.reduce((a,b)=>a+b,0)/v.length,out:sp===null?0:v.filter(x=>x>sp).length,sp};}
-function paintCore(){$$("[data-lt],[data-bt]").forEach(el=>{const c=tcl(num(el.value));el.classList.toggle("out",c==="dev"||c==="ab");el.classList.toggle("tol",c==="tol");});
+function paintPlanReq(){const rq=riskReq()||new Set(),B=!isLoose();
+  $$("#planBox [data-lt],#planBox [data-bt]").forEach(el=>{const k=B?el.dataset.bt:"W"+p2(+el.dataset.lt),box=B?el.closest(".bc2"):el.closest("td"),need=rq.has(k),done=num(el.value)!==null;
+    if(!box)return;box.classList.toggle("treq",need&&!done);box.classList.toggle("tok",need&&done);
+    const row=B?null:el.closest("tr");if(row)row.classList.toggle("treqr",need&&!done);});}
+function paintCore(){paintPlanReq();$$("[data-lt],[data-bt]").forEach(el=>{const c=tcl(num(el.value));el.classList.toggle("out",c==="dev"||c==="ab");el.classList.toggle("tol",c==="tol");});
   const cr=$("#coreRule");if(cr)cr.innerHTML=html("coreRule");paintRisk();renderDev();
   const s=coreStats(),f=x=>x==null?"–":x.toFixed(1),lab=k=>esc(l2(k)||en(k));
   $$("#stats2").forEach(e=>e.innerHTML=`<div><b>${s.n}/${s.t}</b><small>${lab("readings")}</small></div><div><b>${f(s.min)}</b><small>${lab("coldest")} °C</small></div><div><b>${f(s.avg)}</b><small>${lab("average")} °C</small></div><div><b style="color:${s.out?"var(--bad)":"inherit"}">${f(s.max)}</b><small>${lab("warmest")} °C</small></div>`);}
@@ -2329,6 +2357,7 @@ function paintLim(){const box=$("#limBox");if(!box)return;const a=num(S.f.tinit)
   if(a!==null&&a>T_PRE)m.push(I_("lim_tinit"));if(b!==null&&b>T_REL)m.push(I_("lim_trel"));box.innerHTML=m.map(x=>`<p>${x}</p>`).join("");box.hidden=!m.length;}
 function compVis(){const B=S.f.stack==="Bundles",bt=S.f.btype,show=(id,v)=>{const e=$("#"+id);if(e)e.hidden=!v;};
   show("w_comp",!!S.f.stack);show("compNone",!S.f.stack);show("w_bpu",bpuF(S.f));paintBpu();show("w_bt",B);show("w_palmat",B&&bt==="Pallet");show("w_ispm",B&&bt==="Pallet"&&S.f.palmat==="Wood");show("w_slipok",B&&bt==="Slip");show("w_w25",!toteF());
+  {const ok=setupCfg().spOk;if(spOutF()&&ok&&ok.t&&ok.rep&&num(ok.t)===num(S.f.tset)&&!S.f.spappr){S.f.spappr="Yes";if(!(S.f.sprep||"").trim())S.f.sprep=ok.rep;const ip=$("#f_sprep");if(ip)ip.value=S.f.sprep;save();}}
   const box=$("#spBox");if(box)box.hidden=!spOutF();const ab=$("#spAppr");if(ab)ab.classList.toggle("on",!!S.f.spappr);
   const ts=$("#f_tset");if(ts)ts.classList.toggle("out",spOutF()&&!S.f.spappr);}
 
@@ -2360,13 +2389,14 @@ async function onFiles(files,cam){let list=[...files];const t=phTarget;phTarget=
     if(!t)imgs.forEach(src=>S.photos.push({src,cap:""}));
     else if(t.t==="f")S.fph[t.k]=imgs[0];
     else if(t.t==="d"){(S.dph[t.id]=S.dph[t.id]||[]).push(...imgs);}
-    else if(t.t==="seq")assignSeq(imgs);}
+    else if(t.t==="seq")assignSeq(imgs);
+    else if(t.t==="lmx"){imgs.forEach(src=>S.photos.push({src,cap:t.cap}));toast(html("lm_moreOk"),2500);}}
   paintCams();paintPhotos();paintMarks();if(sheetRefresh)sheetRefresh();if(lmIsOpen())lmRender();save(true);
   if(t&&t.t==="f"&&imgs.length===1&&/^ext_[LRFK]$/.test(t.k))fitOpen(t.k.slice(4),true);
   if(t&&t.t==="f"&&t.k==="interior"){delete S.fph.extw_I;if(S.pm)delete S.pm.fit_I;fitOpen("I",true);}
   if(t&&t.t==="f"&&imgs.length===1&&isTempPh(t.k))await tempFromPhoto(t.k,list[0],cam,phInfo(t,cam,list[0]));
   const iss=qs.filter(q=>q&&q.issue);
-  if(iss.length===1&&imgs.length===1&&t&&t.t!=="seq")qPrompt(iss[0].issue,()=>{if(!t)S.photos.pop();else if(t.t==="d"&&S.dph[t.id])S.dph[t.id].pop();paintPhotos();paintMarks();if(sheetRefresh)sheetRefresh();phTarget=t;pickImg(cam);});
+  if(iss.length===1&&imgs.length===1&&t&&t.t!=="seq")qPrompt(iss[0].issue,()=>{if(!t||t.t==="lmx")S.photos.pop();else if(t.t==="d"&&S.dph[t.id])S.dph[t.id].pop();paintPhotos();paintMarks();if(sheetRefresh)sheetRefresh();phTarget=t;pickImg(cam);});
   else if(iss.length===1&&imgs.length===1&&!t)qPrompt(iss[0].issue,()=>{S.photos.pop();paintPhotos();save(true);phTarget=null;pickImg(cam);});
   else if(iss.length)toast(html("qSome",{n:iss.length}),7000);}
 function phSheet(k){const has=!!S.fph[k];
@@ -2519,7 +2549,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.89",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.90",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};
@@ -2969,7 +2999,7 @@ function init(){bindFields();paintLim();paintCont();renderLots();paintMarks();pa
   REC_F.forEach(k=>{const el=$("#f_"+k);if(el&&!el.dataset.rcb){el.dataset.rcb="1";el.addEventListener("change",()=>{histAdd(k,el.value);renderDatalists();paintRecent();});}});}
 window.__cilc={get S(){return S;},set S(v){S=v;init();},buildPdf,buildJson,photoGrid,checks,makePdf:async()=>{await makeOutputs();return lastPdf;},setLang:l=>{lang=l;applyLang();},go:i=>go(i),uid,showLang,showIntro,scanMap,scanFrame,processShot,sha256,photoQ,trackEdits,startNew};
 initLogos();buildDefects();bindUndo();bindLots();$("#trHelp").onclick=showTr;$$(".tqbtn").forEach(b=>b.onclick=showTq);$("#siBtn").onclick=showSI;bindPhotoBtns();setupSig("insp");setupSig("ver");bindSigClear();bindOutput();
-load().then(()=>{const at0=S.at;prefill();init();if(firstRun){go(0);showLang();}else resume(at0);});
+load().then(()=>{const at0=S.at;prefill();init();if(firstRun){go(0);showLang();try{localStorage.setItem("cilc_seenVer",APP_VERSION);}catch(e){}}else{resume(at0);whatsNew();}});
 window.addEventListener("resize",sizeSigs);
 /* installed from an https link (GitHub Pages): works offline afterwards */
 if(!window.AndroidBridge&&window.isSecureContext&&/^https?:$/.test(location.protocol)&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
