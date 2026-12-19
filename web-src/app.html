@@ -1104,7 +1104,7 @@ function stackSwitch(v,el){if(S.f.stack===v)return;const apply=()=>{if(S.f.stack
     S.f.stack=v;paintSeg(el);if(typeof paintStackIll==="function")paintStackIll();save(true);compVis();const pr=$("#f_prows");if(pr)pr.value=nRows();paintCams();};
   if(S.f.stack&&planHasData())confirmBox(html("stackChg"),"change",apply);else apply();}
 function paintSeg(el){const v=S.f[el.dataset.k]||"";el.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));}
-function clockVis(){const a=S.f.trtype!=="Digital",w=$("#clockWrap");w.style.opacity=a?1:.45;w.querySelectorAll("button").forEach(b=>b.disabled=!a);if(!a&&S.f.clock){S.f.clock="";paintSeg(w.querySelector(".seg"));save();}}
+function clockVis(){const a=S.f.trtype!=="Digital",w=$("#clockWrap");if(!w)return;w.hidden=!a;w.style.opacity="";w.querySelectorAll("button").forEach(b=>b.disabled=!a);if(typeof alignSoon==="function")alignSoon();if(!a&&S.f.clock){S.f.clock="";paintSeg(w.querySelector(".seg"));save();}}
 function stuffMin(){const a=S.f.sstart,b=S.f.send;if(!a||!b)return null;const m=t=>{const[h,mm]=t.split(":").map(Number);return h*60+mm;};return m(b)-m(a)+(S.f.sendD1?1440:0);}
 /* stuffing end on the next day (loading finished after midnight) */
 const endTxt=f=>f.send?f.send+(f.sendD1?" (+1 day)":""):"";
@@ -2549,7 +2549,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.90",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.91",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};
