@@ -1,7 +1,7 @@
 /* Offline cache for the DENIS inspection web app. Change VERSION when index.html changes, so phones fetch the new one.
    v1.94: the app runs from this cache; a new version is downloaded in the background and installed only when the
    user taps "Update now" in the app's message (the page then sends "skipWaiting"). */
-const VERSION = "cilc-1.94";
+const VERSION = "cilc-1.95";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(u => new Request(u, { cache: "reload" })))));
