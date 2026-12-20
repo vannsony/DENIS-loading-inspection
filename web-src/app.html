@@ -2549,7 +2549,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.91",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.92",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};
@@ -2777,19 +2777,24 @@ async function buildPdf(att,opt){opt=opt||{};await prepImages();
   await kv(72,62,[["Serial no.",f.trsn,{ph:["thermo","trsn"]}],["Time started",f.trstart],["Type",f.trtype,{yn:1,opts:["Analog","Digital"]}],["Clock sound (analog only)",f.trtype==="Digital"?"":f.clock,{yn:1,good:"Yes"}],["Rated for -25 °C",f.rated,{yn:1,good:"Yes"}],["Recording time",f.trdays?f.trdays+" days":""]]);
   const sp=C_TOL;let gy=y+.4;font(5,"bold");col(INK);txt("BACK (REEFER UNIT)",169,gy+2,{align:"center",charSpace:.3});col(INK,"f");d.triangle(150.5,gy+1.9,152.3,gy+1.9,151.4,gy+.4,"F");gy+=3;
   const AH=cr*10,CL=coreList(),hiT=(v)=>v!==null&&v>C_TOL,tcol=v=>v===null?INK:v>C_TOL?RED:v>C_TGT?AMBER:INK;
-  if(isLoose()){const rh=AH/CL.length;
-    for(let i=0;i<CL.length;i++){const c=CL[i],cy=gy+i*rh,v=num(c.t),out=hiT(v);col(out?[253,232,230]:(i%2?WHITE:[246,248,252]),"f");d.rect(136,cy,66,rh,"F");
-      font(Math.min(6,rh*1.9),"bold");col(GREY);txt(p2(c.row),137.2,cy+rh/2+rh*.28);
-      if(S.fph[c.ph]){const th=Math.max(1,rh-.5);await thumb(c.ph,145,cy+.25,th*4/3,th);}
-      font(Math.min(6.8,rh*2.1),"bold");col(tcol(v));txt(v===null?"":v.toFixed(1)+" °C",200.8,cy+rh/2+rh*.3,{align:"right"});
-      if(c.row%5===0){col(LINE,"d");d.setLineWidth(.35);d.line(136,cy+rh,202,cy+rh);}}
+  /* v1.92: only the rows / bundles with a reading or a photo are listed, so they get the room (bigger photos) */
+  const hasD=c=>num(c.t)!==null||!!S.fph[c.ph];
+  if(isLoose()){const CLf=CL.filter(hasD),n=CLf.length,rh=n?Math.min(AH/n,16):0;
+    if(!n){font(6,"italic");col(GREY);txt("No readings",169,gy+AH/2,{align:"center"});}
+    for(let i=0;i<n;i++){const c=CLf[i],cy=gy+i*rh,v=num(c.t),out=hiT(v);col(out?[253,232,230]:(i%2?WHITE:[246,248,252]),"f");d.rect(136,cy,66,rh,"F");
+      font(Math.min(6,rh*1.9),"bold");col(GREY);txt((rh>=6?"Row ":"")+p2(c.row),137.2,cy+rh/2+Math.min(rh*.28,1.6));
+      if(S.fph[c.ph]){const th=Math.max(1,rh-.6);await thumb(c.ph,rh>=6?149:145,cy+.3,th*4/3,th);}
+      font(Math.min(7.4,rh*2.1),"bold");col(tcol(v));txt(v===null?"":v.toFixed(1)+" °C",200.8,cy+rh/2+Math.min(rh*.3,1.8),{align:"right"});
+      col(LINE,"d");d.setLineWidth(.15);d.line(136,cy+rh,202,cy+rh);}
     col(LINE,"d");d.setLineWidth(.2);d.rect(136,gy,66,AH);}
-  else{const n=nRows(),rh=(AH-3.2)/n;font(4.8,"bold");col(GREY);txt("LEFT BUNDLE",150.75,gy+2.3,{align:"center",charSpace:.2});txt("ROW",169,gy+2.3,{align:"center"});txt("RIGHT BUNDLE",187.25,gy+2.3,{align:"center",charSpace:.2});
-    const g0=gy+3.2;for(let q=1;q<=n;q++){const cy=g0+(q-1)*rh;col(q%2?[246,248,252]:WHITE,"f");d.rect(136,cy,66,rh,"F");font(Math.min(5.8,rh*1.6),"bold");col(GREY);txt(p2(q),169,cy+rh/2+rh*.22,{align:"center"});
+  else{const RW=[];for(let q=1;q<=nRows();q++)if(CL.some(x=>x.pos===q&&hasD(x)))RW.push(q);const n=RW.length,rh=n?Math.min((AH-3.2)/n,16):0;font(4.8,"bold");col(GREY);txt("LEFT BUNDLE",150.75,gy+2.3,{align:"center",charSpace:.2});txt("ROW",169,gy+2.3,{align:"center"});txt("RIGHT BUNDLE",187.25,gy+2.3,{align:"center",charSpace:.2});
+    if(!n){font(6,"italic");col(GREY);txt("No readings",169,gy+AH/2,{align:"center"});}
+    const g0=gy+3.2;for(let i=0;i<n;i++){const q=RW[i],cy=g0+i*rh;col(i%2?WHITE:[246,248,252],"f");d.rect(136,cy,66,rh,"F");font(Math.min(5.8,rh*1.6),"bold");col(GREY);txt(p2(q),169,cy+rh/2+Math.min(rh*.22,1.4),{align:"center"});
       for(const sd of ["L","R"]){const c=CL.find(x=>x.side===sd&&x.pos===q),v=num(c.t),out=hiT(v),x0=sd==="L"?136:172.5;if(out){col([253,232,230],"f");d.rect(x0,cy,29.5,rh,"F");}
-        let tx0=x0+.8;if(S.fph[c.ph]){const th=Math.max(1,rh-.6);await thumb(c.ph,x0+.5,cy+.3,th*4/3,th);tx0+=th*4/3+.9;}
-        if(c.bundle){font(Math.min(5,rh*1.4));col(GREY);txt(fit("B "+c.bundle,x0+29-tx0-11),tx0,cy+rh/2+rh*.22);}
-        font(Math.min(6.6,rh*1.9),"bold");col(tcol(v));txt(v===null?"":v.toFixed(1)+" °C",x0+29,cy+rh/2+rh*.25,{align:"right"});}}
+        let tx0=x0+.8;if(S.fph[c.ph]){const tw=Math.min((rh-.6)*4/3,rh>=8?16.5:29),th=tw*3/4;await thumb(c.ph,x0+.5,cy+(rh-th)/2,tw,th);tx0+=tw+.9;}
+        const big=rh>=8;font(Math.min(big?5.4:5,rh*1.4));col(GREY);if(c.bundle)txt(fit("B "+c.bundle,big?x0+29-tx0:x0+29-tx0-11),big?x0+29:tx0,big?cy+rh/2-1.2:cy+rh/2+rh*.22,big?{align:"right"}:{});
+        font(Math.min(6.6,rh*1.9),"bold");col(tcol(v));txt(v===null?"":v.toFixed(1)+" °C",x0+29,big?cy+rh/2+2.6:cy+rh/2+rh*.25,{align:"right"});}
+      col(LINE,"d");d.setLineWidth(.15);d.line(136,cy+rh,202,cy+rh);}
     col(LINE,"d");d.setLineWidth(.2);d.rect(136,gy,66,AH);d.line(165.5,g0,165.5,gy+AH);d.line(172.5,g0,172.5,gy+AH);d.line(136,g0,202,g0);}
   gy+=AH;
 
@@ -2855,45 +2860,59 @@ async function buildPdf(att,opt){opt=opt||{};await prepImages();
     const band=(t,up)=>{col([226,231,240],"f");d.rect(8,py,194,4.4,"F");font(5.4,"bold");col(INK);const tw=d.getTextWidth(t)+(t.length-1)*.5,x0=105-tw/2;txt(t,x0,py+3,{charSpace:.5});
       col(INK,"f");[x0-4.2,x0+tw+2.4].forEach(x=>up?d.triangle(x,py+3,x+1.8,py+3,x+.9,py+1.4,"F"):d.triangle(x,py+1.4,x+1.8,py+1.4,x+.9,py+3,"F"));py+=4.4;};
     const bottomNeed=4.4+7+5+21;
-    if(!B){const rowW=11,uW=13,kW=15,coreW=34,lotW=(194-rowW-uW-kW-coreW)/N,lx_=j=>8+rowW+j*lotW,xU=8+rowW+N*lotW,xK=xU+uW,xC=xK+kW;
+    /* v1.92: risk A / B (few readings): the temperature cells of the rows around each reading are merged, so its photo is big */
+    const rdRows=[];for(let r=1;r<=RR;r++){const ks=B?["L"+p2(r),"R"+p2(r)]:["W"+p2(r)];if(ks.some(k=>B?(num((S.bt[k]||{}).t)!==null||S.fph["core"+k]):(num(S.lt[r])!==null||S.fph["coreW"+p2(r)])))rdRows.push(r);}
+    const MERGE=f.risk!=="C"&&rdRows.length>0&&rdRows.length<=RR/2;
+    const segs=rdRows.map((r,i)=>({r,s:i?Math.floor((rdRows[i-1]+r)/2)+1:1,e:i<rdRows.length-1?Math.floor((r+rdRows[i+1])/2):RR}));
+    const drawSeg=async(sg,x,w,y0,rh)=>{const sy=y0+(sg.s-1)*rh,sh=(sg.e-sg.s+1)*rh,r=sg.r,items=B?["L","R"].map(sd=>({k:sd+p2(r),sd})).filter(o=>num((S.bt[o.k]||{}).t)!==null||S.fph["core"+o.k]).map(o=>({ph:"core"+o.k,t:num((S.bt[o.k]||{}).t),lab:`Row ${p2(r)} ${o.sd==="L"?"left":"right"}`+(bNo(o.k)?` · B ${bNo(o.k)}`:"")})):[{ph:"coreW"+p2(r),t:num(S.lt[r]),lab:"Row "+p2(r)}];
+      col([250,251,254],"f");d.rect(x,sy,w,sh,"F");col(LINE,"d");d.setLineWidth(.35);d.line(x,sy+sh,x+w,sy+sh);d.line(x,sy,x+w,sy);
+      const n=items.length,cw=(w-1)/n,th=Math.max(3,Math.min(sh-8,(cw-1.6)*3/4,40)),tw=th*4/3;
+      for(let i=0;i<n;i++){const it=items[i],cx=x+.5+i*cw,out=it.t!==null&&sp_!==null&&it.t>sp_;let yy=sy+2.6;font(5,"bold");col(BLUE);txt(fit(it.lab,cw-1),cx+cw/2,yy,{align:"center"});yy+=1;
+        if(S.fph[it.ph]){await thumb(it.ph,cx+(cw-tw)/2,yy,tw,th);yy+=th;}else{font(5,"italic");col(GREY);txt("no photo",cx+cw/2,yy+3,{align:"center"});yy+=4;}
+        if(it.t!==null){font(7.4,"bold");col(out?RED:INK);txt(it.t.toFixed(1)+" °C",cx+cw/2,yy+3.6,{align:"center"});}}};
+    if(!B){const rowW=11,uW=13,kW=15,coreW=MERGE?50:34,lotW=(194-rowW-uW-kW-coreW)/N,lx_=j=>8+rowW+j*lotW,xU=8+rowW+N*lotW,xK=xU+uW,xC=xK+kW;
       const vl=(y1,y2)=>{col(LINE,"d");d.setLineWidth(.2);for(let j=0;j<=N;j++)d.line(lx_(j),y1,lx_(j),y2);d.line(xK,y1,xK,y2);d.line(xC,y1,xC,y2);d.line(8,y1,8,y2);d.line(202,y1,202,y2);};
       const hh=7.4;col(SOFT,"f");d.rect(8,py,194,hh,"F");font(5,"bold");col(INK);txt("ROW",8+rowW/2,py+4.5,{align:"center"});
       S.lots.forEach((l,j)=>{const cw_=Math.min(8,lotW-1);col(LC(j),"f");d.roundedRect(lx_(j)+lotW/2-cw_/2,py+.8,cw_,3.1,.6,.6,"F");col(WHITE);font(5.4,"bold");txt("#"+(j+1),lx_(j)+lotW/2,py+3.05,{align:"center"});utxt(l.lot,lx_(j)+lotW/2,py+6.5,{size:5,maxW:lotW-1,align:"center",color:GREY});});
       font(5,"bold");col(INK);txt("UNITS",xU+uW/2,py+4.5,{align:"center"});txt("NET KG",xK+kW/2,py+4.5,{align:"center"});camG(xC+1.2,py+2.4);txt("CORE TEMP.",xC+5,py+4.5);
       vl(py,py+hh);col(LINE,"d");d.rect(8,py,194,hh);py+=hh;
       band("BACK OF THE CONTAINER (REEFER UNIT)",1);
-      const rh=Math.max(4.2,Math.min(8.4,(284-py-bottomNeed)/RR)),fs=Math.min(7,rh*1.9);
+      const rh=Math.max(3.4,Math.min(8.4,(284-py-bottomNeed)/RR)),fs=Math.min(7,rh*1.9),y0L=py;
       for(let r=1;r<=RR;r++){const yy=py,ym=yy+rh/2+fs*.17;font(fs,"bold");col(INK);txt(p2(r),8+rowW/2,ym,{align:"center"});
         S.lots.forEach((l,j)=>{const v=S.cells[r+"|"+l.id];if(v){col(tint(LC(j),.8),"f");d.rect(lx_(j)+.15,yy+.15,lotW-.3,rh-.3,"F");font(fs,"bold");col(INK);txt(String(v),lx_(j)+lotW/2,ym,{align:"center"});}});
         if(T.rows[r-1]){font(fs,"bold");col(BLUE);txt(fmtN(T.rows[r-1]),xU+uW-1,ym,{align:"right"});font(fs*.92);col(INK);txt(fmtN(T.rowsKg[r-1],1),xK+kW-1,ym,{align:"right"});}
-        {const v=num(S.lt[r]),pk="coreW"+p2(r),out=v!==null&&sp_!==null&&v>sp_;if(S.fph[pk]){const th=rh-1,tw=th*4/3;await thumb(pk,xC+.8,yy+.5,tw,th);}
+        if(!MERGE){const v=num(S.lt[r]),pk="coreW"+p2(r),out=v!==null&&sp_!==null&&v>sp_;if(S.fph[pk]){const th=rh-1,tw=th*4/3;await thumb(pk,xC+.8,yy+.5,tw,th);}
           if(v!==null){font(fs,"bold");col(out?RED:INK);txt(v.toFixed(1)+" °C",202-1,ym,{align:"right"});}}
-        col(LINE,"d");d.setLineWidth(r%5===0?.45:.2);d.line(8,yy+rh,202,yy+rh);py+=rh;}
+        else if(rdRows.includes(r)){col(BLUE,"f");d.circle(8+1.6,ym-fs*.12,.7,"F");}
+        col(LINE,"d");d.setLineWidth(r%5===0?.45:.2);d.line(8,yy+rh,MERGE?xC:202,yy+rh);py+=rh;}
+      if(MERGE)for(const sg of segs)await drawSeg(sg,xC,202-xC,y0L,rh);
       vl(py-RR*rh,py);band("DOOR OF THE CONTAINER",0);
       col(SOFT,"f");d.rect(8,py,194,7,"F");vl(py,py+7);col(LINE,"d");d.rect(8,py,194,7);font(5.6,"bold");col(INK);txt("TOTAL",8+rowW/2,py+4.4,{align:"center"});
       S.lots.forEach((l,j)=>{if(T.lots[l.id]){font(6.8,"bold");col(INK);txt(fmtN(T.lots[l.id]),lx_(j)+lotW/2,py+3.2,{align:"center"});font(4.8);col(GREY);txt(fmtN(T.lotsKg[l.id],1)+" kg",lx_(j)+lotW/2,py+6,{align:"center"});}});
       font(7.2,"bold");col(BLUE);txt(T.g?fmtN(T.g):"",xU+uW-1,py+4.6,{align:"right"});txt(T.gk?fmtN(T.gk,1):"",xK+kW-1,py+4.6,{align:"right"});py+=7;}
-    else{const rowW=10,bW=(194-rowW)/2,xL=8,xRo=8+bW,xRw=xRo+rowW;
-      const vl=(y1,y2)=>{col(LINE,"d");d.setLineWidth(.2);[8,xRo,xRw,202].forEach(x=>d.line(x,y1,x,y2));};
+    else{const rowW=10,coreW=MERGE?44:0,bW=(194-rowW-coreW)/2,xL=8,xRo=8+bW,xRw=xRo+rowW,xCo=202-coreW;
+      const vl=(y1,y2)=>{col(LINE,"d");d.setLineWidth(.2);[8,xRo,xRw,MERGE?xCo:202,202].forEach(x=>d.line(x,y1,x,y2));};
       col(SOFT,"f");d.rect(8,py,194,4.6,"F");font(5,"bold");col(INK);
-      [[xL,"LEFT BUNDLE"],[xRw,"RIGHT BUNDLE"]].forEach(([x0,t])=>{txt(t,x0+1.2,py+3.1,{charSpace:.2});font(4.6,"bold");col(GREY);txt("LOT  ·  UNITS",x0+30,py+3.1);txt("NET KG",x0+bW-15,py+3.1,{align:"right"});txt("CORE",x0+bW-1,py+3.1,{align:"right"});font(5,"bold");col(INK);});
+      if(MERGE){camG(xCo+1.2,py+.9);txt("CORE TEMP. (PHOTO)",xCo+5,py+3.1);}
+      [[xL,"LEFT BUNDLE"],[xRw,"RIGHT BUNDLE"]].forEach(([x0,t])=>{txt(t,x0+1.2,py+3.1,{charSpace:.2});font(4.6,"bold");col(GREY);txt("LOT  ·  UNITS",x0+(MERGE?23:30),py+3.1);txt("NET KG",x0+bW-15,py+3.1,{align:"right"});txt("CORE",x0+bW-1,py+3.1,{align:"right"});font(5,"bold");col(INK);});
       txt("ROW",xRo+rowW/2,py+3.1,{align:"center"});
       vl(py,py+4.6);col(LINE,"d");d.rect(8,py,194,4.6);py+=4.6;
       band("BACK OF THE CONTAINER (REEFER UNIT)",1);
-      const rh=Math.max(4.4,Math.min(9,(284-py-bottomNeed)/RR)),fs=Math.min(6.8,rh*1.8);
+      const rh=Math.max(3.6,Math.min(9,(284-py-bottomNeed)/RR)),fs=Math.min(6.8,rh*1.8),y0B=py;
       const drawB=async(k,x0)=>{const o=S.bt[k]||{},its=(o.it||[]).filter(it=>it.l&&lotIdx(it.l)>=0),v=num(o.t),out=v!==null&&sp_!==null&&v>sp_,ym=py+rh/2+fs*.17,bs=bundleSum(k);
         if(its.length){col(tint(LC(lotIdx(its[0].l)),.86),"f");d.rect(x0+.15,py+.15,bW-.3,rh-.3,"F");}
-        let cx=x0+.8;const ph="core"+k;if(S.fph[ph]){const th=rh-1,tw=th*4/3;await thumb(ph,cx,py+.5,tw,th);cx+=tw+1;}
+        let cx=x0+.8;const ph="core"+k;if(S.fph[ph]&&!MERGE){const th=rh-1,tw=th*4/3;await thumb(ph,cx,py+.5,tw,th);cx+=tw+1;}
         const bb=bNo(k);if(bb){font(fs*.82,"bold");col(GREY);const t=fit("B "+bb,15);txt(t,cx,ym);}
-        cx=Math.max(cx+(bb?16:0),x0+30);
+        cx=Math.max(cx+(bb?16:0),x0+(MERGE?17:30));
         const chH=Math.min(3.8,rh-1.4),tR=x0+bW-28;
         for(const it of its){const li=lotIdx(it.l),lw=S.lots[li].lw&&num(it.w)>0,t=`#${li+1}  ${it.u||"?"}`+(lw?` @${fmtN(num(it.w),2)}`:"");font(fs*.88,"bold");const w=d.getTextWidth(t)+2.4;if(cx+w>tR){font(fs*.8,"bold");col(GREY);txt("+",cx,ym);break;}
           col(LC(li),"f");d.roundedRect(cx,py+rh/2-chH/2,w,chH,.7,.7,"F");col(WHITE);txt(t,cx+1.2,py+rh/2+chH*.28);cx+=w+1;}
         if(bs.u){font(fs*.95,"bold");col(INK);txt(fmtN(bs.kg,1),x0+bW-15,ym,{align:"right"});}
         if(v!==null){font(fs,"bold");col(out?RED:INK);txt(v.toFixed(1)+" °C",x0+bW-.8,ym,{align:"right"});}};
       for(let r=1;r<=RR;r++){await drawB("L"+p2(r),xL);await drawB("R"+p2(r),xRw);const ym=py+rh/2+fs*.17;
-        font(fs,"bold");col(INK);txt(p2(r),xRo+rowW/2,ym,{align:"center"});
-        col(LINE,"d");d.setLineWidth(r%5===0?.45:.2);d.line(8,py+rh,202,py+rh);py+=rh;}
+        font(fs,"bold");col(INK);txt(p2(r),xRo+rowW/2,ym,{align:"center"});if(MERGE&&rdRows.includes(r)){col(BLUE,"f");d.circle(xRo+1.3,ym-fs*.12,.6,"F");}
+        col(LINE,"d");d.setLineWidth(r%5===0?.45:.2);d.line(8,py+rh,MERGE?xCo:202,py+rh);py+=rh;}
+      if(MERGE)for(const sg of segs)await drawSeg(sg,xCo,coreW,y0B,rh);
       vl(py-RR*rh,py);band("DOOR OF THE CONTAINER",0);
       col(SOFT,"f");d.rect(8,py,194,7,"F");col(LINE,"d");d.setLineWidth(.2);d.rect(8,py,194,7);
       font(5.8,"bold");col(INK);txt(`TOTAL  ·  ${T.nb} bundle${T.nb===1?"":"s"}`,10,py+4.5);
