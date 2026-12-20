@@ -926,4 +926,6 @@ su_spH:"If your Maison Denis representative approved another set temperature for
 su_spOk:"Approved: {t} °C by {r}",
 lm_more:"Other photo (this row)",
 lm_moreOk:"Photo added to Other photos (step 6), with this row in its caption.",
+lm_opt:"Not required here: temperature reading and photo optional",
+lm_optS:"optional",
 };

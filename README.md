@@ -2,7 +2,7 @@
 
 © 2026 Maison Denis – All rights reserved.
 
-Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.92** (see *Version history* at the end).
+Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.93** (see *Version history* at the end).
 Works fully offline. At the end it creates the **PDF report** (checklist, loading plan, and problem pages only when needed) in `Downloads/DENIS/` and can share it (WhatsApp, email, Drive…).
 
 ## First launch
@@ -83,7 +83,7 @@ For an update to install **over** the old app (keeping its data), every APK must
 ### Option A – Android Studio (about 5 minutes)
 1. Open this folder in Android Studio (Koala or newer), let Gradle sync.
 2. *Build → Build App Bundle(s) / APK(s) → Build APK(s)*.
-3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.92.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
+3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.93.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
 
 ### Option B – GitHub, no Android Studio
 Push this folder to a GitHub repository. The included workflow (`.github/workflows/build-apk.yml`) builds the APK automatically; download it from the run's **Artifacts** section.
@@ -255,3 +255,4 @@ The app was numbered **202610.xx** during its first builds (October 2026), then 
 | v1.90 | **Updates**: after an update, the app shows once what changed (*Updated to version x* with the changes since the version you had). The update message shows the changes directly. Fix: in the Android app, *Update now* downloads the new APK (it reloaded the old app). **Hide the usual entries**: cards left with nothing to fill disappear too (e.g. *Stacking in the container*, *Packing compliance*, and *Product and packaging* when only the empty optional packing note is left). **Number of rows** (bundles: 2 per row) is now a field in step 4 and a usual entry in Setup (*Always the same* or *Change often*). **Set temperature approved by Maison Denis**: entered once in Setup with the representative's name; inspections with that set temperature are approved automatically. **Loading mode**: *Other photo (this row)* button on every row / bundle; the photo goes to Other photos with the row (and bundle) in its caption. **Loading plan** (step 4): rows / bundles that still need a temperature reading for the risk level are highlighted in orange with 🌡; done ones in green. |
 | v1.91 | Thermorecorder: the *Clock sound* question disappears when the type is *Digital* (it was only greyed); it comes back for *Analog*. |
 | v1.92 | PDF report for long loads (checked with 27 rows / 54 bundles; the app takes up to 40 rows). Page 1, *Product core temperature*: only the rows / bundles with a reading or a photo are listed, so with risk A or B each one gets a bigger photo. Loading plan page: with risk A or B (few readings), the temperature cells of the rows around each reading are merged into one large cell with the photo, the row (and bundle) and the temperature; reading rows are marked with a blue dot. Risk C keeps one temperature per row / bundle. |
+| v1.93 | Loading mode: where the risk level does not require a reading, the bundle / row says so clearly: badge *Not required here: temperature reading and photo optional*, an *optional* tag next to *Temperature reading*, and the temperature field and Photo button drawn dashed (outline instead of filled). Required ones stay orange; done ones green. |

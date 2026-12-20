@@ -926,4 +926,6 @@ su_spH:"Si su representante de Maison Denis aprobó otra temperatura de consigna
 su_spOk:"Aprobada: {t} °C por {r}",
 lm_more:"Otra foto (esta fila)",
 lm_moreOk:"Foto añadida a Otras fotos (paso 6), con esta fila en el pie.",
+lm_opt:"No requerido aquí: lectura de temperatura y foto opcionales",
+lm_optS:"opcional",
 };

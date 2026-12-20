@@ -919,4 +919,6 @@ su_spH:"Als uw Maison Denis-vertegenwoordiger een andere insteltemperatuur voor 
 su_spOk:"Goedgekeurd: {t} °C door {r}",
 lm_more:"Andere foto (deze rij)",
 lm_moreOk:"Foto toegevoegd aan Andere foto’s (stap 6), met deze rij in het bijschrift.",
+lm_opt:"Hier niet verplicht: temperatuurmeting en foto optioneel",
+lm_optS:"optioneel",
 };

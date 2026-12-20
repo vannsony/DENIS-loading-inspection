@@ -926,4 +926,6 @@ su_spH:"Si votre représentant Maison Denis a approuvé une autre température d
 su_spOk:"Approuvée : {t} °C par {r}",
 lm_more:"Autre photo (cette rangée)",
 lm_moreOk:"Photo ajoutée aux Autres photos (étape 6), avec cette rangée dans la légende.",
+lm_opt:"Pas requis ici : relevé de température et photo facultatifs",
+lm_optS:"facultatif",
 };
