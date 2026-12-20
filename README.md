@@ -2,7 +2,7 @@
 
 © 2026 Maison Denis – All rights reserved.
 
-Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.93** (see *Version history* at the end).
+Step-by-step app for the **Container Inspection & Loading Checklist · Appendix C · Reefer container packing** of the Maison Denis shipping instructions. Current version: **v1.94** (see *Version history* at the end).
 Works fully offline. At the end it creates the **PDF report** (checklist, loading plan, and problem pages only when needed) in `Downloads/DENIS/` and can share it (WhatsApp, email, Drive…).
 
 ## First launch
@@ -83,7 +83,7 @@ For an update to install **over** the old app (keeping its data), every APK must
 ### Option A – Android Studio (about 5 minutes)
 1. Open this folder in Android Studio (Koala or newer), let Gradle sync.
 2. *Build → Build App Bundle(s) / APK(s) → Build APK(s)*.
-3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.93.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
+3. The APK is at `app/build/outputs/apk/debug/DENIS Container Loading Inspection v1.94.apk` (the name follows `versionName`). Copy it to the phone and install (allow "install unknown apps" once).
 
 ### Option B – GitHub, no Android Studio
 Push this folder to a GitHub repository. The included workflow (`.github/workflows/build-apk.yml`) builds the APK automatically; download it from the run's **Artifacts** section.
@@ -256,3 +256,4 @@ The app was numbered **202610.xx** during its first builds (October 2026), then 
 | v1.91 | Thermorecorder: the *Clock sound* question disappears when the type is *Digital* (it was only greyed); it comes back for *Analog*. |
 | v1.92 | PDF report for long loads (checked with 27 rows / 54 bundles; the app takes up to 40 rows). Page 1, *Product core temperature*: only the rows / bundles with a reading or a photo are listed, so with risk A or B each one gets a bigger photo. Loading plan page: with risk A or B (few readings), the temperature cells of the rows around each reading are merged into one large cell with the photo, the row (and bundle) and the temperature; reading rows are marked with a blue dot. Risk C keeps one temperature per row / bundle. |
 | v1.93 | Loading mode: where the risk level does not require a reading, the bundle / row says so clearly: badge *Not required here: temperature reading and photo optional*, an *optional* tag next to *Temperature reading*, and the temperature field and Photo button drawn dashed (outline instead of filled). Required ones stay orange; done ones green. |
+| v1.94 | **Update approval (web app, iPhone and Android)**: the app now always opens the installed version; a new version is downloaded in the background (checked at start, when the app comes back to the screen, and every 30 minutes) and the message *New version x available* asks *Update now* / *Later*. Nothing changes until *Update now*; *Later* asks again after 12 h and keeps the update bar at the top. Before, the web app took each new version silently at the next opening, so the message never appeared. The Android app (APK) keeps its own message, which downloads the new APK. |

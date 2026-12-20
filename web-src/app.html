@@ -1992,7 +1992,7 @@ function banner(id,msg,act){if($("#"+id))return;const b=document.createElement("
   b.querySelector('[data-u="x"]').onclick=()=>b.remove();if(act)b.querySelector('[data-u="go"]').onclick=act.fn;const mn=$("#main");mn.parentNode.insertBefore(b,mn);}
 function openUrl(u){if(nbHas("openUrl")){try{NB.openUrl(u);return;}catch(e){}}const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();}
 function ageCheck(){const d=Date.parse(BUILD_DATE);if(isNaN(d))return;if((Date.now()-d)/864e5>183)banner("ageBar",html("oldCopy",{d:esc(BUILD_DATE)}));}
-async function updCheck(){const web=/^https?:$/.test(location.protocol)&&!window.AndroidBridge;let url=/^https:\/\//.test(UPDATE_URL)?UPDATE_URL:web?"version.json":"";if(!url)return;
+async function updCheck(){const web=/^https?:$/.test(location.protocol)&&!window.AndroidBridge;if(web&&navigator.serviceWorker&&navigator.serviceWorker.controller)return;let url=/^https:\/\//.test(UPDATE_URL)?UPDATE_URL:web?"version.json":"";if(!url)return;
   try{const last=+localStorage.getItem("cilc_updchk")||0;if(!web&&Date.now()-last<4*3600e3)return;}catch(e){}
   try{const ac=new AbortController();setTimeout(()=>ac.abort(),6000);const r=await fetch(url+(url.includes("?")?"&":"?")+"t="+Date.now(),{signal:ac.signal,cache:"no-store"});if(!r.ok)return;const j=await r.json();
     try{localStorage.setItem("cilc_updchk",String(Date.now()));}catch(e){}
@@ -2554,7 +2554,7 @@ function imgFp(src){const b=atob(jpg(src).split(",")[1]);let h=0x811c9dc5;for(le
 async function imgDims(src){if(dimCache.has(src))return dimCache.get(src);const im=await loadImg(src),r={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height};dimCache.set(src,r);return r;}
 
 /* ---------- data export (JSON, complete record for the database) ---------- */
-const APP_VERSION="1.93",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
+const APP_VERSION="1.94",SCHEMA_V=14;   /* shown as vX.XX in the file names; the minor number goes up with every change */
 async function buildJson(opt){opt=opt||{};await prepImages();const f=S.f,nz=v=>v===""||v==null?null:v,n=v=>num(v),yn_=v=>v==="Yes"?"yes":v==="No"?"no":null;
   const photos=[],srcs=[];const addP=(src,cat,ref,cap)=>{if(!src)return null;const id="P"+String(photos.length+1).padStart(3,"0");
     const pm=(S.pm||{})[pkey(src)]||{};photos.push({id,category:cat,ref,caption:cap||null,grid_cell:photos.length+1,pdf_image:imgFp(src),taken_at:pm.taken_at||null,source:pm.source||null,gps:pm.gps||null});srcs.push({src,lab:id+(cap?"  "+cap:"  "+ref)});return id;};
@@ -3026,7 +3026,23 @@ initLogos();buildDefects();bindUndo();bindLots();$("#trHelp").onclick=showTr;$$(
 load().then(()=>{const at0=S.at;prefill();init();if(firstRun){go(0);showLang();try{localStorage.setItem("cilc_seenVer",APP_VERSION);}catch(e){}}else{resume(at0);whatsNew();}});
 window.addEventListener("resize",sizeSigs);
 /* installed from an https link (GitHub Pages): works offline afterwards */
-if(!window.AndroidBridge&&window.isSecureContext&&/^https?:$/.test(location.protocol)&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(!window.AndroidBridge&&window.isSecureContext&&/^https?:$/.test(location.protocol)&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").then(swWatch).catch(()=>{});
+/* v1.94 web app: a new version is downloaded in the background and installed only when the user agrees (Update now / Later) */
+let swReload=false;
+function swWatch(reg){if(!reg)return;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(swReload)location.reload();});
+  const seen=w=>{if(w)setTimeout(()=>swAsk(w),1500);};
+  if(reg.waiting&&navigator.serviceWorker.controller)seen(reg.waiting);
+  reg.addEventListener("updatefound",()=>{const n=reg.installing;if(n)n.addEventListener("statechange",()=>{if(n.state==="installed"&&navigator.serviceWorker.controller)seen(n);});});
+  const chk=()=>reg.update().catch(()=>{});setInterval(chk,30*60e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk();});}
+async function swAsk(w){let j={};try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(r.ok)j=await r.json();}catch(e){}
+  /* this page is already the newest version (first switch to the new update system): change quietly */
+  if(j.version&&!verNewer(j.version,APP_VERSION)){w.postMessage("skipWaiting");return;}
+  const go=()=>{toast(html("updWait"),8000);try{save(true);}catch(e){}swReload=true;w.postMessage("skipWaiting");setTimeout(()=>location.reload(),4000);};
+  const v=j.version||"";banner("updBar",html("updAvail",{v:esc(v)}),{lbl:"updNow",fn:go});
+  if(updAsked)return;updAsked=true;let lt={};try{lt=JSON.parse(localStorage.getItem("cilc_updLater")||"{}")||{};}catch(e){}
+  if(lt.v===v&&Date.now()<lt.until)return;
+  const ask=()=>{if(lmIsOpen()||$(".lvs")||$(".modal")){setTimeout(ask,20000);return;}updAsk(Object.assign({version:v||"?"},j),go);};ask();}
 })();
 </script>
 </body>
